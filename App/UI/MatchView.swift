@@ -443,7 +443,7 @@ struct ActionBar: View {
         .padding(.horizontal, 16)
         .padding(.top, 10)
         .padding(.bottom, 8)
-        .background(Color.black.opacity(0.92).ignoresSafeArea(edges: .bottom))
+        .background(Color.black.ignoresSafeArea(edges: .bottom))
         .overlay(alignment: .top) { Rectangle().fill(Theme.line).frame(height: 1) }
     }
 }

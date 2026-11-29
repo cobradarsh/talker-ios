@@ -1,0 +1,20 @@
+# Talker on the phone: counts, then each screen with the invented demo data (nothing saved is touched)
+diag state
+diag demo
+snap p01-chats
+diag open?index=0
+snap p02-match
+diag scroll?to=replies
+snap p03-replies
+diag scroll?to=screenplay
+snap p04-screenplay
+diag back
+diag tab?name=topics
+snap p05-topics
+diag topic?key=deck:feel
+snap p06-deck
+diag back
+diag tab?name=me
+snap p07-me
+diag keystate
+log 14

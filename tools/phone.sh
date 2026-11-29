@@ -4,7 +4,7 @@
 #   phone.sh install <Talker.ipa>   copy the IPA over and install it with TrollStore's helper
 #   phone.sh container              print the app's data container
 #   phone.sh enable | disable       create / remove the marker file that turns the test hooks on
-#   phone.sh launch                 open the app
+#   phone.sh launch | quit          open the app / close it (leaves the demo data)
 #   phone.sh diag <command?query>   run a test hook, e.g. `diag state` (the phone must be unlocked)
 #   phone.sh log [n]                last n lines of the hook log (default 40)
 #   phone.sh snap <name> [wait]     picture of the app window, copied to ./shots/<name>.png
@@ -43,6 +43,7 @@ case "${1:-}" in
         $SSH "cd '$C/Library/Caches' && rm -f tk-diag tk-diag.log tk-diag-cmd && find . -maxdepth 1 -name 'tk-snap-*.png' -delete; ls"
         ;;
     launch) $SSH "uiopen 'talker://'; echo uiopen-exit=\$?" ;;
+    quit) $SSH "killall -9 Talker 2>/dev/null; echo quit" ;;
     diag) $SSH "uiopen 'talker://_diag/$2'; echo uiopen-exit=\$?" ;;
     log) C="$(container)"; $SSH "tail -n ${2:-40} '$C/Library/Caches/tk-diag.log' 2>/dev/null" ;;
     snap)
