@@ -1,0 +1,12 @@
+build/
+build-tests/
+out/
+.DS_Store
+__pycache__/
+shots/
+.theos/
+packages/
+.phone-container
+build_dl/
+tools/steps_import.txt
+build-sim/

@@ -1,0 +1,60 @@
+name: Build IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore:
+      - README.md
+      - tools/phone*.sh
+      - tools/steps_*.txt
+      - tools/sim_test.sh
+      - .github/workflows/simulator.yml
+      - shots/**
+
+jobs:
+  build:
+    # Intel: the Apple-chip macOS runners often wait 15+ minutes or are never assigned.
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          xcrun swiftc --version
+
+      - name: Logic tests (library, offline coach, prompts, answer reading, API client against a stand-in)
+        id: tests
+        continue-on-error: true
+        run: bash tests/run.sh
+
+      - name: Build
+        run: bash build.sh
+
+      - name: Tests passed?
+        if: steps.tests.outcome != 'success'
+        run: |
+          echo "The logic tests failed (see that step)."
+          cat build-tests/mock.log 2>/dev/null | tail -40 || true
+          exit 1
+
+      - name: Verify
+        run: |
+          APP=build/Payload/Talker.app
+          xcrun lipo -info "$APP/Talker"
+          xcrun otool -l "$APP/Talker" | grep -A5 LC_BUILD_VERSION | head -6
+          plutil -p "$APP/Info.plist" | grep -E 'CFBundleIdentifier|AppIcon|MinimumOSVersion|CFBundleShortVersionString' || true
+          codesign -d --entitlements - --xml "$APP/Talker" | plutil -p - || true
+          codesign --verify --deep --verbose "$APP"
+          ls -la "$APP"
+          du -sh "$APP" "$APP/Talker"
+          shasum -a 256 build/Talker.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Talker
+          path: build/Talker.ipa
+          if-no-files-found: error

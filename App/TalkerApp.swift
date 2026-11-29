@@ -1,0 +1,116 @@
+import SwiftUI
+import UIKit
+
+@main
+struct TalkerApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    @StateObject private var store = Store.shared
+    @StateObject private var router = Router.shared
+    @Environment(\.scenePhase) private var phase
+
+    var body: some Scene {
+        WindowGroup {
+            RootView()
+                .environmentObject(store)
+                .environmentObject(router)
+                .preferredColorScheme(.dark)
+                .tint(Theme.ember)
+                .onOpenURL { url in router.open(url) }
+                .onChange(of: phase) { p in
+                    if p != .active { store.saveNow() }
+                }
+        }
+    }
+}
+
+final class AppDelegate: NSObject, UIApplicationDelegate {
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
+        Pref.register()
+        Diag.setup()
+        // Solid black bars for the OLED screen: content never shows through them.
+        let tab = UITabBarAppearance()
+        tab.configureWithOpaqueBackground()
+        tab.backgroundColor = .black
+        tab.shadowColor = UIColor(white: 0.17, alpha: 1)
+        UITabBar.appearance().standardAppearance = tab
+        UITabBar.appearance().scrollEdgeAppearance = tab
+        let nav = UINavigationBarAppearance()
+        nav.configureWithOpaqueBackground()
+        nav.backgroundColor = .black
+        nav.shadowColor = .clear
+        nav.titleTextAttributes = [.foregroundColor: UIColor.white]
+        nav.largeTitleTextAttributes = [.foregroundColor: UIColor.white]
+        UINavigationBar.appearance().standardAppearance = nav
+        UINavigationBar.appearance().scrollEdgeAppearance = nav
+        UINavigationBar.appearance().compactAppearance = nav
+        return true
+    }
+}
+
+enum MainTab: String {
+    case chats, topics, me
+}
+
+/// Which screen is up.
+@MainActor
+final class Router: ObservableObject {
+    static let shared = Router()
+    @Published var tab: MainTab = .chats
+    @Published var chatPath: [String] = []
+    @Published var topicsPath: [String] = []
+    @Published var showNewMatch = false
+    /// Test hooks: scroll the screen in front to a named place, and open every "If she…" list.
+    @Published var scrollTarget: String?
+    @Published var expandAll = false
+
+    func openMatch(_ id: String) {
+        showNewMatch = false
+        tab = .chats
+        chatPath = [id]
+    }
+
+    func open(_ url: URL) {
+        guard url.scheme == "talker" else { return }
+        if url.host == "_diag" { Diag.handle(url); return }
+        switch url.host ?? "" {
+        case "topics": tab = .topics
+        case "me": tab = .me
+        case "new": tab = .chats; showNewMatch = true
+        default: tab = .chats
+        }
+    }
+}
+
+struct RootView: View {
+    @EnvironmentObject var store: Store
+    @EnvironmentObject var router: Router
+
+    var body: some View {
+        TabView(selection: $router.tab) {
+            ChatsView()
+                .tabItem { Label("Chats", systemImage: "bubble.left.and.bubble.right.fill") }
+                .tag(MainTab.chats)
+            TopicsView()
+                .tabItem { Label("Topics", systemImage: "sparkles") }
+                .tag(MainTab.topics)
+            MeView()
+                .tabItem { Label("Me", systemImage: "person.crop.circle.fill") }
+                .tag(MainTab.me)
+        }
+        .overlay(alignment: .bottom) {
+            if let toast = store.toast {
+                ToastView(toast: toast)
+                    .padding(.bottom, 132)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .animation(.spring(response: 0.3, dampingFraction: 0.85), value: store.toast)
+        .task(id: store.toast?.id) {
+            guard store.toast != nil else { return }
+            do {
+                try await Task.sleep(nanoseconds: 2_800_000_000)
+                store.toast = nil
+            } catch {}
+        }
+    }
+}

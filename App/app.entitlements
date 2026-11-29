@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>application-identifier</key>
+	<string>TROLLSTORE.com.cobradarsh.talker</string>
+	<key>com.apple.developer.team-identifier</key>
+	<string>TROLLSTORE</string>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>TROLLSTORE.com.cobradarsh.talker</string>
+	</array>
+	<!-- "Last screenshot" reads the newest screenshots from Photos without a permission prompt (TrollStore keeps
+	     this entitlement). The app stays in the normal sandbox with its own container. -->
+	<key>com.apple.private.tcc.allow</key>
+	<array>
+		<string>kTCCServicePhotos</string>
+	</array>
+</dict>
+</plist>
