@@ -6,7 +6,41 @@
       "title": "Food & cravings",
       "emoji": "🍜",
       "blurb": "The easiest topic there is. Everyone has opinions and nobody feels tested.",
-      "keywords": ["food", "foodie", "eat", "biryani", "pizza", "coffee", "chai", "tea", "cook", "bake", "baking", "dessert", "momo", "pani puri", "chaat", "sushi", "ramen", "brunch", "restaurant", "cafe", "café", "spicy", "dosa", "maggi", "burger", "pasta", "hungry", "dinner", "lunch", "breakfast", "snack", "sweet tooth", "ice cream"],
+      "keywords": [
+        "food",
+        "foodie",
+        "eat",
+        "biryani",
+        "pizza",
+        "coffee",
+        "chai",
+        "tea",
+        "cook",
+        "bake",
+        "baking",
+        "dessert",
+        "momo",
+        "pani puri",
+        "chaat",
+        "sushi",
+        "ramen",
+        "brunch",
+        "restaurant",
+        "cafe",
+        "café",
+        "spicy",
+        "dosa",
+        "maggi",
+        "burger",
+        "pasta",
+        "hungry",
+        "dinner",
+        "lunch",
+        "breakfast",
+        "snack",
+        "sweet tooth",
+        "ice cream"
+      ],
       "threads": [
         {
           "id": "food-last-great",
@@ -14,9 +48,18 @@
           "say": "Important question: what's the last thing you ate that made you go quiet for a second?",
           "why": "It asks for a moment, not a favourite, so she answers with a small story.",
           "branches": [
-            {"if": "She names a dish or a place", "then": "Strong answer. Is that a found-it-by-accident place or a guarding-this-secret place?"},
-            {"if": "She can't think of one", "then": "Then we have a problem to fix. What's your order when nothing sounds good?"},
-            {"if": "She asks you the same", "then": "Mine was [dish] at [place]. I thought about it for two days."}
+            {
+              "if": "She names a dish or a place",
+              "then": "Strong answer. Is that a found-it-by-accident place or a guarding-this-secret place?"
+            },
+            {
+              "if": "She can't think of one",
+              "then": "Then we have a problem to fix. What's your order when nothing sounds good?"
+            },
+            {
+              "if": "She asks you the same",
+              "then": "Mine was [dish] at [place]. I thought about it for two days."
+            }
           ],
           "share": "Mine was [dish] at [place]. I still think about it."
         },
@@ -26,9 +69,18 @@
           "say": "Chai person or coffee person? And I need to know how seriously you take it.",
           "why": "A two-way choice is effortless to answer and tells you how she likes to spend a slow hour.",
           "branches": [
-            {"if": "Chai", "then": "Respect. Tapri chai or made-at-home-exactly-right chai?"},
-            {"if": "Coffee", "then": "Filter coffee loyalist, or the kind with opinions about beans?"},
-            {"if": "Both, or neither", "then": "Diplomatic. Suspicious, but diplomatic. What do you actually order when someone else is paying?"}
+            {
+              "if": "Chai",
+              "then": "Respect. Tapri chai or made-at-home-exactly-right chai?"
+            },
+            {
+              "if": "Coffee",
+              "then": "Filter coffee loyalist, or the kind with opinions about beans?"
+            },
+            {
+              "if": "Both, or neither",
+              "then": "Diplomatic. Suspicious, but diplomatic. What do you actually order when someone else is paying?"
+            }
           ],
           "share": "I'm a [chai/coffee] person. [One detail about how you take it]."
         },
@@ -38,9 +90,18 @@
           "say": "What's your street food hill to die on? The one you'd defend against anyone.",
           "why": "Playful stakes over something harmless. Easy to tease, easy to agree.",
           "branches": [
-            {"if": "Pani puri / golgappa", "then": "Correct answer. Now the real test: teekha or meetha?"},
-            {"if": "Something else (momos, vada pav, chaat)", "then": "Bold. Which stall though? I need coordinates."},
-            {"if": "She isn't a street food person", "then": "Okay, then what's the slightly fancy thing you'd pick instead? Not judging. Slightly judging."}
+            {
+              "if": "Pani puri / golgappa",
+              "then": "Correct answer. Now the real test: teekha or meetha?"
+            },
+            {
+              "if": "Something else (momos, vada pav, chaat)",
+              "then": "Bold. Which stall though? I need coordinates."
+            },
+            {
+              "if": "She isn't a street food person",
+              "then": "Okay, then what's the slightly fancy thing you'd pick instead? Not judging. Slightly judging."
+            }
           ],
           "share": "Mine is [street food]. I will not be taking questions."
         },
@@ -50,9 +111,18 @@
           "say": "Be honest: do you cook to relax, or does the delivery guy know you by name?",
           "why": "Self-deprecating options make it safe to answer honestly.",
           "branches": [
-            {"if": "She cooks", "then": "What's the dish people ask you to make again?"},
-            {"if": "She orders", "then": "No shame. What's the order you could place with your eyes closed?"},
-            {"if": "A bit of both", "then": "Balanced. What's the one thing you make better than any restaurant?"}
+            {
+              "if": "She cooks",
+              "then": "What's the dish people ask you to make again?"
+            },
+            {
+              "if": "She orders",
+              "then": "No shame. What's the order you could place with your eyes closed?"
+            },
+            {
+              "if": "A bit of both",
+              "then": "Balanced. What's the one thing you make better than any restaurant?"
+            }
           ],
           "share": "I can make exactly [number] things well. [Name one]."
         },
@@ -62,9 +132,18 @@
           "say": "Give me your most unpopular food opinion. I promise to only judge a little.",
           "why": "Invites a mock argument, which is the fastest way to banter.",
           "branches": [
-            {"if": "Something mild", "then": "That's not unpopular, that's just correct. Try again, I can take it."},
-            {"if": "Something truly wild", "then": "Wow. I respect the confidence. I do not respect the opinion."},
-            {"if": "She asks for yours", "then": "[Your unpopular food opinion]. I've lost friends over this."}
+            {
+              "if": "Something mild",
+              "then": "That's not unpopular, that's just correct. Try again, I can take it."
+            },
+            {
+              "if": "Something truly wild",
+              "then": "Wow. I respect the confidence. I do not respect the opinion."
+            },
+            {
+              "if": "She asks for yours",
+              "then": "[Your unpopular food opinion]. I've lost friends over this."
+            }
           ],
           "share": "Mine: [your unpopular food opinion]."
         },
@@ -74,9 +153,18 @@
           "say": "You wake up with nowhere to be. What does the perfect breakfast look like?",
           "why": "A gentle picture of a good day. Works at any hour and leads naturally to weekends.",
           "branches": [
-            {"if": "A full spread", "then": "That's not breakfast, that's an event. Who's invited?"},
-            {"if": "Just coffee or chai", "then": "Efficient. And what time is this happening, realistically?"},
-            {"if": "She describes it in detail", "then": "You've thought about this before. I like that."}
+            {
+              "if": "A full spread",
+              "then": "That's not breakfast, that's an event. Who's invited?"
+            },
+            {
+              "if": "Just coffee or chai",
+              "then": "Efficient. And what time is this happening, realistically?"
+            },
+            {
+              "if": "She describes it in detail",
+              "then": "You've thought about this before. I like that."
+            }
           ],
           "share": "Mine is [breakfast], very slowly, with [drink]."
         }
@@ -87,7 +175,41 @@
       "title": "Trips & places",
       "emoji": "🧭",
       "blurb": "Stories live here. Ask about a moment, not a list of countries.",
-      "keywords": ["travel", "trip", "wander", "mountain", "beach", "trek", "hike", "goa", "himachal", "manali", "ladakh", "kerala", "europe", "bali", "thailand", "backpack", "flight", "passport", "road trip", "roadtrip", "explore", "adventure", "solo", "vacation", "holiday", "weekend getaway", "coorg", "pondicherry", "rishikesh", "spiti", "kashmir", "sunset", "sunrise"],
+      "keywords": [
+        "travel",
+        "trip",
+        "wander",
+        "mountain",
+        "beach",
+        "trek",
+        "hike",
+        "goa",
+        "himachal",
+        "manali",
+        "ladakh",
+        "kerala",
+        "europe",
+        "bali",
+        "thailand",
+        "backpack",
+        "flight",
+        "passport",
+        "road trip",
+        "roadtrip",
+        "explore",
+        "adventure",
+        "solo",
+        "vacation",
+        "holiday",
+        "weekend getaway",
+        "coorg",
+        "pondicherry",
+        "rishikesh",
+        "spiti",
+        "kashmir",
+        "sunset",
+        "sunrise"
+      ],
       "threads": [
         {
           "id": "travel-surprised",
@@ -95,9 +217,18 @@
           "say": "Which place turned out completely different from what you expected?",
           "why": "Surprise makes people tell the story instead of naming a destination.",
           "branches": [
-            {"if": "She names a place", "then": "Different good or different what-have-I-done?"},
-            {"if": "She gives a short answer", "then": "Okay, and if you could go back for one day, what's the first thing you'd do there?"},
-            {"if": "She asks you", "then": "[Place] for me. I expected [what you expected] and got [what happened]."}
+            {
+              "if": "She names a place",
+              "then": "Different good or different what-have-I-done?"
+            },
+            {
+              "if": "She gives a short answer",
+              "then": "Okay, and if you could go back for one day, what's the first thing you'd do there?"
+            },
+            {
+              "if": "She asks you",
+              "then": "[Place] for me. I expected [what you expected] and got [what happened]."
+            }
           ],
           "share": "For me it was [place]. I expected [X] and got [Y]."
         },
@@ -107,9 +238,18 @@
           "say": "Mountains or beach? You have to defend it in one sentence.",
           "why": "The one-sentence rule turns a cliché question into a small game.",
           "branches": [
-            {"if": "Mountains", "then": "A person of taste. Sunrise-trek mountains or blanket-and-maggi mountains?"},
-            {"if": "Beach", "then": "Fair. In-the-water beach or book-under-an-umbrella beach?"},
-            {"if": "She refuses to choose", "then": "That's a lawyer's answer. Fine: which one first?"}
+            {
+              "if": "Mountains",
+              "then": "A person of taste. Sunrise-trek mountains or blanket-and-maggi mountains?"
+            },
+            {
+              "if": "Beach",
+              "then": "Fair. In-the-water beach or book-under-an-umbrella beach?"
+            },
+            {
+              "if": "She refuses to choose",
+              "then": "That's a lawyer's answer. Fine: which one first?"
+            }
           ],
           "share": "I'm team [mountains/beach], mostly because [reason]."
         },
@@ -119,9 +259,18 @@
           "say": "A free ticket lands in your inbox tonight. Where is it to?",
           "why": "It reveals what she's dreaming about right now, which is a great thing to know.",
           "branches": [
-            {"if": "She names a place", "then": "Good pick. What's the first thing you do when you land?"},
-            {"if": "Too many options", "then": "Okay, narrow it down: somewhere cold or somewhere warm?"},
-            {"if": "She asks yours", "then": "[Place]. I've had the tab open for [how long]."}
+            {
+              "if": "She names a place",
+              "then": "Good pick. What's the first thing you do when you land?"
+            },
+            {
+              "if": "Too many options",
+              "then": "Okay, narrow it down: somewhere cold or somewhere warm?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Place]. I've had the tab open for [how long]."
+            }
           ],
           "share": "Mine goes to [place]."
         },
@@ -131,9 +280,18 @@
           "say": "Are you a spreadsheet-itinerary traveller or a we'll-figure-it-out-there traveller?",
           "why": "It's secretly a compatibility question, asked lightly.",
           "branches": [
-            {"if": "Planner", "then": "So there's a colour-coded sheet. Be honest. Is there a tab for snacks?"},
-            {"if": "Wanderer", "then": "Brave. What's the best thing that happened because you had no plan?"},
-            {"if": "Somewhere between", "then": "So flights booked, everything else vibes. That's the correct amount of planning."}
+            {
+              "if": "Planner",
+              "then": "So there's a colour-coded sheet. Be honest. Is there a tab for snacks?"
+            },
+            {
+              "if": "Wanderer",
+              "then": "Brave. What's the best thing that happened because you had no plan?"
+            },
+            {
+              "if": "Somewhere between",
+              "then": "So flights booked, everything else vibes. That's the correct amount of planning."
+            }
           ],
           "share": "I'm the [planner/wanderer] type. [One line of proof]."
         },
@@ -143,9 +301,18 @@
           "say": "What's the trip story you always end up telling?",
           "why": "Everyone has one polished story. Asking for it is a gift.",
           "branches": [
-            {"if": "She tells it", "then": "Okay that's a great story. Does it get better every time you tell it? Be honest."},
-            {"if": "She says she doesn't have one", "then": "Then what's the trip you'd repeat exactly as it was?"},
-            {"if": "She asks for yours", "then": "Short version: [your trip story in one line]. The long version needs coffee."}
+            {
+              "if": "She tells it",
+              "then": "Okay that's a great story. Does it get better every time you tell it? Be honest."
+            },
+            {
+              "if": "She says she doesn't have one",
+              "then": "Then what's the trip you'd repeat exactly as it was?"
+            },
+            {
+              "if": "She asks for yours",
+              "then": "Short version: [your trip story in one line]. The long version needs coffee."
+            }
           ],
           "share": "Mine involves [place] and [what went wrong or right]."
         },
@@ -155,9 +322,18 @@
           "say": "Expert opinion needed: best weekend getaway from here?",
           "why": "Asking for her expertise is flattering without being a compliment.",
           "branches": [
-            {"if": "She recommends one", "then": "Noted. What's the one thing I must not skip there?"},
-            {"if": "She hasn't explored much", "then": "Same boat. Which place is on your list that you keep not going to?"},
-            {"if": "She asks yours", "then": "[Place]. [One reason]."}
+            {
+              "if": "She recommends one",
+              "then": "Noted. What's the one thing I must not skip there?"
+            },
+            {
+              "if": "She hasn't explored much",
+              "then": "Same boat. Which place is on your list that you keep not going to?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Place]. [One reason]."
+            }
           ],
           "share": "My pick is [place], for [reason]."
         }
@@ -168,7 +344,40 @@
       "title": "Music",
       "emoji": "🎧",
       "blurb": "Ask for one song, not a genre. One song has a reason behind it.",
-      "keywords": ["music", "song", "playlist", "spotify", "concert", "gig", "band", "guitar", "sing", "singer", "piano", "taylor", "arijit", "prateek", "kuhad", "indie", "rock", "hip hop", "rap", "bollywood", "classical", "lo-fi", "lofi", "karaoke", "coldplay", "diljit", "ap dhillon", "kpop", "k-pop", "bts", "anirudh", "rahman"],
+      "keywords": [
+        "music",
+        "song",
+        "playlist",
+        "spotify",
+        "concert",
+        "gig",
+        "band",
+        "guitar",
+        "sing",
+        "singer",
+        "piano",
+        "taylor",
+        "arijit",
+        "prateek",
+        "kuhad",
+        "indie",
+        "rock",
+        "hip hop",
+        "rap",
+        "bollywood",
+        "classical",
+        "lo-fi",
+        "lofi",
+        "karaoke",
+        "coldplay",
+        "diljit",
+        "ap dhillon",
+        "kpop",
+        "k-pop",
+        "bts",
+        "anirudh",
+        "rahman"
+      ],
       "threads": [
         {
           "id": "music-repeat",
@@ -176,9 +385,18 @@
           "say": "What song have you played an embarrassing number of times this month?",
           "why": "Specific and current. The word embarrassing gives her permission to be honest.",
           "branches": [
-            {"if": "She names a song", "then": "Listening now. Is this a windows-down song or a staring-at-the-ceiling song?"},
-            {"if": "She says she listens to everything", "then": "That's what everyone says. What was the last thing playing in your earphones?"},
-            {"if": "She asks yours", "then": "[Song] by [artist]. No regrets."}
+            {
+              "if": "She names a song",
+              "then": "Listening now. Is this a windows-down song or a staring-at-the-ceiling song?"
+            },
+            {
+              "if": "She says she listens to everything",
+              "then": "That's what everyone says. What was the last thing playing in your earphones?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Song] by [artist]. No regrets."
+            }
           ],
           "share": "Mine is [song]. It's getting out of hand."
         },
@@ -188,9 +406,18 @@
           "say": "You get the aux on a road trip. What's the first song, and what does it say about you?",
           "why": "It asks her to describe herself through a choice, which is fun rather than heavy.",
           "branches": [
-            {"if": "She picks a banger", "then": "Okay, you're allowed to keep the aux. For now."},
-            {"if": "She picks something slow", "then": "A slow start. Confident. What's song number two?"},
-            {"if": "She asks yours", "then": "[Song]. It says I peaked in [year]."}
+            {
+              "if": "She picks a banger",
+              "then": "Okay, you're allowed to keep the aux. For now."
+            },
+            {
+              "if": "She picks something slow",
+              "then": "A slow start. Confident. What's song number two?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Song]. It says I peaked in [year]."
+            }
           ],
           "share": "My opener is [song]."
         },
@@ -200,9 +427,18 @@
           "say": "Best live gig you've been to? Or the one you'd sell a kidney for.",
           "why": "Two ways to answer, so nobody gets stuck.",
           "branches": [
-            {"if": "She's been to one", "then": "Were you front-row screaming or back-with-a-drink swaying?"},
-            {"if": "She names a dream concert", "then": "Good choice. Which one song would have to be on the setlist?"},
-            {"if": "Not a concert person", "then": "Fair, crowds are a lot. Headphones-on-a-walk kind of listener then?"}
+            {
+              "if": "She's been to one",
+              "then": "Were you front-row screaming or back-with-a-drink swaying?"
+            },
+            {
+              "if": "She names a dream concert",
+              "then": "Good choice. Which one song would have to be on the setlist?"
+            },
+            {
+              "if": "Not a concert person",
+              "then": "Fair, crowds are a lot. Headphones-on-a-walk kind of listener then?"
+            }
           ],
           "share": "Mine was [artist] at [place]. [One detail]."
         },
@@ -212,9 +448,18 @@
           "say": "What's a song you love but would deny if I asked in public?",
           "why": "A tiny shared secret creates closeness quickly.",
           "branches": [
-            {"if": "She confesses", "then": "Your secret is safe. I'm adding it to a playlist called Evidence."},
-            {"if": "She says she has no shame", "then": "Admirable. Then what's the loudest song you sing alone?"},
-            {"if": "She asks yours", "then": "[Song]. Every word. This stays between us."}
+            {
+              "if": "She confesses",
+              "then": "Your secret is safe. I'm adding it to a playlist called Evidence."
+            },
+            {
+              "if": "She says she has no shame",
+              "then": "Admirable. Then what's the loudest song you sing alone?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Song]. Every word. This stays between us."
+            }
           ],
           "share": "Mine is [song]. I know every word."
         },
@@ -224,9 +469,18 @@
           "say": "What's a song that takes you straight back to school days?",
           "why": "Nostalgia is warm, and it opens the door to growing-up stories.",
           "branches": [
-            {"if": "She names one", "then": "Oh that's a time machine. Where are you when that plays? Bus, classroom, someone's birthday?"},
-            {"if": "She can't pick", "then": "Okay, easier: what was on your first ever playlist or CD?"},
-            {"if": "She asks yours", "then": "[Song]. Instantly [age] years old again."}
+            {
+              "if": "She names one",
+              "then": "Oh that's a time machine. Where are you when that plays? Bus, classroom, someone's birthday?"
+            },
+            {
+              "if": "She can't pick",
+              "then": "Okay, easier: what was on your first ever playlist or CD?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Song]. Instantly [age] years old again."
+            }
           ],
           "share": "For me it's [song]."
         },
@@ -236,9 +490,18 @@
           "say": "Which song do you know every word of, for reasons you can't explain?",
           "why": "Silly and specific. Good when the chat needs lightness.",
           "branches": [
-            {"if": "She names one", "then": "Including the rap bit? I need to know the level of commitment."},
-            {"if": "It's an ad jingle or a cartoon theme", "then": "That counts and honestly it's the best possible answer."},
-            {"if": "She asks yours", "then": "[Song]. I didn't choose this."}
+            {
+              "if": "She names one",
+              "then": "Including the rap bit? I need to know the level of commitment."
+            },
+            {
+              "if": "It's an ad jingle or a cartoon theme",
+              "then": "That counts and honestly it's the best possible answer."
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Song]. I didn't choose this."
+            }
           ],
           "share": "Mine is [song], unfortunately."
         }
@@ -249,7 +512,36 @@
       "title": "Shows & films",
       "emoji": "🎬",
       "blurb": "Great for inside jokes later. Remember what she quotes.",
-      "keywords": ["movie", "film", "series", "show", "netflix", "prime", "hotstar", "binge", "anime", "friends", "the office", "sitcom", "thriller", "horror", "romcom", "rom-com", "marvel", "harry potter", "kdrama", "k-drama", "documentary", "true crime", "cinema", "srk", "shah rukh", "brooklyn", "succession", "panchayat"],
+      "keywords": [
+        "movie",
+        "film",
+        "series",
+        "show",
+        "netflix",
+        "prime",
+        "hotstar",
+        "binge",
+        "anime",
+        "friends",
+        "the office",
+        "sitcom",
+        "thriller",
+        "horror",
+        "romcom",
+        "rom-com",
+        "marvel",
+        "harry potter",
+        "kdrama",
+        "k-drama",
+        "documentary",
+        "true crime",
+        "cinema",
+        "srk",
+        "shah rukh",
+        "brooklyn",
+        "succession",
+        "panchayat"
+      ],
       "threads": [
         {
           "id": "screen-comfort",
@@ -257,9 +549,18 @@
           "say": "What's your comfort show? The one you rewatch instead of starting something new.",
           "why": "Comfort shows say a lot about someone, and everyone enjoys naming theirs.",
           "branches": [
-            {"if": "She names one", "then": "Solid. How many rewatches are we talking? Single digits?"},
-            {"if": "It's one you know too", "then": "Okay now I have to ask: which character are you, and which one do you think you are?"},
-            {"if": "She asks yours", "then": "[Show]. I've seen [episode or season] more times than is healthy."}
+            {
+              "if": "She names one",
+              "then": "Solid. How many rewatches are we talking? Single digits?"
+            },
+            {
+              "if": "It's one you know too",
+              "then": "Okay now I have to ask: which character are you, and which one do you think you are?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Show]. I've seen [episode or season] more times than is healthy."
+            }
           ],
           "share": "Mine is [show]."
         },
@@ -269,9 +570,18 @@
           "say": "What's the last thing you watched and then would not shut up about?",
           "why": "It asks for enthusiasm, and enthusiasm is easy to respond to.",
           "branches": [
-            {"if": "She recommends something", "then": "Sold. Sell it to me in one line, no spoilers."},
-            {"if": "Nothing recently", "then": "A drought. What are you in the mood for: something funny or something that ruins your week?"},
-            {"if": "She asks yours", "then": "[Title]. I've recommended it to [number] people and counting."}
+            {
+              "if": "She recommends something",
+              "then": "Sold. Sell it to me in one line, no spoilers."
+            },
+            {
+              "if": "Nothing recently",
+              "then": "A drought. What are you in the mood for: something funny or something that ruins your week?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Title]. I've recommended it to [number] people and counting."
+            }
           ],
           "share": "Mine was [title]."
         },
@@ -281,9 +591,18 @@
           "say": "Which hugely loved show or film did nothing for you? This is a safe space.",
           "why": "A harmless disagreement is more fun than agreement.",
           "branches": [
-            {"if": "She names something you like", "then": "I'm going to pretend I didn't read that. What went wrong?"},
-            {"if": "She names something you also dislike", "then": "Finally, someone said it."},
-            {"if": "She plays it safe", "then": "Come on, there's one. I won't tell the internet."}
+            {
+              "if": "She names something you like",
+              "then": "I'm going to pretend I didn't read that. What went wrong?"
+            },
+            {
+              "if": "She names something you also dislike",
+              "then": "Finally, someone said it."
+            },
+            {
+              "if": "She plays it safe",
+              "then": "Come on, there's one. I won't tell the internet."
+            }
           ],
           "share": "Mine is [title]. I tried. Twice."
         },
@@ -293,9 +612,18 @@
           "say": "Movie hall order: caramel, cheese or salted? This matters more than you think.",
           "why": "Tiny, silly stakes. A good one when you want a quick reply.",
           "branches": [
-            {"if": "Caramel", "then": "Sweet tooth confirmed. Do you share or is it one tub each?"},
-            {"if": "Cheese or salted", "then": "Classic. And are you a trailers person or a walk-in-at-the-last-second person?"},
-            {"if": "No popcorn at all", "then": "Interesting. Suspicious, but interesting. What's the snack then?"}
+            {
+              "if": "Caramel",
+              "then": "Sweet tooth confirmed. Do you share or is it one tub each?"
+            },
+            {
+              "if": "Cheese or salted",
+              "then": "Classic. And are you a trailers person or a walk-in-at-the-last-second person?"
+            },
+            {
+              "if": "No popcorn at all",
+              "then": "Interesting. Suspicious, but interesting. What's the snack then?"
+            }
           ],
           "share": "I'm a [flavour] person and I don't share."
         },
@@ -305,9 +633,18 @@
           "say": "Which fictional character do you relate to more than you'd like to admit?",
           "why": "It lets her describe herself sideways, which is easier than directly.",
           "branches": [
-            {"if": "She names one", "then": "That explains a lot, and I mean that in the best way. Which part of them?"},
-            {"if": "She can't decide", "then": "Then which character would your friends say you are? They're usually right."},
-            {"if": "She asks yours", "then": "[Character]. Mostly the [trait] part."}
+            {
+              "if": "She names one",
+              "then": "That explains a lot, and I mean that in the best way. Which part of them?"
+            },
+            {
+              "if": "She can't decide",
+              "then": "Then which character would your friends say you are? They're usually right."
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Character]. Mostly the [trait] part."
+            }
           ],
           "share": "Mine is [character]."
         },
@@ -317,9 +654,18 @@
           "say": "Is there a film you can quote start to finish? I feel like you have one.",
           "why": "A light guess about her invites a correction, and corrections keep chats moving.",
           "branches": [
-            {"if": "She has one", "then": "Knew it. Best line from it, go."},
-            {"if": "She doesn't", "then": "Okay, then which one have you seen the most times? Same thing, basically."},
-            {"if": "She asks yours", "then": "[Film]. It's a problem at parties."}
+            {
+              "if": "She has one",
+              "then": "Knew it. Best line from it, go."
+            },
+            {
+              "if": "She doesn't",
+              "then": "Okay, then which one have you seen the most times? Same thing, basically."
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Film]. It's a problem at parties."
+            }
           ],
           "share": "Mine is [film]."
         }
@@ -330,7 +676,39 @@
       "title": "Work & ambitions",
       "emoji": "💼",
       "blurb": "Skip the job title. Ask what the day feels like and what she'd rather be doing.",
-      "keywords": ["work", "job", "office", "career", "startup", "founder", "engineer", "developer", "designer", "doctor", "lawyer", "teacher", "architect", "consultant", "marketing", "finance", "analyst", "product", "manager", "mba", "student", "phd", "research", "freelance", "writer", "journalist", "ca ", "chartered", "psychologist", "hr", "data"],
+      "keywords": [
+        "work",
+        "job",
+        "office",
+        "career",
+        "startup",
+        "founder",
+        "engineer",
+        "developer",
+        "designer",
+        "doctor",
+        "lawyer",
+        "teacher",
+        "architect",
+        "consultant",
+        "marketing",
+        "finance",
+        "analyst",
+        "product",
+        "manager",
+        "mba",
+        "student",
+        "phd",
+        "research",
+        "freelance",
+        "writer",
+        "journalist",
+        "ca ",
+        "chartered",
+        "psychologist",
+        "hr",
+        "data"
+      ],
       "threads": [
         {
           "id": "work-good-day",
@@ -338,9 +716,18 @@
           "say": "What does a good day at work look like for you? Not the job title, the actual day.",
           "why": "Shows you care about her life, not her designation.",
           "branches": [
-            {"if": "She describes it", "then": "That sounds like you actually like it. Rare. What's the part you'd happily never do again?"},
-            {"if": "She says work is stressful", "then": "That sounds tiring. What's the first thing you do when you finally log off?"},
-            {"if": "She asks about yours", "then": "A good day for me is [what a good work day looks like]."}
+            {
+              "if": "She describes it",
+              "then": "That sounds like you actually like it. Rare. What's the part you'd happily never do again?"
+            },
+            {
+              "if": "She says work is stressful",
+              "then": "That sounds tiring. What's the first thing you do when you finally log off?"
+            },
+            {
+              "if": "She asks about yours",
+              "then": "A good day for me is [what a good work day looks like]."
+            }
           ],
           "share": "A good day for me is [describe]."
         },
@@ -350,9 +737,18 @@
           "say": "What did ten-year-old you want to become? And how far off are we?",
           "why": "Playful, a little personal, and almost always funny.",
           "branches": [
-            {"if": "Something adorable (astronaut, teacher)", "then": "That's adorable. Is there still a small part of you that would take the job?"},
-            {"if": "She actually became it", "then": "Wait, you did it? Ten-year-old you must be unbearable about this."},
-            {"if": "She asks yours", "then": "[Childhood dream]. I've made peace with it. Mostly."}
+            {
+              "if": "Something adorable (astronaut, teacher)",
+              "then": "That's adorable. Is there still a small part of you that would take the job?"
+            },
+            {
+              "if": "She actually became it",
+              "then": "Wait, you did it? Ten-year-old you must be unbearable about this."
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Childhood dream]. I've made peace with it. Mostly."
+            }
           ],
           "share": "I wanted to be [childhood dream]."
         },
@@ -362,9 +758,18 @@
           "say": "If money was sorted, what would you do with your weekdays?",
           "why": "This is where people light up. Listen closely to the answer.",
           "branches": [
-            {"if": "She has a dream version", "then": "That's very specific. You've planned this. What's step one?"},
-            {"if": "She'd keep her job", "then": "That's the best possible answer. What makes it worth it?"},
-            {"if": "She asks yours", "then": "[What you'd do]. I'd be very bad at it and very happy."}
+            {
+              "if": "She has a dream version",
+              "then": "That's very specific. You've planned this. What's step one?"
+            },
+            {
+              "if": "She'd keep her job",
+              "then": "That's the best possible answer. What makes it worth it?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[What you'd do]. I'd be very bad at it and very happy."
+            }
           ],
           "share": "I'd [what you'd do]."
         },
@@ -374,9 +779,18 @@
           "say": "What are you weirdly good at that isn't on your CV?",
           "why": "Invites a small brag, and people like someone who lets them brag.",
           "branches": [
-            {"if": "She names a skill", "then": "That's a real talent. How did you find that out?"},
-            {"if": "She says nothing special", "then": "Not accepting that. Parallel parking? Remembering birthdays? Picking the ripe mango?"},
-            {"if": "She asks yours", "then": "[Odd skill]. It has never once been useful."}
+            {
+              "if": "She names a skill",
+              "then": "That's a real talent. How did you find that out?"
+            },
+            {
+              "if": "She says nothing special",
+              "then": "Not accepting that. Parallel parking? Remembering birthdays? Picking the ripe mango?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Odd skill]. It has never once been useful."
+            }
           ],
           "share": "Mine is [odd skill]."
         },
@@ -386,9 +800,18 @@
           "say": "What's something you're trying to get better at right now?",
           "why": "Forward-looking and a little vulnerable, without being heavy.",
           "branches": [
-            {"if": "She shares something", "then": "I like that. How's it going, honestly?"},
-            {"if": "She says she's too busy", "then": "Fair. What would it be if you had one free evening a week?"},
-            {"if": "She asks yours", "then": "[What you're learning]. Progress is slow but real."}
+            {
+              "if": "She shares something",
+              "then": "I like that. How's it going, honestly?"
+            },
+            {
+              "if": "She says she's too busy",
+              "then": "Fair. What would it be if you had one free evening a week?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[What you're learning]. Progress is slow but real."
+            }
           ],
           "share": "I'm trying to get better at [thing]."
         }
@@ -399,7 +822,33 @@
       "title": "Growing up",
       "emoji": "🪁",
       "blurb": "Warm and personal without being intense. Save one of these for when it's going well.",
-      "keywords": ["childhood", "school", "college", "hostel", "family", "sibling", "sister", "brother", "mom", "mum", "dad", "parents", "hometown", "home town", "grew up", "nani", "dadi", "cousin", "nostalgia", "90s", "2000s", "born", "raised", "army kid", "boarding"],
+      "keywords": [
+        "childhood",
+        "school",
+        "college",
+        "hostel",
+        "family",
+        "sibling",
+        "sister",
+        "brother",
+        "mom",
+        "mum",
+        "dad",
+        "parents",
+        "hometown",
+        "home town",
+        "grew up",
+        "nani",
+        "dadi",
+        "cousin",
+        "nostalgia",
+        "90s",
+        "2000s",
+        "born",
+        "raised",
+        "army kid",
+        "boarding"
+      ],
       "threads": [
         {
           "id": "childhood-bench",
@@ -407,9 +856,18 @@
           "say": "What kind of kid were you? Front bench, back bench, or staring out the window?",
           "why": "Three clear options make it easy, and each one leads somewhere.",
           "branches": [
-            {"if": "Front bench", "then": "Teacher's favourite. Did the back benchers copy your homework?"},
-            {"if": "Back bench", "then": "I knew it. What was the best thing you got away with?"},
-            {"if": "Window", "then": "A daydreamer. What were you thinking about out there?"}
+            {
+              "if": "Front bench",
+              "then": "Teacher's favourite. Did the back benchers copy your homework?"
+            },
+            {
+              "if": "Back bench",
+              "then": "I knew it. What was the best thing you got away with?"
+            },
+            {
+              "if": "Window",
+              "then": "A daydreamer. What were you thinking about out there?"
+            }
           ],
           "share": "I was a [front bench/back bench/window] kid."
         },
@@ -419,9 +877,18 @@
           "say": "Where did your summer holidays usually go? Nani's house, cousins, somewhere else?",
           "why": "Almost everyone has a warm memory here.",
           "branches": [
-            {"if": "She describes a place", "then": "That sounds perfect. What's the one smell or taste that takes you back there?"},
-            {"if": "Holidays were at home", "then": "Home summers count. What was the daily routine? Cartoons, cricket, mangoes?"},
-            {"if": "She asks yours", "then": "Mine were at [place]. [One detail]."}
+            {
+              "if": "She describes a place",
+              "then": "That sounds perfect. What's the one smell or taste that takes you back there?"
+            },
+            {
+              "if": "Holidays were at home",
+              "then": "Home summers count. What was the daily routine? Cartoons, cricket, mangoes?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "Mine were at [place]. [One detail]."
+            }
           ],
           "share": "Mine were at [place]."
         },
@@ -431,9 +898,18 @@
           "say": "What's a snack from childhood you'd pay too much money for today?",
           "why": "Nostalgia plus food. Hard to go wrong.",
           "branches": [
-            {"if": "She names one", "then": "Oh that's a deep cut. Canteen memory or after-school memory?"},
-            {"if": "It still exists", "then": "Then it's decided, that's the first thing we're getting."},
-            {"if": "She asks yours", "then": "[Snack]. I've checked. They don't make it the same."}
+            {
+              "if": "She names one",
+              "then": "Oh that's a deep cut. Canteen memory or after-school memory?"
+            },
+            {
+              "if": "It still exists",
+              "then": "Then it's decided, that's the first thing we're getting."
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Snack]. I've checked. They don't make it the same."
+            }
           ],
           "share": "Mine is [snack]."
         },
@@ -443,9 +919,18 @@
           "say": "Which cartoon did you run home from school for?",
           "why": "Instant shared-era bonding.",
           "branches": [
-            {"if": "She names one you know", "then": "Elite choice. Can you still sing the title song? Don't lie."},
-            {"if": "She names one you don't", "then": "I somehow missed that one. What was it about? Sell it to me."},
-            {"if": "She asks yours", "then": "[Cartoon]. Non-negotiable."}
+            {
+              "if": "She names one you know",
+              "then": "Elite choice. Can you still sing the title song? Don't lie."
+            },
+            {
+              "if": "She names one you don't",
+              "then": "I somehow missed that one. What was it about? Sell it to me."
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Cartoon]. Non-negotiable."
+            }
           ],
           "share": "Mine was [cartoon]."
         },
@@ -455,9 +940,18 @@
           "say": "What's the most trouble you got into as a kid? I want the director's cut.",
           "why": "A mischief story shows her playful side.",
           "branches": [
-            {"if": "She tells a story", "then": "That's brilliant. Did your parents ever find out the full version?"},
-            {"if": "She was a good kid", "then": "Not even once? Not even a forged signature on a diary note?"},
-            {"if": "She asks yours", "then": "Short version: [your mischief story]."}
+            {
+              "if": "She tells a story",
+              "then": "That's brilliant. Did your parents ever find out the full version?"
+            },
+            {
+              "if": "She was a good kid",
+              "then": "Not even once? Not even a forged signature on a diary note?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "Short version: [your mischief story]."
+            }
           ],
           "share": "Mine involved [what happened]."
         },
@@ -467,9 +961,18 @@
           "say": "In your family, who are you: the responsible one, the funny one, or the wildcard?",
           "why": "Tells you about her family without asking about her family.",
           "branches": [
-            {"if": "Responsible one", "then": "So you're the one everyone calls when something breaks. Who gets to look after you?"},
-            {"if": "Funny one or wildcard", "then": "I had a feeling. What's the story they bring up at every family function?"},
-            {"if": "She asks yours", "then": "I'm the [role]. It's a full-time position."}
+            {
+              "if": "Responsible one",
+              "then": "So you're the one everyone calls when something breaks. Who gets to look after you?"
+            },
+            {
+              "if": "Funny one or wildcard",
+              "then": "I had a feeling. What's the story they bring up at every family function?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "I'm the [role]. It's a full-time position."
+            }
           ],
           "share": "I'm the [role] one."
         }
@@ -480,7 +983,35 @@
       "title": "Weekends & small joys",
       "emoji": "☕",
       "blurb": "How she spends free time is how a date with her would feel.",
-      "keywords": ["weekend", "sunday", "saturday", "lazy", "sleep", "nap", "morning", "night owl", "hobby", "paint", "read", "plants", "yoga", "run", "brunch", "relax", "chill", "homebody", "introvert", "ambivert", "extrovert", "party", "board game", "gaming", "journal", "self care", "me time"],
+      "keywords": [
+        "weekend",
+        "sunday",
+        "saturday",
+        "lazy",
+        "sleep",
+        "nap",
+        "morning",
+        "night owl",
+        "hobby",
+        "paint",
+        "read",
+        "plants",
+        "yoga",
+        "run",
+        "brunch",
+        "relax",
+        "chill",
+        "homebody",
+        "introvert",
+        "ambivert",
+        "extrovert",
+        "party",
+        "board game",
+        "gaming",
+        "journal",
+        "self care",
+        "me time"
+      ],
       "threads": [
         {
           "id": "weekend-sunday",
@@ -488,9 +1019,18 @@
           "say": "Walk me through your ideal Sunday, hour by hour. No skipping the lazy parts.",
           "why": "Paints a picture you can later turn into a plan together.",
           "branches": [
-            {"if": "She describes it", "then": "I'd like to formally apply for a spot somewhere between brunch and the nap."},
-            {"if": "It's all sleep", "then": "A professional. What gets you out of bed on a Sunday, if anything?"},
-            {"if": "She asks yours", "then": "Mine starts late, involves [activity], and ends with [how it ends]."}
+            {
+              "if": "She describes it",
+              "then": "I'd like to formally apply for a spot somewhere between brunch and the nap."
+            },
+            {
+              "if": "It's all sleep",
+              "then": "A professional. What gets you out of bed on a Sunday, if anything?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "Mine starts late, involves [activity], and ends with [how it ends]."
+            }
           ],
           "share": "Mine is [describe your Sunday]."
         },
@@ -500,9 +1040,18 @@
           "say": "Are you a morning person, or does your brain switch on at 11pm?",
           "why": "Quick, relatable, and useful for knowing when to text her.",
           "branches": [
-            {"if": "Morning", "then": "Voluntarily? What do you do with all that morning?"},
-            {"if": "Night", "then": "Same hours then. What's the 1am activity: shows, thoughts, or snacks?"},
-            {"if": "She asks yours", "then": "I'm a [morning/night] person. My best ideas arrive at [time]."}
+            {
+              "if": "Morning",
+              "then": "Voluntarily? What do you do with all that morning?"
+            },
+            {
+              "if": "Night",
+              "then": "Same hours then. What's the 1am activity: shows, thoughts, or snacks?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "I'm a [morning/night] person. My best ideas arrive at [time]."
+            }
           ],
           "share": "I'm a [morning/night] person."
         },
@@ -512,9 +1061,18 @@
           "say": "What's a small thing that reliably makes your day better?",
           "why": "Gentle and positive. You also learn how to make her day better.",
           "branches": [
-            {"if": "She names something", "then": "That's a good one. I'm stealing it. When did you last get one?"},
-            {"if": "She says food or sleep", "then": "The classics. Be specific though: which food?"},
-            {"if": "She asks yours", "then": "[Small joy]. Works every time."}
+            {
+              "if": "She names something",
+              "then": "That's a good one. I'm stealing it. When did you last get one?"
+            },
+            {
+              "if": "She says food or sleep",
+              "then": "The classics. Be specific though: which food?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Small joy]. Works every time."
+            }
           ],
           "share": "Mine is [small joy]."
         },
@@ -524,9 +1082,18 @@
           "say": "After a long week, what's your reset: people, or absolutely no people?",
           "why": "An honest question an introvert can ask naturally, and it finds out if your rhythms fit.",
           "branches": [
-            {"if": "No people", "then": "Understood completely. What does the no-people evening look like?"},
-            {"if": "People", "then": "So you're the one making plans in the group chat. Big group or two close friends?"},
-            {"if": "She asks yours", "then": "Honestly, no people for a bit, then one good conversation. This counts as one."}
+            {
+              "if": "No people",
+              "then": "Understood completely. What does the no-people evening look like?"
+            },
+            {
+              "if": "People",
+              "then": "So you're the one making plans in the group chat. Big group or two close friends?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "Honestly, no people for a bit, then one good conversation. This counts as one."
+            }
           ],
           "share": "I recharge with [how you recharge]."
         },
@@ -536,9 +1103,18 @@
           "say": "What do you lose track of time doing?",
           "why": "Finds the thing she loves without asking 'what are your hobbies'.",
           "branches": [
-            {"if": "She names it", "then": "How long have you been doing that? And when do I get to see proof?"},
-            {"if": "Scrolling", "then": "Honest. What does your feed think you're obsessed with?"},
-            {"if": "She asks yours", "then": "[Your thing]. I look up and it's three hours later."}
+            {
+              "if": "She names it",
+              "then": "How long have you been doing that? And when do I get to see proof?"
+            },
+            {
+              "if": "Scrolling",
+              "then": "Honest. What does your feed think you're obsessed with?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Your thing]. I look up and it's three hours later."
+            }
           ],
           "share": "For me it's [your thing]."
         },
@@ -548,9 +1124,18 @@
           "say": "What's been the best part of your week so far?",
           "why": "Better than 'how was your day' because it asks for one good thing.",
           "branches": [
-            {"if": "She shares something", "then": "That's a good week. What made it happen?"},
-            {"if": "Rough week", "then": "That sounds like a lot. Want to vent, or want a distraction? I can do either."},
-            {"if": "She asks yours", "then": "Honestly? [Best part of your week]. And this chat is doing well in the rankings."}
+            {
+              "if": "She shares something",
+              "then": "That's a good week. What made it happen?"
+            },
+            {
+              "if": "Rough week",
+              "then": "That sounds like a lot. Want to vent, or want a distraction? I can do either."
+            },
+            {
+              "if": "She asks yours",
+              "then": "Honestly? [Best part of your week]. And this chat is doing well in the rankings."
+            }
           ],
           "share": "Mine was [best part]."
         }
@@ -561,7 +1146,25 @@
       "title": "Hot takes",
       "emoji": "🌶️",
       "blurb": "Tiny arguments about things that don't matter. This is where banter comes from.",
-      "keywords": ["opinion", "debate", "unpopular", "hot take", "controversial", "pineapple", "argue", "sarcasm", "sarcastic", "banter", "witty", "humour", "humor", "funny", "memes", "meme", "overthink"],
+      "keywords": [
+        "opinion",
+        "debate",
+        "unpopular",
+        "hot take",
+        "controversial",
+        "pineapple",
+        "argue",
+        "sarcasm",
+        "sarcastic",
+        "banter",
+        "witty",
+        "humour",
+        "humor",
+        "funny",
+        "memes",
+        "meme",
+        "overthink"
+      ],
       "threads": [
         {
           "id": "opinions-hill",
@@ -569,9 +1172,18 @@
           "say": "What's a small, completely harmless hill you will die on?",
           "why": "Gives her a stage for a strong opinion about nothing.",
           "branches": [
-            {"if": "She has one", "then": "I respect how ready you were with that. Okay, convince me."},
-            {"if": "She needs an example", "then": "Like: the middle seat gets both armrests. That's mine. Your turn."},
-            {"if": "You disagree", "then": "This is going to be a problem between us. A fun one."}
+            {
+              "if": "She has one",
+              "then": "I respect how ready you were with that. Okay, convince me."
+            },
+            {
+              "if": "She needs an example",
+              "then": "Like: the middle seat gets both armrests. That's mine. Your turn."
+            },
+            {
+              "if": "You disagree",
+              "then": "This is going to be a problem between us. A fun one."
+            }
           ],
           "share": "Mine: [your harmless hill]."
         },
@@ -581,9 +1193,18 @@
           "say": "Serious question. Is Maggi a meal or a snack?",
           "why": "Everyone has an answer and nobody can be offended.",
           "branches": [
-            {"if": "Meal", "then": "At what time of day? Because 2am Maggi is its own food group."},
-            {"if": "Snack", "then": "Tell that to every hostel in the country. How do you make yours?"},
-            {"if": "Depends", "then": "Depends is not an answer. I need a ruling."}
+            {
+              "if": "Meal",
+              "then": "At what time of day? Because 2am Maggi is its own food group."
+            },
+            {
+              "if": "Snack",
+              "then": "Tell that to every hostel in the country. How do you make yours?"
+            },
+            {
+              "if": "Depends",
+              "then": "Depends is not an answer. I need a ruling."
+            }
           ],
           "share": "My ruling: [meal/snack]."
         },
@@ -593,9 +1214,18 @@
           "say": "Compatibility check: voice notes, yes or no?",
           "why": "Fun, and it tells you how she likes to communicate. Useful if you're better at talking than typing, or the reverse.",
           "branches": [
-            {"if": "Yes", "then": "How long is too long? I need the limit in seconds."},
-            {"if": "No", "then": "Good. I was worried you'd send a four-minute one and I'd have to find earphones."},
-            {"if": "She asks you", "then": "Honestly, I'm a [typing/voice note] person. [One reason]."}
+            {
+              "if": "Yes",
+              "then": "How long is too long? I need the limit in seconds."
+            },
+            {
+              "if": "No",
+              "then": "Good. I was worried you'd send a four-minute one and I'd have to find earphones."
+            },
+            {
+              "if": "She asks you",
+              "then": "Honestly, I'm a [typing/voice note] person. [One reason]."
+            }
           ],
           "share": "I'm a [typing/voice note] person."
         },
@@ -605,9 +1235,18 @@
           "say": "One alarm, or seven alarms five minutes apart?",
           "why": "A ten-second question. Use it when replies have been short.",
           "branches": [
-            {"if": "One", "then": "A functional adult. I've read about people like you."},
-            {"if": "Seven", "then": "And which number actually works? Be honest."},
-            {"if": "She asks you", "then": "[Your number]. The first [few] are decorative."}
+            {
+              "if": "One",
+              "then": "A functional adult. I've read about people like you."
+            },
+            {
+              "if": "Seven",
+              "then": "And which number actually works? Be honest."
+            },
+            {
+              "if": "She asks you",
+              "then": "[Your number]. The first [few] are decorative."
+            }
           ],
           "share": "I'm a [number]-alarm person."
         },
@@ -617,9 +1256,18 @@
           "say": "Quick game. I name a thing, you say overrated or underrated. First one: brunch.",
           "why": "Rapid-fire rounds build rhythm, and rhythm feels like chemistry.",
           "branches": [
-            {"if": "She plays", "then": "Okay next: long drives. Then you give me one."},
-            {"if": "She gives you one back", "then": "[Overrated/Underrated], and I'll defend that. Next for you: sunsets."},
-            {"if": "It's going well", "then": "Last one, high stakes: texting all day versus one good call."}
+            {
+              "if": "She plays",
+              "then": "Okay next: long drives. Then you give me one."
+            },
+            {
+              "if": "She gives you one back",
+              "then": "[Overrated/Underrated], and I'll defend that. Next for you: sunsets."
+            },
+            {
+              "if": "It's going well",
+              "then": "Last one, high stakes: texting all day versus one good call."
+            }
           ],
           "share": "Have a few ready: brunch, long drives, sunsets, birthdays, monsoon, group trips."
         },
@@ -629,11 +1277,41 @@
           "say": "At what battery percentage do you start to panic?",
           "why": "Absurdly small, which is why it works. Everyone has a number.",
           "branches": [
-            {"if": "A high number (30%+)", "then": "A planner. You carry a power bank too, don't you?"},
-            {"if": "A low number", "then": "Living on the edge. Have you ever been stranded at 1%?"},
-            {"if": "She asks yours", "then": "[Your number]%. Below that I become a different person."}
+            {
+              "if": "A high number (30%+)",
+              "then": "A planner. You carry a power bank too, don't you?"
+            },
+            {
+              "if": "A low number",
+              "then": "Living on the edge. Have you ever been stranded at 1%?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Your number]%. Below that I become a different person."
+            }
           ],
           "share": "Mine is [number]%."
+        },
+        {
+          "id": "opinions-verdict",
+          "title": "Need your verdict",
+          "say": "I need a verdict on something real: [a small true dilemma, like two weekend plans]. What would you do?",
+          "why": "Being asked for advice feels good, and you see how she thinks. Only use a real dilemma.",
+          "branches": [
+            {
+              "if": "She picks one",
+              "then": "Done, I'm going with that. If it goes badly, I know who to blame."
+            },
+            {
+              "if": "She asks for details",
+              "then": "[The honest details]. You're taking this more seriously than I did, and I like it."
+            },
+            {
+              "if": "She gives a third option",
+              "then": "That's better than both of mine. Do you do consulting?"
+            }
+          ],
+          "share": ""
         }
       ]
     },
@@ -642,7 +1320,23 @@
       "title": "What ifs",
       "emoji": "🎲",
       "blurb": "Hypotheticals let two people be silly together. Use one when the chat feels like an interview.",
-      "keywords": ["imagine", "hypothetical", "what if", "dream", "bucket list", "superpower", "lottery", "fantasy", "sci-fi", "scifi", "random", "weird", "quirky", "spontaneous", "curious"],
+      "keywords": [
+        "imagine",
+        "hypothetical",
+        "what if",
+        "dream",
+        "bucket list",
+        "superpower",
+        "lottery",
+        "fantasy",
+        "sci-fi",
+        "scifi",
+        "random",
+        "weird",
+        "quirky",
+        "spontaneous",
+        "curious"
+      ],
       "threads": [
         {
           "id": "whatif-useless-power",
@@ -650,9 +1344,18 @@
           "say": "You get one useless superpower. What is it?",
           "why": "The word useless removes all pressure to be clever.",
           "branches": [
-            {"if": "She invents one", "then": "That's actually useful and I'm jealous. Mine would be always finding parking."},
-            {"if": "She asks for an example", "then": "Like: always knowing which queue is fastest. Or never dropping your phone on your face. Go."},
-            {"if": "She asks yours", "then": "[Your useless superpower]."}
+            {
+              "if": "She invents one",
+              "then": "That's actually useful and I'm jealous. Mine would be always finding parking."
+            },
+            {
+              "if": "She asks for an example",
+              "then": "Like: always knowing which queue is fastest. Or never dropping your phone on your face. Go."
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Your useless superpower]."
+            }
           ],
           "share": "Mine: [your useless superpower]."
         },
@@ -662,9 +1365,18 @@
           "say": "You have to open a small shop or café tomorrow. What does it sell?",
           "why": "A daydream she's probably already had.",
           "branches": [
-            {"if": "She describes it", "then": "I'd be a regular. What's it called?"},
-            {"if": "She's unsure", "then": "I'll narrow it: books, plants, or baked things?"},
-            {"if": "She asks yours", "then": "[What your shop sells]. It would lose money and I'd love it."}
+            {
+              "if": "She describes it",
+              "then": "I'd be a regular. What's it called?"
+            },
+            {
+              "if": "She's unsure",
+              "then": "I'll narrow it: books, plants, or baked things?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[What your shop sells]. It would lose money and I'd love it."
+            }
           ],
           "share": "Mine would sell [thing]."
         },
@@ -674,9 +1386,18 @@
           "say": "Three people at your dinner table, anyone from any time. Who's coming?",
           "why": "A classic for a reason. Her guest list is a map of what she cares about.",
           "branches": [
-            {"if": "She names them", "then": "Great table. Who do you sit next to, and who's doing all the talking?"},
-            {"if": "Family or friends", "then": "That's a sweet answer. What's on the menu?"},
-            {"if": "She asks yours", "then": "[Three guests]. It would be chaos."}
+            {
+              "if": "She names them",
+              "then": "Great table. Who do you sit next to, and who's doing all the talking?"
+            },
+            {
+              "if": "Family or friends",
+              "then": "That's a sweet answer. What's on the menu?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Three guests]. It would be chaos."
+            }
           ],
           "share": "Mine: [three guests]."
         },
@@ -686,9 +1407,18 @@
           "say": "One day in any decade, just to look around. Which one?",
           "why": "Leads to music, clothes, family stories. Lots of exits.",
           "branches": [
-            {"if": "She picks one", "then": "What's the first thing you do? Clothes, music, food?"},
-            {"if": "The future", "then": "Brave. What's the one thing you'd want to check on?"},
-            {"if": "She asks yours", "then": "[Decade], mostly for [reason]."}
+            {
+              "if": "She picks one",
+              "then": "What's the first thing you do? Clothes, music, food?"
+            },
+            {
+              "if": "The future",
+              "then": "Brave. What's the one thing you'd want to check on?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Decade], mostly for [reason]."
+            }
           ],
           "share": "I'd pick [decade]."
         },
@@ -698,9 +1428,18 @@
           "say": "You get ₹10 lakh but it has to be spent within a week, on nothing sensible. What's the plan?",
           "why": "The nothing-sensible rule makes it play, not finance.",
           "branches": [
-            {"if": "She has a plan", "then": "That's an excellent use of money. Is there a plus-one in this plan?"},
-            {"if": "She'd sneak in something sensible", "then": "Disqualified. No SIPs. Try again."},
-            {"if": "She asks yours", "then": "[Your plan]. Zero regrets."}
+            {
+              "if": "She has a plan",
+              "then": "That's an excellent use of money. Is there a plus-one in this plan?"
+            },
+            {
+              "if": "She'd sneak in something sensible",
+              "then": "Disqualified. No SIPs. Try again."
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Your plan]. Zero regrets."
+            }
           ],
           "share": "Mine: [your plan]."
         },
@@ -710,9 +1449,18 @@
           "say": "Zombie apocalypse. Are you the planner, the fighter, or the first to go? Be honest.",
           "why": "Self-deprecating fun, and you get to form a team.",
           "branches": [
-            {"if": "Planner or fighter", "then": "Perfect, I'll be the one carrying snacks. Every team needs one."},
-            {"if": "First to go", "then": "Honesty. I respect it. I'd last maybe a day longer."},
-            {"if": "She asks yours", "then": "I'm the [role]. Realistically."}
+            {
+              "if": "Planner or fighter",
+              "then": "Perfect, I'll be the one carrying snacks. Every team needs one."
+            },
+            {
+              "if": "First to go",
+              "then": "Honesty. I respect it. I'd last maybe a day longer."
+            },
+            {
+              "if": "She asks yours",
+              "then": "I'm the [role]. Realistically."
+            }
           ],
           "share": "I'd be the [role]."
         }
@@ -723,7 +1471,36 @@
       "title": "This city",
       "emoji": "🏙️",
       "blurb": "Local talk turns into date plans very naturally. Remember every place she mentions.",
-      "keywords": ["mumbai", "bombay", "delhi", "bangalore", "bengaluru", "hyderabad", "pune", "chennai", "kolkata", "gurgaon", "gurugram", "noida", "ahmedabad", "jaipur", "kochi", "goa", "city", "moved", "new here", "local", "bandra", "indiranagar", "koramangala", "hauz khas", "traffic", "metro", "monsoon", "rain"],
+      "keywords": [
+        "mumbai",
+        "bombay",
+        "delhi",
+        "bangalore",
+        "bengaluru",
+        "hyderabad",
+        "pune",
+        "chennai",
+        "kolkata",
+        "gurgaon",
+        "gurugram",
+        "noida",
+        "ahmedabad",
+        "jaipur",
+        "kochi",
+        "goa",
+        "city",
+        "moved",
+        "new here",
+        "local",
+        "bandra",
+        "indiranagar",
+        "koramangala",
+        "hauz khas",
+        "traffic",
+        "metro",
+        "monsoon",
+        "rain"
+      ],
       "threads": [
         {
           "id": "city-your-spot",
@@ -731,9 +1508,18 @@
           "say": "What's your spot in this city? The one you'd take someone who's visiting for the first time.",
           "why": "You learn a place she loves. That's a future plan, waiting.",
           "branches": [
-            {"if": "She names a place", "then": "I've [been / never been]. What do you order there, or is it more about the place?"},
-            {"if": "She's new here", "then": "Then we're both exploring. What's the one place you've been meaning to try?"},
-            {"if": "She asks yours", "then": "[Your spot]. [Why you like it]."}
+            {
+              "if": "She names a place",
+              "then": "I've [been / never been]. What do you order there, or is it more about the place?"
+            },
+            {
+              "if": "She's new here",
+              "then": "Then we're both exploring. What's the one place you've been meaning to try?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Your spot]. [Why you like it]."
+            }
           ],
           "share": "Mine is [your spot]."
         },
@@ -743,9 +1529,18 @@
           "say": "Are you from here originally, or did the city adopt you?",
           "why": "A softer way to ask where she's from, and it gets a story.",
           "branches": [
-            {"if": "From here", "then": "A local. Then you owe me one recommendation tourists don't know about."},
-            {"if": "She moved here", "then": "From where? And what do you miss most, apart from the food?"},
-            {"if": "She asks you", "then": "I'm [from here / from elsewhere]. [One line about it]."}
+            {
+              "if": "From here",
+              "then": "A local. Then you owe me one recommendation tourists don't know about."
+            },
+            {
+              "if": "She moved here",
+              "then": "From where? And what do you miss most, apart from the food?"
+            },
+            {
+              "if": "She asks you",
+              "then": "I'm [from here / from elsewhere]. [One line about it]."
+            }
           ],
           "share": "I'm [from here / moved from elsewhere]."
         },
@@ -755,9 +1550,18 @@
           "say": "Tell me one place here that's criminally underrated.",
           "why": "People love sharing a secret spot.",
           "branches": [
-            {"if": "She shares one", "then": "Adding it to my list. Should I go on my own, or does it need a guide?"},
-            {"if": "She won't tell", "then": "Gatekeeping. I respect it. What would it take to earn the name?"},
-            {"if": "She asks yours", "then": "[Underrated place]. Don't tell anyone."}
+            {
+              "if": "She shares one",
+              "then": "Adding it to my list. Should I go on my own, or does it need a guide?"
+            },
+            {
+              "if": "She won't tell",
+              "then": "Gatekeeping. I respect it. What would it take to earn the name?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Underrated place]. Don't tell anyone."
+            }
           ],
           "share": "Mine is [place]."
         },
@@ -767,9 +1571,18 @@
           "say": "It's pouring outside. What's the plan?",
           "why": "Cosy and visual. Especially good in monsoon or on a grey day.",
           "branches": [
-            {"if": "Stay in", "then": "Correct. Chai and pakoda, or blanket and a film?"},
-            {"if": "Go out in it", "then": "A romantic. Long drive or a walk with a bad umbrella?"},
-            {"if": "She asks yours", "then": "[Your rainy-day plan]."}
+            {
+              "if": "Stay in",
+              "then": "Correct. Chai and pakoda, or blanket and a film?"
+            },
+            {
+              "if": "Go out in it",
+              "then": "A romantic. Long drive or a walk with a bad umbrella?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Your rainy-day plan]."
+            }
           ],
           "share": "Mine is [rainy-day plan]."
         },
@@ -779,9 +1592,18 @@
           "say": "Which time of day is this city at its best, according to you?",
           "why": "Slightly poetic, still easy. Shows you notice things.",
           "branches": [
-            {"if": "Early morning", "then": "Before the traffic wakes up. What are you doing out at that hour?"},
-            {"if": "Late night", "then": "Agreed. Where do you end up at midnight when you're hungry?"},
-            {"if": "She asks yours", "then": "[Time of day]. [Where you like to be then]."}
+            {
+              "if": "Early morning",
+              "then": "Before the traffic wakes up. What are you doing out at that hour?"
+            },
+            {
+              "if": "Late night",
+              "then": "Agreed. Where do you end up at midnight when you're hungry?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Time of day]. [Where you like to be then]."
+            }
           ],
           "share": "For me it's [time of day]."
         }
@@ -792,7 +1614,34 @@
       "title": "Books & rabbit holes",
       "emoji": "📚",
       "blurb": "For when she seems thoughtful. Curiosity is attractive in both directions.",
-      "keywords": ["book", "read", "reader", "novel", "fiction", "poetry", "poem", "writing", "podcast", "history", "science", "psychology", "philosophy", "space", "astronomy", "learn", "nerd", "geek", "trivia", "quiz", "documentary", "kindle", "library", "murakami", "curious", "ted"],
+      "keywords": [
+        "book",
+        "read",
+        "reader",
+        "novel",
+        "fiction",
+        "poetry",
+        "poem",
+        "writing",
+        "podcast",
+        "history",
+        "science",
+        "psychology",
+        "philosophy",
+        "space",
+        "astronomy",
+        "learn",
+        "nerd",
+        "geek",
+        "trivia",
+        "quiz",
+        "documentary",
+        "kindle",
+        "library",
+        "murakami",
+        "curious",
+        "ted"
+      ],
       "threads": [
         {
           "id": "curiosity-rabbit-hole",
@@ -800,9 +1649,18 @@
           "say": "What's the last thing you went down an internet rabbit hole about?",
           "why": "Shows what her mind does when nobody's watching.",
           "branches": [
-            {"if": "She shares one", "then": "And what's the best thing you learned down there? I want the highlight."},
-            {"if": "It's something odd", "then": "That's wonderfully specific. How did it even start?"},
-            {"if": "She asks yours", "then": "[Your rabbit hole]. Three hours. No regrets."}
+            {
+              "if": "She shares one",
+              "then": "And what's the best thing you learned down there? I want the highlight."
+            },
+            {
+              "if": "It's something odd",
+              "then": "That's wonderfully specific. How did it even start?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Your rabbit hole]. Three hours. No regrets."
+            }
           ],
           "share": "Mine was [topic]."
         },
@@ -812,9 +1670,18 @@
           "say": "Is there a book that rearranged your brain a little?",
           "why": "Deeper than 'favourite book', and still easy to answer.",
           "branches": [
-            {"if": "She names one", "then": "What did it change? Even something small."},
-            {"if": "Not a reader", "then": "Fair. A film or a conversation that did the same thing?"},
-            {"if": "She asks yours", "then": "[Book]. I read it at [when] and it stuck."}
+            {
+              "if": "She names one",
+              "then": "What did it change? Even something small."
+            },
+            {
+              "if": "Not a reader",
+              "then": "Fair. A film or a conversation that did the same thing?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Book]. I read it at [when] and it stuck."
+            }
           ],
           "share": "Mine is [book]."
         },
@@ -824,9 +1691,18 @@
           "say": "Give me your best useless fact. I collect them.",
           "why": "Quirky, quick, and you get to trade one back.",
           "branches": [
-            {"if": "She gives one", "then": "That's going straight into the collection. Here's one back: [your fact]."},
-            {"if": "She has none", "then": "I'll start. [Your fact]. Now you owe me one by tomorrow."},
-            {"if": "She fact-checks you", "then": "Fact-checking on a first conversation. I like you already."}
+            {
+              "if": "She gives one",
+              "then": "That's going straight into the collection. Here's one back: [your fact]."
+            },
+            {
+              "if": "She has none",
+              "then": "I'll start. [Your fact]. Now you owe me one by tomorrow."
+            },
+            {
+              "if": "She fact-checks you",
+              "then": "Fact-checking on a first conversation. I like you already."
+            }
           ],
           "share": "Keep one ready: [your favourite useless fact]."
         },
@@ -836,9 +1712,18 @@
           "say": "What do you put on when you're cooking or commuting? Podcast, music, silence?",
           "why": "Everyday and specific. Good for finding overlap.",
           "branches": [
-            {"if": "Podcasts", "then": "Which one would you make me listen to first?"},
-            {"if": "Music", "then": "What's the commute playlist called? They always have a name."},
-            {"if": "Silence", "then": "Rare and powerful. What do you think about?"}
+            {
+              "if": "Podcasts",
+              "then": "Which one would you make me listen to first?"
+            },
+            {
+              "if": "Music",
+              "then": "What's the commute playlist called? They always have a name."
+            },
+            {
+              "if": "Silence",
+              "then": "Rare and powerful. What do you think about?"
+            }
           ],
           "share": "I usually put on [what you listen to]."
         },
@@ -848,9 +1733,18 @@
           "say": "If you had to teach a 20-minute class on anything, no prep, what's the topic?",
           "why": "Finds her real expertise, which is often not her job.",
           "branches": [
-            {"if": "She names a topic", "then": "I'd sign up. What's the first slide?"},
-            {"if": "She says nothing", "then": "Everyone has one. Mine's embarrassing, if that helps: [your topic]."},
-            {"if": "She asks yours", "then": "[Your topic]. I'd overrun by an hour."}
+            {
+              "if": "She names a topic",
+              "then": "I'd sign up. What's the first slide?"
+            },
+            {
+              "if": "She says nothing",
+              "then": "Everyone has one. Mine's embarrassing, if that helps: [your topic]."
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Your topic]. I'd overrun by an hour."
+            }
           ],
           "share": "Mine would be [your topic]."
         }
@@ -861,7 +1755,26 @@
       "title": "A little deeper",
       "emoji": "🌙",
       "blurb": "For when it's already warm. One at a time, and always answer it yourself too.",
-      "keywords": ["values", "meaningful", "deep", "honest", "genuine", "long term", "long-term", "relationship", "serious", "life partner", "marriage", "emotional", "therapy", "kind", "kindness", "family oriented", "grounded", "growth"],
+      "keywords": [
+        "values",
+        "meaningful",
+        "deep",
+        "honest",
+        "genuine",
+        "long term",
+        "long-term",
+        "relationship",
+        "serious",
+        "life partner",
+        "marriage",
+        "emotional",
+        "therapy",
+        "kind",
+        "kindness",
+        "family oriented",
+        "grounded",
+        "growth"
+      ],
       "threads": [
         {
           "id": "deeper-proud",
@@ -869,9 +1782,18 @@
           "say": "What's something you're quietly proud of that most people don't know?",
           "why": "It invites her to be seen. Only ask when the chat is warm.",
           "branches": [
-            {"if": "She shares", "then": "That's genuinely impressive. Thank you for telling me."},
-            {"if": "She deflects with a joke", "then": "I'll allow the joke. The real answer can wait till you feel like it."},
-            {"if": "She asks yours", "then": "[Something you're proud of]. I don't say it out loud much."}
+            {
+              "if": "She shares",
+              "then": "That's genuinely impressive. Thank you for telling me."
+            },
+            {
+              "if": "She deflects with a joke",
+              "then": "I'll allow the joke. The real answer can wait till you feel like it."
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Something you're proud of]. I don't say it out loud much."
+            }
           ],
           "share": "Mine is [something you're proud of]."
         },
@@ -881,9 +1803,18 @@
           "say": "What's something you've changed your mind about in the last few years?",
           "why": "Shows how she thinks and grows. A thoughtful person enjoys this one.",
           "branches": [
-            {"if": "She shares", "then": "What changed it? A person, or just time?"},
-            {"if": "She needs a moment", "then": "No rush. I'll go first if you like."},
-            {"if": "She asks yours", "then": "[What you changed your mind about]."}
+            {
+              "if": "She shares",
+              "then": "What changed it? A person, or just time?"
+            },
+            {
+              "if": "She needs a moment",
+              "then": "No rush. I'll go first if you like."
+            },
+            {
+              "if": "She asks yours",
+              "then": "[What you changed your mind about]."
+            }
           ],
           "share": "I've changed my mind about [thing]."
         },
@@ -893,9 +1824,18 @@
           "say": "How would your closest friend describe you in three words? And would they be right?",
           "why": "Easier than describing herself, and the second question adds play.",
           "branches": [
-            {"if": "She gives three", "then": "I can already believe two of those. Which one do you argue with?"},
-            {"if": "She gives funny ones", "then": "Your friends sound great. What would you add that they'd miss?"},
-            {"if": "She asks yours", "then": "[Three words]. They're being generous with the last one."}
+            {
+              "if": "She gives three",
+              "then": "I can already believe two of those. Which one do you argue with?"
+            },
+            {
+              "if": "She gives funny ones",
+              "then": "Your friends sound great. What would you add that they'd miss?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Three words]. They're being generous with the last one."
+            }
           ],
           "share": "Mine would be [three words]."
         },
@@ -905,9 +1845,18 @@
           "say": "What's a piece of advice you actually took?",
           "why": "Short question, real answer. Often leads to who matters to her.",
           "branches": [
-            {"if": "She shares it", "then": "Who said it? They sound worth knowing."},
-            {"if": "She says she never listens", "then": "Honest. What's advice you ignored and were right to?"},
-            {"if": "She asks yours", "then": "[Advice you took]. From [who]."}
+            {
+              "if": "She shares it",
+              "then": "Who said it? They sound worth knowing."
+            },
+            {
+              "if": "She says she never listens",
+              "then": "Honest. What's advice you ignored and were right to?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Advice you took]. From [who]."
+            }
           ],
           "share": "Mine: [advice]."
         },
@@ -917,9 +1866,18 @@
           "say": "What are you hoping to find on here? No wrong answers.",
           "why": "Clear and respectful. Better asked plainly than guessed at.",
           "branches": [
-            {"if": "Something serious", "then": "Same. I'd rather take it slow and get it right."},
-            {"if": "Seeing where it goes", "then": "That works. I'm enjoying where this one is going so far."},
-            {"if": "She asks you", "then": "[What you're honestly looking for]."}
+            {
+              "if": "Something serious",
+              "then": "Same. I'd rather take it slow and get it right."
+            },
+            {
+              "if": "Seeing where it goes",
+              "then": "That works. I'm enjoying where this one is going so far."
+            },
+            {
+              "if": "She asks you",
+              "then": "[What you're honestly looking for]."
+            }
           ],
           "share": "I'm looking for [what you're honestly looking for]."
         },
@@ -929,9 +1887,18 @@
           "say": "What does a really good ordinary day look like for you? Not a holiday, just a Tuesday done right.",
           "why": "Values, described as a day. It's intimate without being intense.",
           "branches": [
-            {"if": "She describes it", "then": "That sounds like a good life in miniature. How often does that Tuesday happen?"},
-            {"if": "She says she hasn't had one lately", "then": "Then you're due one. What's the first thing that would have to change?"},
-            {"if": "She asks yours", "then": "[Your good ordinary day]."}
+            {
+              "if": "She describes it",
+              "then": "That sounds like a good life in miniature. How often does that Tuesday happen?"
+            },
+            {
+              "if": "She says she hasn't had one lately",
+              "then": "Then you're due one. What's the first thing that would have to change?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Your good ordinary day]."
+            }
           ],
           "share": "Mine is [describe]."
         }
@@ -942,7 +1909,42 @@
       "title": "Outdoors & movement",
       "emoji": "🥾",
       "blurb": "Sport, treks, walks. An activity she likes is a ready-made second date.",
-      "keywords": ["gym", "fitness", "workout", "run", "running", "marathon", "trek", "hike", "cycling", "cycle", "swim", "yoga", "pilates", "dance", "dancer", "football", "cricket", "badminton", "tennis", "pickleball", "basketball", "climb", "surf", "scuba", "dive", "ski", "sports", "walk", "outdoors", "nature", "camping", "ipl", "f1", "formula 1"],
+      "keywords": [
+        "gym",
+        "fitness",
+        "workout",
+        "run",
+        "running",
+        "marathon",
+        "trek",
+        "hike",
+        "cycling",
+        "cycle",
+        "swim",
+        "yoga",
+        "pilates",
+        "dance",
+        "dancer",
+        "football",
+        "cricket",
+        "badminton",
+        "tennis",
+        "pickleball",
+        "basketball",
+        "climb",
+        "surf",
+        "scuba",
+        "dive",
+        "ski",
+        "sports",
+        "walk",
+        "outdoors",
+        "nature",
+        "camping",
+        "ipl",
+        "f1",
+        "formula 1"
+      ],
       "threads": [
         {
           "id": "outdoors-trek-gym",
@@ -950,9 +1952,18 @@
           "say": "Are you a sunrise-trek person, or a the-gym-counts-as-outdoors person?",
           "why": "Both options are a bit funny, so neither feels like the wrong answer.",
           "branches": [
-            {"if": "Trek person", "then": "Voluntarily awake at 5am. What's the best view you've earned that way?"},
-            {"if": "Gym or neither", "then": "Sensible. What's your version of exercise that doesn't feel like exercise?"},
-            {"if": "She asks yours", "then": "I'm [which one]. [One line]."}
+            {
+              "if": "Trek person",
+              "then": "Voluntarily awake at 5am. What's the best view you've earned that way?"
+            },
+            {
+              "if": "Gym or neither",
+              "then": "Sensible. What's your version of exercise that doesn't feel like exercise?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "I'm [which one]. [One line]."
+            }
           ],
           "share": "I'm more of a [trek/gym/walk] person."
         },
@@ -962,9 +1973,18 @@
           "say": "Did you play any sport growing up, or were you the designated cheerleader?",
           "why": "Finds a competitive streak, or a funny story about not having one.",
           "branches": [
-            {"if": "She played", "then": "Were you good, or enthusiastic? Both are valid."},
-            {"if": "She didn't", "then": "Someone has to hold the water bottles. What were you doing instead?"},
-            {"if": "She asks yours", "then": "[Sport]. I was [good/enthusiastic]."}
+            {
+              "if": "She played",
+              "then": "Were you good, or enthusiastic? Both are valid."
+            },
+            {
+              "if": "She didn't",
+              "then": "Someone has to hold the water bottles. What were you doing instead?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Sport]. I was [good/enthusiastic]."
+            }
           ],
           "share": "I played [sport]."
         },
@@ -974,9 +1994,18 @@
           "say": "Do you actually follow cricket, or do you show up for the big matches and the snacks?",
           "why": "Lets her be a fan or not without any wrong answer.",
           "branches": [
-            {"if": "Real fan", "then": "Okay, which team, and how much does it hurt?"},
-            {"if": "Snacks only", "then": "The honest majority. What's the match snack?"},
-            {"if": "She asks you", "then": "I'm a [real fan/snacks fan]. [Team or snack]."}
+            {
+              "if": "Real fan",
+              "then": "Okay, which team, and how much does it hurt?"
+            },
+            {
+              "if": "Snacks only",
+              "then": "The honest majority. What's the match snack?"
+            },
+            {
+              "if": "She asks you",
+              "then": "I'm a [real fan/snacks fan]. [Team or snack]."
+            }
           ],
           "share": "I'm a [real fan/snacks fan]."
         },
@@ -986,9 +2015,18 @@
           "say": "Long walk with no destination: yes or no?",
           "why": "A yes here is practically an invitation for later.",
           "branches": [
-            {"if": "Yes", "then": "Good. With music, with a podcast, or with conversation?"},
-            {"if": "No", "then": "A destination person. What's worth walking to, then?"},
-            {"if": "She asks you", "then": "Yes, always. Especially [when or where]."}
+            {
+              "if": "Yes",
+              "then": "Good. With music, with a podcast, or with conversation?"
+            },
+            {
+              "if": "No",
+              "then": "A destination person. What's worth walking to, then?"
+            },
+            {
+              "if": "She asks you",
+              "then": "Yes, always. Especially [when or where]."
+            }
           ],
           "share": "I'm a yes. I do my best thinking on walks."
         },
@@ -998,9 +2036,18 @@
           "say": "Is there something you've always wanted to try? Surfing, climbing, salsa, anything.",
           "why": "Whatever she says is a date idea she invented herself.",
           "branches": [
-            {"if": "She names something", "then": "What's stopped you so far? Because that sounds very doable."},
-            {"if": "She's tried everything", "then": "Then what's the one you'd happily do again tomorrow?"},
-            {"if": "She asks yours", "then": "[Thing you want to try]. I'd be terrible at first."}
+            {
+              "if": "She names something",
+              "then": "What's stopped you so far? Because that sounds very doable."
+            },
+            {
+              "if": "She's tried everything",
+              "then": "Then what's the one you'd happily do again tomorrow?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Thing you want to try]. I'd be terrible at first."
+            }
           ],
           "share": "Mine is [thing you want to try]."
         }
@@ -1011,7 +2058,30 @@
       "title": "Pets & animals",
       "emoji": "🐾",
       "blurb": "If there's an animal in her photos, start here. People love talking about their pets.",
-      "keywords": ["dog", "puppy", "doggo", "cat", "kitten", "pet", "pets", "animal", "beagle", "labrador", "lab", "golden retriever", "indie", "shih tzu", "pug", "husky", "paw", "foster", "rescue", "bird", "horse", "aquarium"],
+      "keywords": [
+        "dog",
+        "puppy",
+        "doggo",
+        "cat",
+        "kitten",
+        "pet",
+        "pets",
+        "animal",
+        "beagle",
+        "labrador",
+        "lab",
+        "golden retriever",
+        "indie",
+        "shih tzu",
+        "pug",
+        "husky",
+        "paw",
+        "foster",
+        "rescue",
+        "bird",
+        "horse",
+        "aquarium"
+      ],
       "threads": [
         {
           "id": "animals-dog-cat",
@@ -1019,9 +2089,18 @@
           "say": "Dog person or cat person? Think carefully, a lot depends on this.",
           "why": "Mock seriousness about a light choice.",
           "branches": [
-            {"if": "Dog", "then": "Good. Big dog that thinks it's small, or small dog that thinks it's big?"},
-            {"if": "Cat", "then": "So you like being ignored by something adorable. Understood."},
-            {"if": "Both", "then": "The correct answer. Do you have one, or just a camera roll of strangers' pets?"}
+            {
+              "if": "Dog",
+              "then": "Good. Big dog that thinks it's small, or small dog that thinks it's big?"
+            },
+            {
+              "if": "Cat",
+              "then": "So you like being ignored by something adorable. Understood."
+            },
+            {
+              "if": "Both",
+              "then": "The correct answer. Do you have one, or just a camera roll of strangers' pets?"
+            }
           ],
           "share": "I'm a [dog/cat] person."
         },
@@ -1031,9 +2110,18 @@
           "say": "I need to know everything about the [dog/cat] in your photos. Name, age, criminal record.",
           "why": "Criminal record is the hook. She'll have a story.",
           "branches": [
-            {"if": "She introduces the pet", "then": "Great name. What's the worst thing they've ever destroyed?"},
-            {"if": "It's not her pet", "then": "A borrowed dog. Smart. Whose is it, and do they know they're in your profile?"},
-            {"if": "She sends a photo", "then": "Okay I understand the hype now. Who's really in charge at home?"}
+            {
+              "if": "She introduces the pet",
+              "then": "Great name. What's the worst thing they've ever destroyed?"
+            },
+            {
+              "if": "It's not her pet",
+              "then": "A borrowed dog. Smart. Whose is it, and do they know they're in your profile?"
+            },
+            {
+              "if": "She sends a photo",
+              "then": "Okay I understand the hype now. Who's really in charge at home?"
+            }
           ],
           "share": "If you have a pet: [name and one funny habit]."
         },
@@ -1043,9 +2131,18 @@
           "say": "If you were an animal, which one, and why is it a cat that sleeps 16 hours?",
           "why": "Silly on purpose. The guess gives her something to push back on.",
           "branches": [
-            {"if": "She agrees", "then": "I knew it. Respect. What's the nap schedule?"},
-            {"if": "She picks another animal", "then": "Okay, that's a much cooler answer than mine. Explain."},
-            {"if": "She asks yours", "then": "[Animal]. Mostly because [reason]."}
+            {
+              "if": "She agrees",
+              "then": "I knew it. Respect. What's the nap schedule?"
+            },
+            {
+              "if": "She picks another animal",
+              "then": "Okay, that's a much cooler answer than mine. Explain."
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Animal]. Mostly because [reason]."
+            }
           ],
           "share": "I'd be a [animal]."
         },
@@ -1055,11 +2152,286 @@
           "say": "If you could get any pet tomorrow, no practical concerns, what is it and what's its name?",
           "why": "The name is the fun part. People have names saved up.",
           "branches": [
-            {"if": "She has a name ready", "then": "You've thought about this before. That's a great name."},
-            {"if": "She's undecided", "then": "Okay: something that needs walks, or something that judges you from a shelf?"},
-            {"if": "She asks yours", "then": "A [animal] called [name]."}
+            {
+              "if": "She has a name ready",
+              "then": "You've thought about this before. That's a great name."
+            },
+            {
+              "if": "She's undecided",
+              "then": "Okay: something that needs walks, or something that judges you from a shelf?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "A [animal] called [name]."
+            }
           ],
           "share": "Mine: a [animal] called [name]."
+        }
+      ]
+    },
+    {
+      "id": "guess",
+      "title": "Playful guesses",
+      "emoji": "🔮",
+      "blurb": "Guess something about her instead of asking. Being wrong is as good as being right, because she gets to correct you.",
+      "keywords": [
+        "guess",
+        "mystery",
+        "mysterious",
+        "intuition",
+        "vibe",
+        "vibes",
+        "personality",
+        "zodiac",
+        "astrology",
+        "mbti",
+        "infj",
+        "intj",
+        "enfp"
+      ],
+      "threads": [
+        {
+          "id": "guess-group-chat",
+          "title": "The group chat theory",
+          "say": "I have a theory that you reply to the group chat three days late with 'omg just saw this'. Confirm or deny.",
+          "why": "A harmless guess she can happily correct, and it tells you how she texts.",
+          "branches": [
+            {
+              "if": "Confirmed",
+              "then": "Knew it. What's your record for the longest unread chat?"
+            },
+            {
+              "if": "Denied",
+              "then": "So you're the one who replies in four seconds. That's a different kind of power."
+            },
+            {
+              "if": "She guesses about you",
+              "then": "[Honest answer about your texting habits]. I contain multitudes."
+            }
+          ],
+          "share": "I'm the [fast/slow] replier in my groups."
+        },
+        {
+          "id": "guess-cafe-order",
+          "title": "Guess the order",
+          "say": "Let me guess your café order. Something that takes longer to say than to drink?",
+          "why": "A light tease about a choice, never about her.",
+          "branches": [
+            {
+              "if": "You're right",
+              "then": "I should do this professionally. What is it exactly?"
+            },
+            {
+              "if": "You're wrong",
+              "then": "Okay, so it's a no-nonsense order. I respect that more, honestly."
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Your order]. Predictable, I know."
+            }
+          ],
+          "share": "Mine is [your order]."
+        },
+        {
+          "id": "guess-school-subject",
+          "title": "Suspiciously good at",
+          "say": "You seem like you were suspiciously good at one subject in school. I'm guessing English. Close?",
+          "why": "A guess that flatters a little and opens school stories.",
+          "branches": [
+            {
+              "if": "Close",
+              "then": "I can tell from how you write. Were your essays the ones read out to the class?"
+            },
+            {
+              "if": "Way off",
+              "then": "Okay, which one then? And was it the subject or the teacher?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Your subject]. Everything else was a group effort."
+            }
+          ],
+          "share": "Mine was [subject]."
+        },
+        {
+          "id": "guess-hidden-talent",
+          "title": "The talent not on the profile",
+          "say": "I feel like you have one oddly specific talent that isn't on your profile. Am I right?",
+          "why": "Almost everyone has one, and it's fun to reveal.",
+          "branches": [
+            {
+              "if": "She reveals it",
+              "then": "That's better than anything I imagined. How did you find out you could do that?"
+            },
+            {
+              "if": "She says no",
+              "then": "Not accepting that. Perfect parallel parking? Always picking the ripe mango?"
+            },
+            {
+              "if": "She asks yours",
+              "then": "[Your odd talent]. It has never once been useful."
+            }
+          ],
+          "share": "Mine is [odd talent]."
+        },
+        {
+          "id": "guess-sunrise",
+          "title": "Sunrise person or never",
+          "say": "Going by your photos, you're either a 6am sunrise person or you've never seen one on purpose. Which?",
+          "why": "Two funny extremes, so either answer is easy.",
+          "branches": [
+            {
+              "if": "Sunrise person",
+              "then": "Voluntarily. What's the best one you've caught?"
+            },
+            {
+              "if": "Never on purpose",
+              "then": "Same team. What's the latest you've stayed up for a good reason?"
+            },
+            {
+              "if": "She asks you",
+              "then": "[Honest answer]. Sunsets are more my speed."
+            }
+          ],
+          "share": "I'm a [sunrise/sunset] person."
+        }
+      ]
+    },
+    {
+      "id": "feel",
+      "title": "How it felt",
+      "emoji": "💭",
+      "blurb": "Facts end a topic, feelings open it. Use these right after she mentions something that mattered to her.",
+      "keywords": [
+        "moved",
+        "shifted",
+        "relocated",
+        "new job",
+        "quit",
+        "resigned",
+        "first time",
+        "solo",
+        "alone",
+        "switched",
+        "graduated",
+        "performed",
+        "finished",
+        "nervous",
+        "scared",
+        "excited",
+        "proud",
+        "stressed",
+        "tired",
+        "exhausted",
+        "rough",
+        "hectic",
+        "overwhelmed"
+      ],
+      "threads": [
+        {
+          "id": "feel-new-city",
+          "title": "The first week",
+          "say": "Moving somewhere new on your own is a big thing. What was the first week actually like?",
+          "why": "Asks for the feeling, not the logistics, so she tells you something real.",
+          "branches": [
+            {
+              "if": "It was exciting",
+              "then": "What was the moment it started feeling like yours?"
+            },
+            {
+              "if": "It was hard",
+              "then": "That sounds like a lot to carry. What got you through it?"
+            },
+            {
+              "if": "She asks you",
+              "then": "[A time you started somewhere new, and how it felt]."
+            }
+          ],
+          "share": "When I [moved/started something new], it felt [how it felt]."
+        },
+        {
+          "id": "feel-what-made-you",
+          "title": "What made you pick it",
+          "say": "I'm curious, what made you pick [her field or hobby], of all things? Was there a moment you just knew?",
+          "why": "Softer than 'why', and it asks for the story behind a choice.",
+          "branches": [
+            {
+              "if": "She tells the story",
+              "then": "I like that. Does it still feel the way it did then?"
+            },
+            {
+              "if": "It just happened",
+              "then": "The best things usually do. What keeps you at it?"
+            },
+            {
+              "if": "She asks you",
+              "then": "For me it was [how you ended up in your field or hobby]."
+            }
+          ],
+          "share": "I ended up in [your field] because [short true reason]."
+        },
+        {
+          "id": "feel-better-than-expected",
+          "title": "Better than expected",
+          "say": "What's something you did recently that felt better than you expected?",
+          "why": "Small, positive and personal. Works on a slow day.",
+          "branches": [
+            {
+              "if": "She shares",
+              "then": "That sounds like a good surprise. What made it land so well?"
+            },
+            {
+              "if": "Nothing comes to mind",
+              "then": "Then what's something you're looking forward to this month?"
+            },
+            {
+              "if": "She asks you",
+              "then": "[Something recent that surprised you in a good way]."
+            }
+          ],
+          "share": "For me it was [something recent]."
+        },
+        {
+          "id": "feel-first-time",
+          "title": "The first time",
+          "say": "Do you remember the first time you tried [thing she loves]? What was that like?",
+          "why": "Takes her back to a beginning, which people enjoy retelling.",
+          "branches": [
+            {
+              "if": "She remembers it",
+              "then": "And did you know right away, or did it grow on you?"
+            },
+            {
+              "if": "It went badly",
+              "then": "And you still went back. I respect that. What changed?"
+            },
+            {
+              "if": "She asks you",
+              "then": "My first time [doing your thing] went [how it went]."
+            }
+          ],
+          "share": "My first attempt at [your thing] was [how it went]."
+        },
+        {
+          "id": "feel-rough-day",
+          "title": "Vent or distraction",
+          "say": "That sounds exhausting, honestly. Do you want to vent a bit more, or do you want a distraction? I can do either.",
+          "why": "Listens first and lets her choose, instead of jumping in with fixes.",
+          "branches": [
+            {
+              "if": "Vent",
+              "then": "Go for it. I'm listening, and I won't offer a single solution unless you ask."
+            },
+            {
+              "if": "Distraction",
+              "then": "Done. Important question: what's the best thing you ate this week?"
+            },
+            {
+              "if": "She says she's fine",
+              "then": "Okay. The offer stands whenever. For now, something lighter: [a fun question]."
+            }
+          ],
+          "share": ""
         }
       ]
     }
@@ -1171,7 +2543,20 @@
     {
       "id": "open-pet",
       "cue": "A dog or cat in her photos",
-      "keywords": ["dog", "puppy", "cat", "kitten", "pet", "beagle", "labrador", "retriever", "indie", "pug", "husky", "shih tzu"],
+      "keywords": [
+        "dog",
+        "puppy",
+        "cat",
+        "kitten",
+        "pet",
+        "beagle",
+        "labrador",
+        "retriever",
+        "indie",
+        "pug",
+        "husky",
+        "shih tzu"
+      ],
       "lines": [
         "I need to know everything about the [dog/cat]. Name, age, criminal record.",
         "Be honest, is the [dog/cat] the real reason this profile works?",
@@ -1181,7 +2566,23 @@
     {
       "id": "open-travel",
       "cue": "A travel or mountain or beach photo",
-      "keywords": ["travel", "trip", "mountain", "beach", "trek", "hike", "goa", "ladakh", "manali", "europe", "bali", "sunset", "wander", "passport", "backpack"],
+      "keywords": [
+        "travel",
+        "trip",
+        "mountain",
+        "beach",
+        "trek",
+        "hike",
+        "goa",
+        "ladakh",
+        "manali",
+        "europe",
+        "bali",
+        "sunset",
+        "wander",
+        "passport",
+        "backpack"
+      ],
       "lines": [
         "That [place] photo looks like there's a story behind it. Planned trip or happy accident?",
         "Okay, where is that photo from, and how do I get an itinerary?",
@@ -1191,7 +2592,22 @@
     {
       "id": "open-food",
       "cue": "Food, coffee or cooking in her profile",
-      "keywords": ["food", "foodie", "coffee", "chai", "biryani", "pizza", "cook", "bake", "dessert", "brunch", "sushi", "ramen", "momos", "cafe"],
+      "keywords": [
+        "food",
+        "foodie",
+        "coffee",
+        "chai",
+        "biryani",
+        "pizza",
+        "cook",
+        "bake",
+        "dessert",
+        "brunch",
+        "sushi",
+        "ramen",
+        "momos",
+        "cafe"
+      ],
       "lines": [
         "A fellow [food] person. Where's the best one in the city? I'll trust your answer completely.",
         "Important question before anything else: what's your comfort order?",
@@ -1201,7 +2617,17 @@
     {
       "id": "open-books",
       "cue": "Books or reading",
-      "keywords": ["book", "read", "reader", "novel", "poetry", "kindle", "library", "murakami", "fiction"],
+      "keywords": [
+        "book",
+        "read",
+        "reader",
+        "novel",
+        "poetry",
+        "kindle",
+        "library",
+        "murakami",
+        "fiction"
+      ],
       "lines": [
         "What are you reading right now? And is it good, or are you finishing it out of stubbornness?",
         "A reader. What's the book you'd press into a stranger's hands?",
@@ -1211,7 +2637,23 @@
     {
       "id": "open-fitness",
       "cue": "Gym, running, yoga or sport",
-      "keywords": ["gym", "fitness", "run", "running", "marathon", "yoga", "pilates", "cycling", "swim", "football", "badminton", "tennis", "pickleball", "dance", "climb"],
+      "keywords": [
+        "gym",
+        "fitness",
+        "run",
+        "running",
+        "marathon",
+        "yoga",
+        "pilates",
+        "cycling",
+        "swim",
+        "football",
+        "badminton",
+        "tennis",
+        "pickleball",
+        "dance",
+        "climb"
+      ],
       "lines": [
         "[Activity] person. Is that a discipline thing or a keeps-me-sane thing?",
         "How early are we talking for the [activity]? I need to know if you're one of those 5am people.",
@@ -1221,7 +2663,19 @@
     {
       "id": "open-music",
       "cue": "Music, concerts or an instrument",
-      "keywords": ["music", "song", "concert", "gig", "guitar", "sing", "piano", "playlist", "spotify", "band", "indie"],
+      "keywords": [
+        "music",
+        "song",
+        "concert",
+        "gig",
+        "guitar",
+        "sing",
+        "piano",
+        "playlist",
+        "spotify",
+        "band",
+        "indie"
+      ],
       "lines": [
         "You get the aux for a road trip. First song?",
         "What's the song you've played an embarrassing number of times this month?",
@@ -1231,7 +2685,26 @@
     {
       "id": "open-art",
       "cue": "Art, design, dance or something creative",
-      "keywords": ["art", "artist", "paint", "painting", "sketch", "design", "designer", "photography", "photographer", "dance", "dancer", "theatre", "writer", "write", "poet", "craft", "pottery", "illustrat"],
+      "keywords": [
+        "art",
+        "artist",
+        "paint",
+        "painting",
+        "sketch",
+        "design",
+        "designer",
+        "photography",
+        "photographer",
+        "dance",
+        "dancer",
+        "theatre",
+        "writer",
+        "write",
+        "poet",
+        "craft",
+        "pottery",
+        "illustrat"
+      ],
       "lines": [
         "Did you make that? Because if yes, I have questions, and they're all impressed ones.",
         "What are you working on these days, creatively? Even if it's half-finished.",
@@ -1241,7 +2714,17 @@
     {
       "id": "open-prompt-opinion",
       "cue": "A prompt with a strong opinion",
-      "keywords": ["unpopular opinion", "hot take", "i will never", "pet peeve", "change my mind", "controversial", "debate", "pineapple", "overrated"],
+      "keywords": [
+        "unpopular opinion",
+        "hot take",
+        "i will never",
+        "pet peeve",
+        "change my mind",
+        "controversial",
+        "debate",
+        "pineapple",
+        "overrated"
+      ],
       "lines": [
         "I read your [opinion] take and I have a rebuttal prepared. May I?",
         "Your [opinion] opinion is brave. Wrong, but brave. Defend it.",
@@ -1251,7 +2734,12 @@
     {
       "id": "open-prompt-two-truths",
       "cue": "A two truths and a lie prompt",
-      "keywords": ["two truths", "truths and a lie", "guess which", "one of these is a lie"],
+      "keywords": [
+        "two truths",
+        "truths and a lie",
+        "guess which",
+        "one of these is a lie"
+      ],
       "lines": [
         "I've studied the evidence. The lie is [your guess]. Final answer.",
         "The lie is [your guess], because nobody does that voluntarily. Am I right?",
@@ -1261,7 +2749,16 @@
     {
       "id": "open-prompt-sunday",
       "cue": "A typical Sunday or simple pleasures prompt",
-      "keywords": ["typical sunday", "sunday", "simple pleasures", "perfect day", "weekend", "lazy", "sleeping in", "nap"],
+      "keywords": [
+        "typical sunday",
+        "sunday",
+        "simple pleasures",
+        "perfect day",
+        "weekend",
+        "lazy",
+        "sleeping in",
+        "nap"
+      ],
       "lines": [
         "Your Sunday sounds better than mine. Is there a waiting list?",
         "I support everything about your Sunday. What time does it start, realistically?",
@@ -1271,7 +2768,23 @@
     {
       "id": "open-shared",
       "cue": "Something you genuinely share",
-      "keywords": ["same", "also", "too", "anime", "f1", "formula 1", "chess", "board game", "gaming", "startup", "crossword", "trivia", "quiz", "cricket", "ipl"],
+      "keywords": [
+        "same",
+        "also",
+        "too",
+        "anime",
+        "f1",
+        "formula 1",
+        "chess",
+        "board game",
+        "gaming",
+        "startup",
+        "crossword",
+        "trivia",
+        "quiz",
+        "cricket",
+        "ipl"
+      ],
       "lines": [
         "Okay, another [shared interest] person. I have one very important question: [your question].",
         "We both like [shared interest], which means I need your honest opinion on [specific thing].",
@@ -1281,7 +2794,20 @@
     {
       "id": "open-humour",
       "cue": "A funny or sarcastic profile",
-      "keywords": ["sarcasm", "sarcastic", "funny", "humour", "humor", "memes", "meme", "jokes", "dad jokes", "puns", "witty", "banter"],
+      "keywords": [
+        "sarcasm",
+        "sarcastic",
+        "funny",
+        "humour",
+        "humor",
+        "memes",
+        "meme",
+        "jokes",
+        "dad jokes",
+        "puns",
+        "witty",
+        "banter"
+      ],
       "lines": [
         "Your profile made me laugh, which is annoying, because now I have to be funny too.",
         "I'd like to file a complaint. Your [funny line] set the bar too high.",
@@ -1389,6 +2915,26 @@
         "No pressure either way, but I'd rather ask than guess: still up for chatting?",
         "It was good talking to you, [name]. Wishing you a great week."
       ]
+    },
+    {
+      "id": "rescue-overthinking",
+      "title": "I keep rewriting and can't press send",
+      "advice": "Long rewriting mostly manufactures reasons not to send. Draft it, read it once, send it. A plain, honest message beats a perfect one that never leaves your phone.",
+      "lines": [
+        "Confession: I rewrote this message three times. So, plainly: how's your day going?",
+        "I had a clever line and lost it. Simple version: what's been the best part of your week?",
+        "Keeping this simple: [one honest question about something on her profile]."
+      ]
+    },
+    {
+      "id": "rescue-not-picked",
+      "title": "She didn't reply and it stings",
+      "advice": "Not being picked is not a verdict on you. Her reasons are unknown and usually have nothing to do with you. Each chat is practice, and ease comes from doing it often. Close it kindly, or simply leave it.",
+      "lines": [
+        "No worries if the timing's off. It was nice chatting, [name]. Take care.",
+        "Looks like this one has run its course, and that's okay. Wishing you a good one.",
+        "All good either way. If you ever feel like picking this back up, I'm around."
+      ]
     }
   ],
   "plans": [
@@ -1486,13 +3032,65 @@
     "Noted. That's going in my file on you."
   ],
   "tips": [
-    {"title": "Answer, add, ask", "text": "Reply to what she said, add one thing of your own, then ask. That one habit stops a chat from feeling like an interview."},
-    {"title": "Specific beats clever", "text": "A plain line about something she actually said works better than a witty line that could go to anyone."},
-    {"title": "Statements invite", "text": "Not every message needs a question mark. A small opinion or guess about her gives her something to react to without feeling quizzed."},
-    {"title": "Match her pace", "text": "Roughly mirror her message length and reply speed. Writing three paragraphs to her one line feels like pressure."},
-    {"title": "Callbacks are the cheat code", "text": "Bring back something from earlier: her dog's name, the dish she defended. It tells her you listened, and it becomes your joke together."},
-    {"title": "Being shy is fine to say", "text": "'I'm better in person than over text' is honest and disarming. You don't have to perform a louder version of yourself."},
-    {"title": "Move it forward when it's warm", "text": "Texting is for finding out if you want to meet. When the chat flows, suggest a call or coffee with a specific, easy-to-decline plan."},
-    {"title": "Silence is information", "text": "One light follow-up is fine. After that, let it go. It usually has nothing to do with your worth, and chasing never helps."}
+    {
+      "title": "Answer, add, ask",
+      "text": "Reply to what she said, add one thing of your own, then ask. That one habit stops a chat from feeling like an interview."
+    },
+    {
+      "title": "Specific beats clever",
+      "text": "A plain line about something she actually said works better than a witty line that could go to anyone."
+    },
+    {
+      "title": "Statements invite",
+      "text": "Not every message needs a question mark. A small opinion or guess about her gives her something to react to without feeling quizzed."
+    },
+    {
+      "title": "Match her pace",
+      "text": "Roughly mirror her message length and reply speed. Writing three paragraphs to her one line feels like pressure."
+    },
+    {
+      "title": "Callbacks are the cheat code",
+      "text": "Bring back something from earlier: her dog's name, the dish she defended. It tells her you listened, and it becomes your joke together."
+    },
+    {
+      "title": "Being shy is fine to say",
+      "text": "'I'm better in person than over text' is honest and disarming. You don't have to perform a louder version of yourself."
+    },
+    {
+      "title": "Move it forward when it's warm",
+      "text": "Texting is for finding out if you want to meet. When the chat flows, suggest a call or coffee with a specific, easy-to-decline plan."
+    },
+    {
+      "title": "Catch the thread",
+      "text": "Her answer usually holds several hooks: a place, a person, a feeling. Pick up the most personal one before asking anything new."
+    },
+    {
+      "title": "Ask how it felt",
+      "text": "Facts end a topic and feelings open it. 'What was that like?' gets a story where 'where was that?' gets one word."
+    },
+    {
+      "title": "Guess instead of asking",
+      "text": "A sincere hunch about her invites a correction, and being wrong works as well as being right."
+    },
+    {
+      "title": "Tell it short",
+      "text": "A one-line teaser, the moment, one detail she can picture, done. Cut your first draft in half."
+    },
+    {
+      "title": "Listen before fixing",
+      "text": "When she shares a problem, say you hear it first. Offer solutions only if she asks for them."
+    },
+    {
+      "title": "Compliment what she did",
+      "text": "Something she said, made or chose says more than anything about looks, and she has heard the other kind already."
+    },
+    {
+      "title": "Send before the excuses arrive",
+      "text": "Overthinking a message rarely improves it. Draft, check once, send. The aim is that she enjoys the exchange, nothing bigger."
+    },
+    {
+      "title": "Silence is information",
+      "text": "One light follow-up is fine. After that, let it go. It usually has nothing to do with your worth, and chasing never helps."
+    }
   ]
 }

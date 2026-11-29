@@ -219,6 +219,8 @@ func testPrompts() {
         check(Prompts.system.contains(key), "the system text explains \(key)")
     }
     check(Prompts.system.contains("Never search for the woman herself"), "the system text keeps searches off her")
+    check(Prompts.system.contains("Catch the thread") && Prompts.system.contains("Feelings over facts"), "the system text carries the craft notes")
+    check(empty.contains("How he likes to sound: Warm"), "an empty profile still states the style")
 }
 
 func testParser() {

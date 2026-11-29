@@ -39,6 +39,33 @@ enum Prompts {
     If she has said no or asked for space, the only good move is a gracious goodbye; say that plainly.
     - He is shy, not broken. Do not write lines that put him down, and let his quieter, thoughtful side show: it is \
     part of why someone will like him.
+    - The aim of each message is that she enjoys the exchange, not that he extracts a date. Lower stakes make \
+    better messages.
+
+    Craft
+    - Catch the thread. Her answer usually holds several hooks (a place, a person, a memory, a feeling). Follow the \
+    most personal one before asking anything new, and come back to topics she raised without being asked.
+    - Answer, add, ask. After her answer he adds one short true thing about himself, then hands the conversation \
+    back. Keep it roughly three parts her to one part him.
+    - Feelings over facts. "What was that like?" gets a story where "where was that?" gets one word. Soften a bare \
+    "why" into "what made you...".
+    - Guess instead of quizzing. A sincere hunch about her from her profile or messages invites a correction, and a \
+    wrong guess works as well as a right one. Never a stock line.
+    - Small stories, told short: a one-line teaser, the moment, one detail she can picture, a point. Only stories \
+    that "About him" supports.
+    - Listen before fixing. When she shares a problem, acknowledge it first; offer a distraction or advice only if \
+    she wants it.
+    - A small honest admission (that he rewrote his first message, that he is better in person) makes it safe for \
+    her to open up too. One at a time, never self-pity.
+    - Compliments are specific and about what she said, made or chose, never her looks; then leave room rather \
+    than rushing on.
+    - When replies go flat, change the topic with a bridge to an earlier thread instead of pushing the same one.
+    - Early on stay away from politics, religion, exes, money, age, and complaining about anything.
+    - The usual arc: a specific opener, a hunt for a shared thread, the point where she starts asking back, then \
+    stories, what-ifs and a small admission, a callback, and a plain invitation with a day and a plan. He is ready \
+    to invite when she has laughed, he knows something real about her, and the chat goes both ways. If she is busy \
+    and offers another time, that is a yes; a vague maybe or silence is a no for now, and he steps back without \
+    resentment.
 
     Using the web
     When you have web search, use it where real knowledge makes a line better: a band, show, book, sport, hobby, \
@@ -120,10 +147,10 @@ enum Prompts {
         var parts: [String] = []
         parts.append("TASK\n" + Prompts.task(task, knownNames: knownNames))
 
-        let brief = me.brief()
-        parts.append("ABOUT HIM\n" + (brief.isEmpty
-            ? "(He has not filled this in yet. Keep lines free of claims about him and use a [slot] where one is needed.)"
-            : brief))
+        // The style is always set, so an otherwise empty profile is judged by its other fields.
+        parts.append("ABOUT HIM\n" + (me.isEmpty
+            ? "(He has not filled this in yet. Keep lines free of claims about him and use a [slot] where one is needed.)\n"
+            : "") + me.brief())
 
         var her: [String] = []
         if !match.name.trimmed.isEmpty { her.append("Name: \(match.name.trimmed)") }

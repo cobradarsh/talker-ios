@@ -8,12 +8,15 @@ endless supply of fresh threads.
 - **With your own Anthropic API key**: Claude reads the chat (typed, pasted, or from screenshots), writes lines for
   her exact words in your voice, and looks things up on the web when that helps (a band, a show, a place for a
   date; never her as a person).
-- **Without a key**: a built-in library (`App/Resources/library.json`): 14 topic decks with 78 scripted threads,
+- **Without a key**: a built-in library (`App/Resources/library.json`): 16 topic decks with 89 scripted threads,
   games, openers by profile cue, rescues for sticky moments, and plans for moving from chat to meeting.
 
 The writing rules live in `App/Core/Prompts.swift`: lines must be specific to her, easy to answer, true to what
 "About you" says (nothing is invented; missing details become `[slots]`), and kind. It reads her interest honestly
-and says so when the right move is to give space.
+and says so when the right move is to give space. The craft notes (catching her threads, feelings over facts,
+guessing instead of quizzing, short stories, listening before fixing, a plain invitation at the right moment) draw
+on conversation books the owner supplied as references; every line in the app is written fresh, and the
+manipulative parts of that genre (conditioning, leverage, pushing past a no) are deliberately left out.
 
 ## Layout
 

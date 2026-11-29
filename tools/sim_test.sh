@@ -168,7 +168,7 @@ ls -la "$SHOTS" "$OUT/crashes"
 echo "== results"
 cat "$OUT/tk-diag.log"
 FAIL=0
-grep -q "library decks=14" "$OUT/tk-diag.log" || { echo "FAIL: the library did not load"; FAIL=1; }
+grep -q "library decks=16" "$OUT/tk-diag.log" || { echo "FAIL: the library did not load"; FAIL=1; }
 grep -q "problems=0" "$OUT/tk-diag.log" || { echo "FAIL: library problems"; FAIL=1; }
 grep -q "coach reply ok replies=3 beats=1 transcript=2" "$OUT/tk-diag.log" || { echo "FAIL: no answer through the request path"; FAIL=1; }
 grep -q "coach screenplay failed: Anthropic did not accept the key" "$OUT/tk-diag.log" || { echo "FAIL: a refused key was not reported"; FAIL=1; }
