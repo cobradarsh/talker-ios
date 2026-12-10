@@ -358,7 +358,7 @@ def build(folder):
                   "Tap the <b>bookmark</b> on any thread to keep it under Saved at the top."]),
         tip("Lines in the library have [slots] in square brackets. Replace them with your own detail before sending."),
     ], shots.framed("deck", 58, "A thread with its branches", crop=(0.05, 0.86)), 58))
-    s.append(PageBreak())
+    s.append(Spacer(1, 5 * mm))
 
     # ---- 8 Habits
     s.append(P("9. Habits that make it work", "h1"))
