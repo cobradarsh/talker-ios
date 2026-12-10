@@ -50,6 +50,13 @@ func testModels() {
     check(back == s, "state round trip")
     let json = data.flatMap { String(data: $0, encoding: .utf8) } ?? ""
     check(json.contains("\"if\":\"yes\""), "branches are saved with the key \"if\"")
+    var withSituation = s
+    var told = Situation(text: "She went quiet\nafter a week", matchID: m.id)
+    told.coach = c
+    withSituation.situations = [told]
+    let again = (try? JSONEncoder().encode(withSituation)).flatMap { try? JSONDecoder().decode(AppState.self, from: $0) }
+    check(again == withSituation && again?.situations.first?.title == "She went quiet", "situations are saved and titled by their first line")
+    check(state?.situations.isEmpty == true, "an older file has no situations")
 
     check(m.sheSpokeLast, "she spoke last")
     check(m.herLast?.text.contains("favourite food") == true, "her last message")
@@ -108,6 +115,29 @@ func testLibrary(_ lib: Library) {
     let cues = Matcher.cues(lib.openers, for: "Photos: with a golden retriever puppy; reading a novel")
     check(cues.first?.id == "open-pet" || cues.first?.id == "open-books", "opener cues: \(cues.map { $0.id })")
     check(Matcher.cues(lib.openers, for: "").isEmpty, "no cue for an empty profile")
+
+    // Restart situations: the description picks the playbook.
+    check(lib.restarts.count >= 12, "restarts: \(lib.restarts.count)")
+    let cases: [(String, String)] = [
+        ("We were chatting well and then I got busy and didn't reply for a week", "restart-i-went-quiet"),
+        ("Good chat for three days, then she stopped replying. It's been five days.", "restart-she-went-quiet"),
+        ("The conversation got boring, just small talk, and it fizzled", "restart-fizzled"),
+        ("We met for coffee, it was a nice first date, and since then nothing", "restart-after-date"),
+        ("She cancelled our plan last minute, said something came up", "restart-she-cancelled"),
+        ("I made a bad joke and I think she got offended", "restart-i-messed-up"),
+        ("An old match, we matched months ago and never messaged each other", "restart-old-match"),
+        ("We used to talk a lot last year and then lost touch", "restart-lost-touch"),
+        ("We moved to WhatsApp and then it went cold", "restart-moved-apps"),
+        ("I asked her out and she said maybe, let's see", "restart-asked-out"),
+        ("Out of nowhere she texted again after three weeks and apologised", "restart-she-came-back"),
+        ("She said she's not interested and unmatched me", "restart-closed"),
+        ("Honestly I have no idea, we just stopped", "restart-general"),
+        ("", "restart-general"),
+    ]
+    for (told, want) in cases {
+        let got = Matcher.restart(lib.restarts, for: told)?.id ?? "nil"
+        check(got == want, "\"\(told)\" -> \(got), expected \(want)")
+    }
 }
 
 func testOffline(_ lib: Library) {
@@ -172,6 +202,19 @@ func testOffline(_ lib: Library) {
     }
     check(rounds >= 10, "the library lasts many rounds: \(rounds)")
 
+    // A described situation: the playbook becomes a read, restart messages, an approach, what to avoid and beats.
+    let quiet = OfflineCoach.situation(lib, text: "I got busy and didn't reply to her for ten days", match: sampleMatch())
+    check(quiet.kind == "situation" && quiet.offline, "situation kind")
+    check(quiet.replies.count == 3 && quiet.beats.count == 2, "situation lines and beats: \(quiet.replies.count)/\(quiet.beats.count)")
+    check(!quiet.nextMove.isEmpty && !quiet.avoid.isEmpty && quiet.read?.temp == "neutral", "situation approach, avoid and read")
+    check(quiet.beats.allSatisfy { $0.branches.count >= 2 }, "situation beats have branches")
+    let closed = OfflineCoach.situation(lib, text: "She told me she is seeing someone and wants space", match: Match())
+    check(closed.read?.temp == "cool" && closed.beats.isEmpty, "a closed door gets no plan to keep going")
+    check(closed.replies.allSatisfy { !$0.text.contains("[name]") }, "closing lines have no [name] left: \(closed.replies.map { $0.text })")
+    check(closed.nextMove.lowercased().contains("nothing"), "and the advice says when to send nothing")
+    var r0 = SeededRandom(1)
+    check(OfflineCoach.answer(.situation, lib: lib, match: Match(), situation: "she cancelled", using: &r0).replies.first?.tone == "She cancelled or postponed the plan", "answer() routes situations")
+
     var a = SeededRandom(42), b = SeededRandom(42)
     check(OfflineCoach.answer(.screenplay, lib: lib, match: sampleMatch(), using: &a).beats.map { $0.id }
         == OfflineCoach.answer(.screenplay, lib: lib, match: sampleMatch(), using: &b).beats.map { $0.id }, "same seed, same screenplay")
@@ -193,6 +236,15 @@ func testPrompts() {
     check(Prompts.user(task: .more, me: me, match: m).contains("LINES HE HAS ALREADY USED"), "more threads lists used lines")
     let empty = Prompts.user(task: .opener, me: Me(), match: Match())
     check(empty.contains("He has not filled this in yet") && empty.contains("No messages yet") && empty.contains("(none yet)"), "empty states are spelled out")
+    let sit = Prompts.user(task: .situation, me: me, match: Match(), situation: "  I went quiet for ten days.  ")
+    check(sit.contains("SITUATION\nI went quiet for ten days.") && sit.contains("No saved chat is attached"), "a situation with no chat")
+    check(!sit.contains("CHAT SO FAR") && !sit.contains("Profile notes"), "no empty chat sections for a bare situation")
+    let sitChat = Prompts.user(task: .situation, me: me, match: m, situation: "She stopped replying")
+    check(sitChat.contains("SITUATION\nShe stopped replying") && sitChat.contains("Name: Ananya") && sitChat.contains("CHAT SO FAR"), "a situation about a saved chat carries the chat")
+    check(sitChat.contains("LINES HE HAS ALREADY USED"), "and the lines already used")
+    check(Prompts.user(task: .situation, me: me, match: Match()).contains("(He did not describe it.)"), "an empty description is said so")
+    let rule = Prompts.task(.situation, knownNames: [])
+    check(rule.contains("do not coach him to try again") && rule.contains("one message only"), "the restart task keeps its limits")
     let inbox = Prompts.task(.inbox, knownNames: ["Ananya", "", "Meera"])
     check(inbox.contains("Ananya, Meera"), "inbox lists saved names")
     check(Prompts.task(.inbox, knownNames: []).contains("no saved matches"), "inbox with no matches")
@@ -215,7 +267,7 @@ func testPrompts() {
     }
     check(closed(Prompts.schema), "schema objects are closed and complete")
     check((try? JSONSerialization.data(withJSONObject: Prompts.schema)) != nil, "schema is JSON")
-    for key in ["\"transcript\"", "\"replies\"", "\"beats\"", "\"next_move\"", "\"sources\"", "\"read\"", "\"facts\""] {
+    for key in ["\"transcript\"", "\"replies\"", "\"beats\"", "\"next_move\"", "\"avoid\"", "\"sources\"", "\"read\"", "\"facts\""] {
         check(Prompts.system.contains(key), "the system text explains \(key)")
     }
     check(Prompts.system.contains("Never search for the woman herself"), "the system text keeps searches off her")
@@ -232,6 +284,8 @@ func testParser() {
     check(a?.beats.first?.branches.count == 1, "a branch with no line is dropped")
     check(a?.sources.count == 1, "only real links are kept")
     check(a?.read?.temp == "warm" && a?.nextMove == "go", "read and next move")
+    check(a?.avoid == "", "a missing avoid is empty")
+    check((try? AnswerParser.parse(#"{"replies":[{"text":"x"}],"avoid":"  Don't double text. "}"#))?.avoid == "Don't double text.", "avoid is read")
 
     let fenced = "Sure! Here you go: {\"note\": 1}\n```json\n" + clean + "\n```\nHope that helps {really}."
     check((try? AnswerParser.parse(fenced))?.replies.count == 1, "JSON inside prose and a code fence")
@@ -300,6 +354,7 @@ func testClient() {
     check(abs(ClaudeModel.cost(model: "claude-haiku-5-5", input: 1_000_000, output: 1_000_000, searches: 0) - 0.6) < 0.0001, "Haiku cost")
     check(ClaudeModel.cost(model: "something-else", input: 1_000_000, output: 0, searches: 0) == 4, "unknown model priced as the default")
     check(Coaching.effort(for: .reply) == "low" && Coaching.effort(for: .screenplay) == "medium", "effort by task")
+    check(Coaching.effort(for: .situation) == "medium", "situations get more thought")
     let blocks = Coaching.content(text: "T", jpegs: [Data([1, 2, 3])])
     check(blocks.count == 2 && blocks[0]["type"] as? String == "image" && blocks[1]["text"] as? String == "T", "screenshots go before the text")
     check(ClaudeError.http(401, "invalid x-api-key").errorDescription?.contains("did not accept the key") == true, "401 explained")
@@ -359,6 +414,20 @@ func testHTTP(_ base: String) async {
     seen = await echo(client(base, "echo", model: "claude-haiku-5-5"), task: .screenplay)
     check(seen["tool"] as? String == "web_search_20250305" && seen["fallbacks"] as? String == "" && seen["effort"] as? String == "medium", "Haiku request: \(seen)")
     check(seen["model"] as? String == "claude-haiku-5-5", "Haiku model id")
+
+    // A situation travels in the request, with or without a saved chat.
+    do {
+        let c = client(base, "echo")
+        let bare = try await Coaching.ask(c, task: .situation, me: Me(), match: Match(), situation: "She stopped replying after I asked her out")
+        let d = (try? JSONSerialization.jsonObject(with: Data((bare.answer.replies.first?.text ?? "{}").utf8))) as? [String: Any] ?? [:]
+        check(d["situation"] as? Bool == true && d["bare"] as? Bool == true && d["effort"] as? String == "medium", "situation request: \(d)")
+        check(bare.answer.avoid == "A long apology.", "avoid comes back from the API")
+        let about = try await Coaching.ask(c, task: .situation, me: Me(), match: sampleMatch(), situation: "I went quiet")
+        let e = (try? JSONSerialization.jsonObject(with: Data((about.answer.replies.first?.text ?? "{}").utf8))) as? [String: Any] ?? [:]
+        check(e["situation"] as? Bool == true && e["bare"] as? Bool == false, "situation about a chat: \(e)")
+    } catch {
+        check(false, "situation request failed: \(error)")
+    }
 
     _ = ok(await ask(client(base, "keyheader")), "a key that needs x-api-key")
     check(ClaudeClient.useKeyHeader, "the working way is remembered")

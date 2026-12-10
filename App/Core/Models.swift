@@ -170,6 +170,8 @@ struct Coach: Codable, Equatable {
     var replies: [ReplyOption] = []
     var beats: [Beat] = []
     var nextMove = ""
+    /// What not to do here.
+    var avoid = ""
     var sources: [Source] = []
     var at = Date()
     var offline = false
@@ -184,6 +186,7 @@ struct Coach: Codable, Equatable {
         replies = c.val(.replies, [])
         beats = c.val(.beats, [])
         nextMove = c.val(.nextMove, "")
+        avoid = c.val(.avoid, "")
         sources = c.val(.sources, [])
         at = c.val(.at, Date())
         offline = c.val(.offline, false)
@@ -247,12 +250,44 @@ struct Match: Codable, Identifiable, Equatable {
     }
 }
 
+/// "Here is what happened": a situation he described, and the way back into the conversation written for it.
+struct Situation: Codable, Identifiable, Equatable {
+    var id: String = newID()
+    var text = ""
+    /// The saved chat it is about, if he chose one.
+    var matchID: String?
+    var coach: Coach?
+    var at = Date()
+
+    init(text: String, matchID: String? = nil) {
+        self.text = text
+        self.matchID = matchID
+    }
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = c.val(.id, newID())
+        text = c.val(.text, "")
+        matchID = try? c.decodeIfPresent(String.self, forKey: .matchID)
+        coach = try? c.decodeIfPresent(Coach.self, forKey: .coach)
+        at = c.val(.at, Date())
+    }
+
+    /// The first line of what he wrote, for lists.
+    var title: String {
+        let first = text.trimmed.split(separator: "\n").first.map(String.init) ?? ""
+        return first.isEmpty ? "A situation" : first
+    }
+}
+
 struct AppState: Codable, Equatable {
     var version = 1
     var me = Me()
     var matches: [Match] = []
     /// Ids of library threads marked as favourites.
     var favourites: [String] = []
+    /// Situations he described, newest first.
+    var situations: [Situation] = []
     /// Estimated spend on the Claude API, by month ("2026-11").
     var spend: [String: Double] = [:]
 
@@ -264,13 +299,14 @@ struct AppState: Codable, Equatable {
         me = c.val(.me, Me())
         matches = c.val(.matches, [])
         favourites = c.val(.favourites, [])
+        situations = c.val(.situations, [])
         spend = c.val(.spend, [:])
     }
 }
 
 /// What the coach is asked to do.
 enum CoachTask: String {
-    case opener, reply, screenplay, more, inbox
+    case opener, reply, screenplay, more, inbox, situation
 
     var label: String {
         switch self {
@@ -279,6 +315,7 @@ enum CoachTask: String {
         case .screenplay: return "screenplay"
         case .more: return "more threads"
         case .inbox: return "screenshot"
+        case .situation: return "restart"
         }
     }
 }

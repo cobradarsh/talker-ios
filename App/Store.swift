@@ -14,6 +14,7 @@ struct Toast: Identifiable, Equatable {
 final class Store: ObservableObject {
     static let shared = Store()
     static let inbox = "inbox"
+    static let situation = "situation"
 
     @Published var state = AppState()
     /// Requests in flight: match id (or "inbox") -> when it started.
@@ -109,6 +110,7 @@ final class Store: ObservableObject {
 
     func delete(_ id: String) {
         state.matches.removeAll { $0.id == id }
+        for i in state.situations.indices where state.situations[i].matchID == id { state.situations[i].matchID = nil }
         attached[id] = nil
         errors[id] = nil
         save()
@@ -276,6 +278,8 @@ final class Store: ObservableObject {
             }
         case .reply, .opener, .inbox:
             m.replies = c
+        case .situation:
+            break       // kept with the situation, not with the match
         }
     }
 
@@ -357,6 +361,99 @@ final class Store: ObservableObject {
             busy[key] = nil
             busyTask[key] = nil
             UIApplication.shared.endBackgroundTask(background)
+        }
+    }
+
+    // MARK: situations
+
+    func situation(_ id: String) -> Situation? { state.situations.first { $0.id == id } }
+
+    func deleteSituation(_ id: String) {
+        state.situations.removeAll { $0.id == id }
+        save()
+    }
+
+    private func keep(_ coach: Coach, forSituation id: String) {
+        guard let i = state.situations.firstIndex(where: { $0.id == id }) else { return }
+        state.situations[i].coach = coach
+        save()
+    }
+
+    /// He describes what happened; the answer is the best way back into the conversation. Returns the new
+    /// situation's id (shown at once; its lines arrive when Claude has written them).
+    @discardableResult
+    func restart(_ text: String, matchID: String?) -> String? {
+        let key = Self.situation
+        let told = text.trimmed
+        guard busy[key] == nil, !told.isEmpty else { return nil }
+        errors[key] = nil
+        let entry = Situation(text: told, matchID: matchID)
+        state.situations.insert(entry, at: 0)
+        if state.situations.count > 30 { state.situations.removeLast(state.situations.count - 30) }
+        save()
+        let match = matchID.flatMap { self.match($0) } ?? Match()
+        guard let cfg = claudeConfig() else {
+            keep(OfflineCoach.situation(library, text: told, match: match), forSituation: entry.id)
+            attached[key] = nil
+            Haptic.tap()
+            return entry.id
+        }
+        let shots = attached[key] ?? []
+        let me = state.me
+        busy[key] = Date()
+        busyTask[key] = .situation
+        Task {
+            let background = UIApplication.shared.beginBackgroundTask(withName: "talker.situation", expirationHandler: nil)
+            ClaudeClient.useKeyHeader = Pref.d.bool(forKey: Pref.keyHeader)
+            do {
+                let result = try await Coaching.ask(ClaudeClient(config: cfg), task: .situation, me: me, match: match, jpegs: shots, situation: told)
+                Pref.d.set(ClaudeClient.useKeyHeader, forKey: Pref.keyHeader)
+                attached[key] = nil
+                let a = result.answer
+                var c = Coach()
+                c.kind = CoachTask.situation.rawValue
+                c.read = a.read
+                c.replies = a.replies
+                c.beats = a.beats
+                c.nextMove = a.nextMove
+                c.avoid = a.avoid
+                c.sources = a.sources
+                c.cost = result.reply.cost
+                keep(c, forSituation: entry.id)
+                if c.cost > 0, !demo {
+                    state.spend[monthKey(), default: 0] += c.cost
+                    save()
+                }
+                Diag.log("situation ok replies=\(a.replies.count) beats=\(a.beats.count) avoid=\(!a.avoid.isEmpty) searches=\(result.reply.searches) in=\(result.reply.input) out=\(result.reply.output)")
+                Haptic.success()
+            } catch {
+                errors[key] = Self.describe(error)
+                Diag.log("situation failed: \(Self.describe(error))")
+                // The built-in playbook all the same, so that he is not left with nothing.
+                keep(OfflineCoach.situation(library, text: told, match: match), forSituation: entry.id)
+                Haptic.warn()
+            }
+            busy[key] = nil
+            busyTask[key] = nil
+            UIApplication.shared.endBackgroundTask(background)
+        }
+        return entry.id
+    }
+
+    /// A line from a situation was sent: tick it there, and add it to the chat it is about.
+    func sent(_ text: String, inSituation id: String) {
+        guard let i = state.situations.firstIndex(where: { $0.id == id }) else { return }
+        if var c = state.situations[i].coach {
+            for k in c.replies.indices where c.replies[k].text == text { c.replies[k].used = true }
+            for k in c.beats.indices where c.beats[k].say == text { c.beats[k].used = true }
+            state.situations[i].coach = c
+        }
+        if let matchID = state.situations[i].matchID, match(matchID) != nil {
+            sent(text, in: matchID)
+        } else {
+            save()
+            Haptic.success()
+            toast = Toast(text: "Marked as sent")
         }
     }
 

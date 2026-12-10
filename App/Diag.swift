@@ -56,8 +56,8 @@ enum Diag {
             // Counts only: the user's own names and messages stay out of the log.
             let st = store.state
             let lib = store.library
-            log("state demo=\(store.demo) matches=\(st.matches.count) messages=\(st.matches.map { $0.messages.count }) me=\(st.me.filled)/6 key=\(store.hasKey) model=\(Pref.d.string(forKey: Pref.model) ?? "-") search=\(Pref.d.bool(forKey: Pref.webSearch)) tab=\(router.tab.rawValue) path=\(router.chatPath.count) busy=\(store.busy.count) errors=\(store.errors.count)")
-            log("library decks=\(lib.decks.count) threads=\(lib.allThreads.count) games=\(lib.games.count) openers=\(lib.openers.count) rescues=\(lib.rescues.count) plans=\(lib.plans.count) problems=\(lib.problems().count)")
+            log("state demo=\(store.demo) matches=\(st.matches.count) messages=\(st.matches.map { $0.messages.count }) me=\(st.me.filled)/6 key=\(store.hasKey) model=\(Pref.d.string(forKey: Pref.model) ?? "-") search=\(Pref.d.bool(forKey: Pref.webSearch)) tab=\(router.tab.rawValue) path=\(router.chatPath.count) busy=\(store.busy.count) errors=\(store.errors.count) situations=\(st.situations.count)")
+            log("library decks=\(lib.decks.count) threads=\(lib.allThreads.count) games=\(lib.games.count) openers=\(lib.openers.count) rescues=\(lib.rescues.count) plans=\(lib.plans.count) restarts=\(lib.restarts.count) problems=\(lib.problems().count)")
         case "keystate":
             let key = store.testKey ?? Keychain.get(Keychain.claudeKey) ?? ""
             log("key test=\(store.testKey != nil) kind=\(key.isEmpty ? "none" : ClaudeKey.kind(key)) length=\(key.count) header=\(Pref.d.bool(forKey: Pref.keyHeader))")
@@ -76,6 +76,28 @@ enum Diag {
             let list = store.sortedMatches
             let i = Int(a["index"] ?? "0") ?? 0
             if list.indices.contains(i) { router.openMatch(list[i].id); log("open \(i)") } else { log("open: no match at \(i)") }
+        case "situations":
+            // "Restart a chat", optionally for the match at a position in the list.
+            let list = store.sortedMatches
+            let i = Int(a["match"] ?? "") ?? -1
+            router.chatPath = []
+            router.situationShown = nil
+            router.openSituations(for: list.indices.contains(i) ? list[i].id : nil)
+            log("situations match=\(i)")
+        case "showsituation":
+            let i = Int(a["index"] ?? "0") ?? 0
+            let all = store.state.situations
+            router.situationShown = all.indices.contains(i) ? all[i].id : nil
+            log("showsituation \(i) of \(all.count)")
+        case "situation":
+            // Asks about a situation with the demo data (the built-in playbooks, or Claude when a key is set).
+            guard store.demo else { log("situation: demo data is needed"); return }
+            let list = store.sortedMatches
+            let i = Int(a["match"] ?? "") ?? -1
+            let id = store.restart(a["text"] ?? "", matchID: list.indices.contains(i) ? list[i].id : nil)
+            router.situationShown = id
+            let c = id.flatMap { store.situation($0) }?.coach
+            log("situation asked id=\(id != nil) offline=\(c?.offline ?? false) replies=\(c?.replies.count ?? 0) beats=\(c?.beats.count ?? 0) tone=\(c?.replies.first?.tone ?? "-")")
         case "back":
             router.chatPath = []
             router.topicsPath = []
@@ -242,6 +264,28 @@ enum Demo {
         c.messages = [Msg(mine: true, text: "Chai or coffee? And I need to know how seriously you take it.", at: Date().addingTimeInterval(-90_000)),
                       Msg(mine: false, text: "coffee", at: Date().addingTimeInterval(-86_400))]
         s.matches = [a, b, c]
+
+        var sit = Situation(text: "Ananya and I were talking every day for a week, mostly about her dog and her Spiti trek. Then work got busy and I didn't reply to her last message for ten days. She had asked if I have pets.", matchID: a.id)
+        var w = Coach()
+        w.kind = "situation"
+        w.offline = !keyed
+        w.cost = keyed ? 0.034 : 0
+        w.read = Reading(temp: "neutral", note: "The chat was warm and the silence was yours, so the door is very likely still open. From her side it probably looks like you lost interest, which one honest line can fix.")
+        w.nextMove = "Send one message this evening. Own the gap in a few words, answer the question she asked, and hand it back to her. If she replies, answer the same day."
+        w.avoid = "A long apology, or carrying on as if ten days had not passed."
+        w.replies = [
+            ReplyOption(tone: "Own it lightly", text: "I owe you an answer from ten days ago: no pets, sadly. Work swallowed me whole. Has Momo committed any new crimes while I was gone?", why: "Names the gap in a few words, answers her question and restarts the running joke."),
+            ReplyOption(tone: "Plain and honest", text: "I went quiet on you and I'm sorry, that wasn't about you. I was enjoying this. Can I pick up where we left off?", why: "Short, sincere, and asks rather than assumes."),
+            ReplyOption(tone: "Callback", text: "Late reply of the year. In my defence, I thought about your Spiti photos more than once. Did you ever tell me the best moment of that trek?", why: "Shows you remember what she shared and opens a story."),
+        ]
+        w.beats = [
+            Beat(act: "Once she answers", title: "Pick the thread back up", say: "So, where were we. I believe Momo was on trial for a stolen paratha.", why: "Returns to her topic, so the silence reads as your week and not as her.",
+                 branches: [Branch(ifShe: "She plays along", then: "The defence rests. What's his best trick, apart from theft?"), Branch(ifShe: "A short reply", then: "Fair, I've earned a short answer. What's been the best part of your week?")]),
+            Beat(act: "Make a plan", title: "Sooner this time", say: "Before work eats me again: I'd like to see this pottery class of yours. Saturday?", why: "Uses the gap as a light reason to meet soon.",
+                 branches: [Branch(ifShe: "Yes", then: "Great. Send me the place and time, and I'll bring coffee."), Branch(ifShe: "No reply", then: "Leave it there. One message is enough.")]),
+        ]
+        sit.coach = w
+        s.situations = [sit]
         return s
     }
 }

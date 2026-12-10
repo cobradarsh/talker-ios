@@ -104,7 +104,10 @@ diag "expand?on=0"
 diag "topic?key=game:game-two-truths"; shot 08-game
 diag "topic?key=rescue:rescue-one-word"; shot 09-rescue
 diag "topic?key=plan:plan-coffee"; shot 10-plan
+diag "topic?key=restart:restart-she-went-quiet"; shot 10b-restart-topic
+diag "scroll?to=bottom"
 diag back
+diag "scroll?to=restarts"; shot 10c-topics-restarts
 diag "tab?name=me"; shot 11-me
 diag "scroll?to=claude"; shot 12-me-claude
 diag "scroll?to=privacy"; shot 13-me-privacy
@@ -135,6 +138,17 @@ diag "open?index=2"; shot 33-match-short-reply
 diag "offline?task=reply"; diag "scroll?to=replies"; shot 34-match-short-reply-offline
 diag back
 
+echo "== restart a chat"
+diag "situations"; shot 35-restart-empty
+diag "showsituation?index=0"; diag "scroll?to=result"; shot 36-restart-result
+diag "expand?on=1"; diag "scroll?to=earlier"; shot 37-restart-result-end
+diag "expand?on=0"
+diag "situation?text=$(enc "She cancelled our coffee plan at the last minute and said something came up")"
+diag "scroll?to=result"; shot 38-restart-library
+diag "scroll?to=earlier"; shot 38b-restart-earlier
+diag "situations?match=0"; shot 39-restart-for-match
+diag back
+
 echo "== the request path, against the stand-in API"
 PORT=18766
 python3 tests/mock_api.py "$PORT" > "$OUT/mock.log" 2>&1 &
@@ -151,6 +165,14 @@ shot 40-waiting 1.5
 waitlog "coach reply ok" 60
 diag "scroll?to=replies"; shot 41-answer-from-api
 diag "scroll?to=chat"; shot 42-chat-after-answer
+diag back
+diag "situations?match=0"
+diag "situation?text=$(enc "I got busy and did not reply to her for ten days")&match=0"
+shot 44-restart-waiting 1.5
+waitlog "situation ok" 60
+diag "scroll?to=result"; shot 45-restart-from-api
+diag back
+diag "open?index=0"
 diag "setkey?value=sk-ant-test-0000-bad"
 diag "coach?task=screenplay"
 waitlog "coach screenplay failed" 60
@@ -171,6 +193,9 @@ FAIL=0
 grep -q "library decks=16" "$OUT/tk-diag.log" || { echo "FAIL: the library did not load"; FAIL=1; }
 grep -q "problems=0" "$OUT/tk-diag.log" || { echo "FAIL: library problems"; FAIL=1; }
 grep -q "coach reply ok replies=3 beats=1 transcript=2" "$OUT/tk-diag.log" || { echo "FAIL: no answer through the request path"; FAIL=1; }
+grep -q "situation asked id=true offline=true replies=3 beats=2 tone=She cancelled or postponed the plan" "$OUT/tk-diag.log" || { echo "FAIL: the built-in restart playbook was not used"; FAIL=1; }
+grep -q "situation ok replies=3 beats=1 avoid=true" "$OUT/tk-diag.log" || { echo "FAIL: no restart answer through the request path"; FAIL=1; }
+grep -q "library decks=16 .* restarts=13" "$OUT/tk-diag.log" || { echo "FAIL: the restart playbooks did not load"; FAIL=1; }
 grep -q "coach screenplay failed: Anthropic did not accept the key" "$OUT/tk-diag.log" || { echo "FAIL: a refused key was not reported"; FAIL=1; }
 [ -z "$(ls "$OUT/crashes" 2>/dev/null)" ] || { echo "FAIL: crash reports"; FAIL=1; }
 exit $FAIL

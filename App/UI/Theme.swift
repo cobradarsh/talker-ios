@@ -199,6 +199,12 @@ struct ThinkingCard: View {
     var shots = 0
 
     private func status(_ elapsed: Int) -> String {
+        if task == .situation {
+            if elapsed < 5 { return "Reading what happened…" }
+            if elapsed < 14 { return "Seeing it from her side…" }
+            if elapsed < 40 { return "Writing your way back in…" }
+            return "Almost there. Good judgement takes a moment…"
+        }
         if elapsed < 4 { return shots > 0 ? "Reading your screenshot\(shots == 1 ? "" : "s")…" : "Reading the chat…" }
         if elapsed < 10 { return task == .opener ? "Looking for the detail worth opening with…" : "Thinking about what she said…" }
         if elapsed < 24 { return task == .screenplay || task == .more ? "Plotting where this can go…" : "Writing lines that sound like you…" }

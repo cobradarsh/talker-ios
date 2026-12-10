@@ -300,7 +300,7 @@ enum Coaching {
     static func effort(for task: CoachTask) -> String {
         switch task {
         case .reply, .opener, .inbox: return "low"
-        case .screenplay, .more: return "medium"
+        case .screenplay, .more, .situation: return "medium"
         }
     }
 
@@ -314,8 +314,8 @@ enum Coaching {
     }
 
     static func ask(_ client: ClaudeClient, task: CoachTask, me: Me, match: Match, knownNames: [String] = [], jpegs: [Data] = [],
-                    now: Date = Date()) async throws -> (answer: CoachAnswer, reply: ClaudeReply) {
-        let text = Prompts.user(task: task, me: me, match: match, knownNames: knownNames, images: jpegs.count, now: now)
+                    situation: String = "", now: Date = Date()) async throws -> (answer: CoachAnswer, reply: ClaudeReply) {
+        let text = Prompts.user(task: task, me: me, match: match, knownNames: knownNames, images: jpegs.count, situation: situation, now: now)
         let reply = try await client.send(system: Prompts.system, content: content(text: text, jpegs: jpegs),
                                           effort: effort(for: task), schema: Prompts.schema, search: true)
         do {

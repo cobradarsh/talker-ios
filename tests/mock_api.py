@@ -41,6 +41,7 @@ ANSWER = {
          "branches": [{"if": "He'd like you", "then": "I'll bring a paratha."}, {"if": "A short haha", "then": "Okay, what's his best trick?"}]},
     ],
     "next_move": "One more round on Momo, then the pottery class.",
+    "avoid": "A long apology.",
     "sources": [{"title": "Beagle", "url": "https://example.com/beagle"}],
 }
 
@@ -194,6 +195,8 @@ class Handler(BaseHTTPRequestHandler):
                 "images": len(images),
                 "jpeg": all(b["source"].get("media_type") == "image/jpeg" and b["source"].get("type") == "base64" for b in images),
                 "task": "TASK" in "".join(texts) and "ABOUT HIM" in "".join(texts),
+                "situation": "SITUATION\n" in "".join(texts),
+                "bare": "No saved chat is attached" in "".join(texts),
                 "cache": body["system"][0].get("cache_control", {}).get("type", ""),
                 "model": body["model"],
                 "workspace": self.headers.get("anthropic-workspace-id", ""),

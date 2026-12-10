@@ -40,6 +40,10 @@ struct TopicsView: View {
                         ForEach(lib.rescues) { r in
                             NavigationLink(value: "rescue:" + r.id) { TopicRow(emoji: "🛟", title: r.title, note: r.advice) }.buttonStyle(.plain)
                         }
+                        SectionTitle(text: "Restart a chat", note: "when it stopped").id("restarts")
+                        ForEach(lib.restarts) { r in
+                            NavigationLink(value: "restart:" + r.id) { TopicRow(emoji: "🔄", title: r.title, note: r.read) }.buttonStyle(.plain)
+                        }
                         SectionTitle(text: "Make a plan", note: "from chat to meeting").id("plans")
                         ForEach(lib.plans) { p in
                             NavigationLink(value: "plan:" + p.id) { TopicRow(emoji: "📍", title: p.title, note: p.advice) }.buttonStyle(.plain)
@@ -137,6 +141,8 @@ struct TopicDetail: View {
                 switch kind {
                 case "deck":
                     if let deck = store.library.decks.first(where: { $0.id == ident }) { deckBody(deck) }
+                case "restart":
+                    if let r = store.library.restarts.first(where: { $0.id == ident }) { restartBody(r) }
                 case "game":
                     if let game = store.library.games.first(where: { $0.id == ident }) {
                         advice(game.how)
@@ -162,6 +168,7 @@ struct TopicDetail: View {
         switch kind {
         case "deck": return lib.decks.first { $0.id == ident }?.title ?? "Topic"
         case "game": return lib.games.first { $0.id == ident }?.title ?? "Game"
+        case "restart": return lib.restarts.first { $0.id == ident }?.title ?? "Restart"
         default: return (lib.rescues + lib.plans).first { $0.id == ident }?.title ?? "Topic"
         }
     }
@@ -173,6 +180,20 @@ struct TopicDetail: View {
             Spacer(minLength: 0)
         }
         .card(14, fill: Theme.gold.opacity(0.10))
+    }
+
+    @ViewBuilder
+    private func restartBody(_ r: Restart) -> some View {
+        ReadCard(read: Reading(temp: r.temp, note: r.read))
+        NextMoveCard(text: r.advice, label: "THE APPROACH", icon: "map.fill")
+        LineList(lines: r.lines) { store.copy($0) }
+        NextMoveCard(text: r.avoid, label: "AVOID", icon: "hand.raised.fill", color: Theme.gold)
+        if !r.beats.isEmpty {
+            Text("THEN KEEP IT GOING").font(.system(size: 11, weight: .bold)).foregroundColor(Theme.faint).tracking(0.5)
+            ForEach(Array(r.beats.enumerated()), id: \.element.id) { index, t in
+                BeatCard(beat: t.beat(act: ""), number: index + 1, onCopy: { store.copy($0) })
+            }
+        }
     }
 
     @ViewBuilder

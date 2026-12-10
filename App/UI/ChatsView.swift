@@ -110,6 +110,7 @@ struct ChatsView: View {
                 VStack(spacing: 16) {
                     if !store.hasKey || store.state.me.filled < 3 { SetupCard() }
                     InboxCard()
+                    RestartCard()
                     MatchList()
                 }
                 .padding(.horizontal, 16)
@@ -124,7 +125,9 @@ struct ChatsView: View {
                     }
                 }
             }
-            .navigationDestination(for: String.self) { id in MatchView(id: id) }
+            .navigationDestination(for: String.self) { id in
+                if id == Router.situations { SituationsView() } else { MatchView(id: id) }
+            }
         }
         .sheet(isPresented: $router.showNewMatch) { NewMatchSheet() }
     }
@@ -190,6 +193,34 @@ struct InboxCard: View {
             if let error = store.errors[key] { ErrorBanner(text: error) }
         }
         .card()
+    }
+}
+
+/// The way into "Restart a chat".
+struct RestartCard: View {
+    @EnvironmentObject var store: Store
+    @EnvironmentObject var router: Router
+
+    var body: some View {
+        Button { router.openSituations() } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "arrow.counterclockwise.circle.fill").font(.system(size: 30)).foregroundStyle(Theme.grad)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("Restart a chat").font(.system(size: 18, weight: .bold, design: .rounded)).foregroundColor(.white)
+                    Text("It went quiet, or went wrong? Describe what happened and get the best way back in.")
+                        .font(.subheadline).foregroundColor(Theme.dim).multilineTextAlignment(.leading)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                if store.busy[Store.situation] != nil {
+                    ProgressView().tint(Theme.ember)
+                } else {
+                    Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).foregroundColor(Theme.faint)
+                }
+            }
+            .card()
+        }
+        .buttonStyle(.plain)
     }
 }
 

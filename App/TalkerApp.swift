@@ -63,6 +63,20 @@ final class Router: ObservableObject {
     @Published var scrollTarget: String?
     @Published var expandAll = false
 
+    /// The match "Restart a chat" should start with, when it was opened from a chat.
+    @Published var situationMatch: String?
+    /// The situation whose answer is on screen in "Restart a chat".
+    @Published var situationShown: String?
+    static let situations = "situations"
+
+    /// Opens "Restart a chat", on top of the chat it was asked from.
+    func openSituations(for matchID: String? = nil) {
+        situationMatch = matchID
+        showNewMatch = false
+        tab = .chats
+        if chatPath.last != Self.situations { chatPath.append(Self.situations) }
+    }
+
     func openMatch(_ id: String) {
         showNewMatch = false
         tab = .chats
@@ -76,6 +90,7 @@ final class Router: ObservableObject {
         case "topics": tab = .topics
         case "me": tab = .me
         case "new": tab = .chats; showNewMatch = true
+        case "restart": openSituations()
         default: tab = .chats
         }
     }

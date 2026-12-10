@@ -3009,6 +3009,881 @@
       ]
     }
   ],
+  "restarts": [
+    {
+      "id": "restart-i-went-quiet",
+      "title": "I went quiet on her",
+      "keywords": [
+        "i stopped",
+        "i didn't reply",
+        "i did not reply",
+        "i never replied",
+        "forgot to reply",
+        "got busy",
+        "i ghosted",
+        "i disappeared",
+        "i went quiet",
+        "didn't respond",
+        "left her on read",
+        "my fault",
+        "i went silent",
+        "i vanished",
+        "i was busy",
+        "forgot to text"
+      ],
+      "temp": "neutral",
+      "read": "If the chat was good before, the door is usually still open. She has probably assumed you lost interest, so a short, honest restart works better than a long apology.",
+      "advice": "Send one message. Own the gap in a few words, then move straight to something about her. Send it in the evening when she is likely free, and if she answers, reply the same day this time.",
+      "avoid": "A long apology, detailed excuses, or acting as if no time has passed.",
+      "lines": [
+        "I owe you a reply from about a week ago. Work swallowed me whole. Is [thing she mentioned] still happening?",
+        "I disappeared mid-conversation, which was rude, and I'm sorry. I was enjoying it. Can I pick up where we left off?",
+        "Late reply of the year. In my defence, I did think about your [her thing] more than once. How did it go?"
+      ],
+      "beats": [
+        {
+          "id": "restart-i-went-quiet-1",
+          "title": "Pick the thread back up",
+          "say": "So, where were we. You were telling me about [last topic], and I want the rest of that story.",
+          "why": "Going back to her topic shows the silence was about your week, not about her.",
+          "branches": [
+            {
+              "if": "She picks it up",
+              "then": "Okay, that's better than I imagined. What happened next?"
+            },
+            {
+              "if": "A short reply",
+              "then": "Fair, I've earned a short answer. Easier one: what's been the best part of your week?"
+            },
+            {
+              "if": "She teases you for vanishing",
+              "then": "Guilty. I'll make it up with faster replies and one good recommendation. Food or a film?"
+            }
+          ],
+          "share": ""
+        },
+        {
+          "id": "restart-i-went-quiet-2",
+          "title": "Show up properly",
+          "say": "I'm around this week, properly this time. What does yours look like?",
+          "why": "Says you are back without making a speech about it, and opens the way to a plan.",
+          "branches": [
+            {
+              "if": "She shares her week",
+              "then": "That sounds full. Is there a gap in it for a coffee?"
+            },
+            {
+              "if": "She's busy",
+              "then": "No problem at all. Tell me when it calms down."
+            },
+            {
+              "if": "No reply",
+              "then": "Leave it there. One message is enough; a second one only adds pressure."
+            }
+          ],
+          "share": ""
+        }
+      ]
+    },
+    {
+      "id": "restart-she-went-quiet",
+      "title": "She went quiet after a good chat",
+      "keywords": [
+        "she stopped replying",
+        "she stopped",
+        "she didn't reply",
+        "she did not reply",
+        "she hasn't replied",
+        "she has not replied",
+        "no reply",
+        "she ghosted",
+        "ghosted me",
+        "left me on read",
+        "on seen",
+        "she went quiet",
+        "she went silent",
+        "no response",
+        "stopped responding",
+        "she disappeared"
+      ],
+      "temp": "neutral",
+      "read": "Most often this is a busy week or a chat that slipped down her list, not a decision about you. One light message is fine. A second one is not.",
+      "advice": "Wait at least three or four days after your last message. Then send one message that is new, light and easy to answer, without mentioning the silence. If there is no reply, leave it.",
+      "avoid": "'Hello??', 'Did I say something wrong?', or anything that asks her to explain herself.",
+      "lines": [
+        "Saw [something linked to what you talked about] today and thought of you. Had to report it.",
+        "A question that's been bothering me since we talked: [a fun question from Topics].",
+        "No pressure to reply, just curious: how did [thing she mentioned] go?"
+      ],
+      "beats": [
+        {
+          "id": "restart-she-went-quiet-1",
+          "title": "If she replies, keep it easy",
+          "say": "Good to hear from you. So, [pick up the thing she just said]?",
+          "why": "Welcomes her back with no comment on the gap, so replying feels safe.",
+          "branches": [
+            {
+              "if": "She apologises for the delay",
+              "then": "No need at all, weeks get busy. What's been keeping you running?"
+            },
+            {
+              "if": "A short reply",
+              "then": "I'll take it. Quick one then: sweet or spicy?"
+            },
+            {
+              "if": "No reply",
+              "then": "Leave it there. One message is enough; a second one only adds pressure."
+            }
+          ],
+          "share": ""
+        },
+        {
+          "id": "restart-she-went-quiet-2",
+          "title": "Move it forward sooner",
+          "say": "I think we talk better than we text. Coffee this weekend, or a quick call?",
+          "why": "Chats that stall often stall because they stayed in text too long.",
+          "branches": [
+            {
+              "if": "Yes",
+              "then": "Great. Saturday or Sunday, whichever suits you."
+            },
+            {
+              "if": "Not yet",
+              "then": "No rush. I'm enjoying this either way."
+            },
+            {
+              "if": "She's busy",
+              "then": "All good. The offer stands whenever you're free."
+            }
+          ],
+          "share": ""
+        }
+      ]
+    },
+    {
+      "id": "restart-fizzled",
+      "title": "It fizzled out in small talk",
+      "keywords": [
+        "boring",
+        "small talk",
+        "fizzled",
+        "died",
+        "dry",
+        "ran out",
+        "nothing to say",
+        "went flat",
+        "stale",
+        "how are you",
+        "wyd",
+        "same questions",
+        "interview",
+        "dull",
+        "died down",
+        "lost momentum",
+        "nothing to talk"
+      ],
+      "temp": "neutral",
+      "read": "Nobody did anything wrong. The chat ran out of fuel because it stayed on facts: work, weekend, how was your day. It needs a new kind of message, not more of the same.",
+      "advice": "Skip 'hey' and 'how are you'. Come back with something that has energy in it: a playful guess, a small story, a game or a what-if. One message, then follow her answer rather than your list.",
+      "avoid": "Restarting with 'hey', 'hi again' or 'what's up', which is how it went flat the first time.",
+      "lines": [
+        "We got stuck in 'how was your day' territory, and I blame myself. Better question: what's a small harmless hill you'd die on?",
+        "New rule: no more weather-level questions. Two truths and a lie, I'll go first.",
+        "I have a theory about you and I need to check it. You're the friend who plans the trip, right?"
+      ],
+      "beats": [
+        {
+          "id": "restart-fizzled-1",
+          "title": "Follow the feeling",
+          "say": "Wait, tell me more about that. What was it actually like?",
+          "why": "Asking how something felt gets a story, where another fact question gets one word.",
+          "branches": [
+            {
+              "if": "She opens up",
+              "then": "I like that. [One small true thing of yours that connects]. What made you start?"
+            },
+            {
+              "if": "A short reply",
+              "then": "Okay, quick-fire instead: mountains or beach, and defend it in one line."
+            },
+            {
+              "if": "No reply",
+              "then": "Leave it there. One message is enough; a second one only adds pressure."
+            }
+          ],
+          "share": ""
+        },
+        {
+          "id": "restart-fizzled-2",
+          "title": "Give, don't just ask",
+          "say": "Small confession to balance things out: [a small, funny, true thing about you].",
+          "why": "A statement invites a reply without demanding one, which breaks the interview feel.",
+          "branches": [
+            {
+              "if": "She laughs",
+              "then": "Your turn. One small confession, nothing incriminating."
+            },
+            {
+              "if": "She shares one too",
+              "then": "That's much better than mine. I need the backstory."
+            },
+            {
+              "if": "A lukewarm reply",
+              "then": "Fair. What's been the best part of your week so far?"
+            }
+          ],
+          "share": ""
+        }
+      ]
+    },
+    {
+      "id": "restart-after-date",
+      "title": "We met, and then it went quiet",
+      "keywords": [
+        "date",
+        "met her",
+        "we met",
+        "met once",
+        "coffee",
+        "dinner",
+        "after we met",
+        "first date",
+        "second date",
+        "after the date",
+        "met up",
+        "hung out"
+      ],
+      "temp": "neutral",
+      "read": "After a first meeting both people often wait for the other to write. Silence here is more often uncertainty than a no, and a clear, warm message settles it either way.",
+      "advice": "Say one specific thing you enjoyed, and say plainly that you would like to see her again, with a day in mind. It gives her an easy yes and an easy no, and either is better than guessing.",
+      "avoid": "Acting cool and vague ('we should hang out sometime'), or asking what went wrong.",
+      "lines": [
+        "I had a really good time on [day]. I keep thinking about [specific moment]. I'd like to do that again. Free this weekend?",
+        "I should have said this sooner: I enjoyed meeting you. Round two, [a plan built on something she said]?",
+        "Still thinking about [something she said]. If you're up for it, I'd like to take you to [place] this week. If not, no hard feelings at all."
+      ],
+      "beats": [
+        {
+          "id": "restart-after-date-1",
+          "title": "If she's in",
+          "say": "Great. [Day] at [time], [place]? I'll let you pick if you know somewhere better.",
+          "why": "A concrete plan right away, while the yes is fresh.",
+          "branches": [
+            {
+              "if": "She agrees",
+              "then": "Done. Looking forward to it."
+            },
+            {
+              "if": "She suggests another day",
+              "then": "Works for me. See you then."
+            },
+            {
+              "if": "She's unsure",
+              "then": "No rush at all. Tell me when you know your week."
+            }
+          ],
+          "share": ""
+        },
+        {
+          "id": "restart-after-date-2",
+          "title": "If she says she didn't feel it",
+          "say": "Thanks for being straight with me, I appreciate it. It was good meeting you. Take care.",
+          "why": "A gracious answer costs nothing and is the one she will remember kindly.",
+          "branches": [
+            {
+              "if": "She thanks you",
+              "then": "All the best, truly."
+            },
+            {
+              "if": "No reply",
+              "then": "Leave it there. One message is enough; a second one only adds pressure."
+            }
+          ],
+          "share": ""
+        }
+      ]
+    },
+    {
+      "id": "restart-she-cancelled",
+      "title": "She cancelled or postponed the plan",
+      "keywords": [
+        "cancelled",
+        "canceled",
+        "cancel",
+        "postponed",
+        "postpone",
+        "rain check",
+        "raincheck",
+        "reschedule",
+        "couldn't make it",
+        "could not make it",
+        "bailed",
+        "backed out",
+        "something came up",
+        "stood me up",
+        "didn't show"
+      ],
+      "temp": "neutral",
+      "read": "One cancellation with a reason is ordinary. What matters is whether she offers another time. If she did, she is interested; if she did not, give her one easy chance to.",
+      "advice": "Take it at face value, once. Be relaxed about it and leave the next step with her, or offer one specific alternative. If she lets that pass too, stop offering.",
+      "avoid": "Sounding hurt, keeping score, or proposing a third and fourth date.",
+      "lines": [
+        "No problem at all, these things happen. Tell me when your week calms down and we'll pick a new day.",
+        "All good. Shall we try [another day], or would next week be easier?",
+        "Hope [the thing that came up] went okay. The coffee can wait, it isn't going anywhere."
+      ],
+      "beats": [
+        {
+          "id": "restart-she-cancelled-1",
+          "title": "If she offers a new time",
+          "say": "That works. [Day], [time], [place]. Looking forward to it.",
+          "why": "Confirm quickly and simply. A new time from her is a clear yes.",
+          "branches": [
+            {
+              "if": "She confirms",
+              "then": "See you then."
+            },
+            {
+              "if": "She changes it again",
+              "then": "No stress. Tell me a day that's safe for you and I'll fit around it."
+            }
+          ],
+          "share": ""
+        },
+        {
+          "id": "restart-she-cancelled-2",
+          "title": "Keep the chat alive meanwhile",
+          "say": "Until then, important question: what are we ordering when we do go?",
+          "why": "Keeps things warm and playful between the cancellation and the new plan.",
+          "branches": [
+            {
+              "if": "She plays along",
+              "then": "Good choice. I'll hold you to it."
+            },
+            {
+              "if": "A short reply",
+              "then": "Fair. Rest up, and talk soon."
+            },
+            {
+              "if": "No reply",
+              "then": "Leave it there. One message is enough; a second one only adds pressure."
+            }
+          ],
+          "share": ""
+        }
+      ]
+    },
+    {
+      "id": "restart-i-messed-up",
+      "title": "I said something that landed badly",
+      "keywords": [
+        "offended",
+        "bad joke",
+        "joke",
+        "awkward",
+        "wrong thing",
+        "upset",
+        "annoyed",
+        "angry",
+        "misunderstood",
+        "rude",
+        "argument",
+        "fight",
+        "argued",
+        "hurt her",
+        "too forward",
+        "came on strong",
+        "weird",
+        "cringe",
+        "inappropriate",
+        "insensitive",
+        "mad at me"
+      ],
+      "temp": "cool",
+      "read": "If she went quiet right after something you said, assume it landed badly. A plain apology with no defence gives the best chance, and it is the right thing to do whether or not she replies.",
+      "advice": "Apologise once, name what you said, do not explain why it was actually fine, and do not ask for anything. Then wait. If she replies, go gently and let her set the pace.",
+      "avoid": "'Sorry if you were offended', jokes about it, or a paragraph defending what you meant.",
+      "lines": [
+        "I've been thinking about what I said about [topic]. It was a poor thing to say, and I'm sorry.",
+        "That [joke/comment] was out of line. I'm sorry. No need to reply, I just wanted to say it.",
+        "I got that wrong, and I can see why it didn't sit well. Sorry. If you're open to it, I'd like a second try at a better conversation."
+      ],
+      "beats": [
+        {
+          "id": "restart-i-messed-up-1",
+          "title": "If she accepts",
+          "say": "Thank you. I appreciate you saying that. Can I ask about [something she cares about] instead?",
+          "why": "Thank her, then move to her world. Do not go back over the mistake.",
+          "branches": [
+            {
+              "if": "She engages",
+              "then": "That's a much better topic than my jokes. Tell me more."
+            },
+            {
+              "if": "She's still cool",
+              "then": "Understood. I'll leave it here, and I'm glad I got to apologise."
+            }
+          ],
+          "share": ""
+        },
+        {
+          "id": "restart-i-messed-up-2",
+          "title": "If she explains why it hurt",
+          "say": "That makes sense, and I hadn't seen it that way. Thanks for telling me.",
+          "why": "Listening without defending is what rebuilds trust.",
+          "branches": [
+            {
+              "if": "She softens",
+              "then": "I'd like to do better than that. How has your week been?"
+            },
+            {
+              "if": "No reply",
+              "then": "Leave it there. One message is enough; a second one only adds pressure."
+            }
+          ],
+          "share": ""
+        }
+      ]
+    },
+    {
+      "id": "restart-old-match",
+      "title": "An old match we never really talked to",
+      "keywords": [
+        "old match",
+        "matched months ago",
+        "matched weeks ago",
+        "never messaged",
+        "never talked",
+        "never spoke",
+        "never started",
+        "never opened",
+        "sitting in my matches",
+        "long ago",
+        "expired",
+        "never said anything",
+        "no one messaged"
+      ],
+      "temp": "neutral",
+      "read": "Old matches go unanswered all the time, and nobody keeps track. You lose nothing by opening now, as long as you name the delay with a little humour and then say something about her.",
+      "advice": "One line that admits the gap lightly, then a real opener built on her profile. Read her profile again first; it may have changed.",
+      "avoid": "Pretending you matched yesterday, or a bare 'hey'.",
+      "lines": [
+        "I'm embarrassingly late to this match, but your [detail from her profile] has been on my mind. [Question about it]?",
+        "This is the slowest opening line in the history of this app. Worth the wait, hopefully: [question about her profile]?",
+        "Better late than never: I've been meaning to ask about [detail from her profile]."
+      ],
+      "beats": [
+        {
+          "id": "restart-old-match-1",
+          "title": "If she replies",
+          "say": "And she replies. I'll try to be quicker from here. So, [follow up on her answer]?",
+          "why": "A light nod to the delay, then straight on to her.",
+          "branches": [
+            {
+              "if": "She jokes about the wait",
+              "then": "I was building suspense. Did it work?"
+            },
+            {
+              "if": "She answers the question",
+              "then": "Okay, that's a great answer. How did that start?"
+            },
+            {
+              "if": "No reply",
+              "then": "Leave it there. One message is enough; a second one only adds pressure."
+            }
+          ],
+          "share": ""
+        },
+        {
+          "id": "restart-old-match-2",
+          "title": "Don't lose it twice",
+          "say": "I'm enjoying this. Want to continue over coffee before I take another month to reply?",
+          "why": "Uses the running joke to move forward while there is momentum.",
+          "branches": [
+            {
+              "if": "Yes",
+              "then": "Saturday or Sunday, whichever suits you."
+            },
+            {
+              "if": "Not yet",
+              "then": "Fair. I'll earn it. What's your week looking like?"
+            }
+          ],
+          "share": ""
+        }
+      ]
+    },
+    {
+      "id": "restart-lost-touch",
+      "title": "We used to talk a lot, months ago",
+      "keywords": [
+        "months ago",
+        "last year",
+        "used to talk",
+        "lost touch",
+        "reconnect",
+        "long gap",
+        "long time",
+        "drifted",
+        "years ago",
+        "haven't spoken",
+        "have not spoken",
+        "used to chat",
+        "stopped talking",
+        "back in touch"
+      ],
+      "temp": "neutral",
+      "read": "You have shared history, which is an advantage: there are real details to call back to. Her life may have changed, including who she is seeing, so open lightly and let her show you where things stand.",
+      "advice": "Lead with a specific memory or something that reminded you of her, and ask how she has been. Keep the first message free of any agenda.",
+      "avoid": "'Long time no see' on its own, or jumping straight to asking her out.",
+      "lines": [
+        "I walked past [place or thing linked to her] today and thought of you. How have you been?",
+        "Random, I know, but [something that reminded you of her] made me think of our conversations. How's life treating you?",
+        "It's been ages. Did you ever [thing she was planning back then]?"
+      ],
+      "beats": [
+        {
+          "id": "restart-lost-touch-1",
+          "title": "Catch up properly",
+          "say": "A lot can happen in that time. What's the headline from your last few months?",
+          "why": "Invites one good story and not a full report.",
+          "branches": [
+            {
+              "if": "She shares news",
+              "then": "That's big. How does it feel now that it's happened?"
+            },
+            {
+              "if": "She mentions she's seeing someone",
+              "then": "That's great, I'm happy for you. Good to hear you're doing well."
+            },
+            {
+              "if": "A short reply",
+              "then": "Same here, mostly. What's keeping you busy these days?"
+            }
+          ],
+          "share": ""
+        },
+        {
+          "id": "restart-lost-touch-2",
+          "title": "If it's warm again",
+          "say": "This is as easy as I remembered. Want to catch up properly over coffee?",
+          "why": "Names the ease between you and offers a low-key plan.",
+          "branches": [
+            {
+              "if": "Yes",
+              "then": "Great. When suits you this week?"
+            },
+            {
+              "if": "Maybe later",
+              "then": "Of course. I'm around."
+            },
+            {
+              "if": "No reply",
+              "then": "Leave it there. One message is enough; a second one only adds pressure."
+            }
+          ],
+          "share": ""
+        }
+      ]
+    },
+    {
+      "id": "restart-moved-apps",
+      "title": "We moved to WhatsApp or Instagram and it went cold",
+      "keywords": [
+        "whatsapp",
+        "instagram",
+        "insta",
+        "number",
+        "moved off",
+        "off the app",
+        "telegram",
+        "snapchat",
+        "snap",
+        "dm",
+        "dms"
+      ],
+      "temp": "neutral",
+      "read": "The move off the app often kills momentum, because the new chat starts empty and nobody knows who should begin. It usually just needs one of you to start again with something concrete.",
+      "advice": "Start in the new place with something light and specific, ideally a callback to a joke or topic from the app. A photo or a short voice note can work well here if that suits you.",
+      "avoid": "'So... hi' or waiting for her to go first again.",
+      "lines": [
+        "Moving this here was supposed to make talking easier, and then I went quiet. Fixing that: how did [thing she mentioned] go?",
+        "Testing whether this number really is you. Security question: [a callback to your running joke]?",
+        "Saw this and thought of you. [Photo of something linked to a thing she likes.]"
+      ],
+      "beats": [
+        {
+          "id": "restart-moved-apps-1",
+          "title": "Use what the new app is good at",
+          "say": "This deserves more than typing. Can I send you a voice note?",
+          "why": "Voice builds comfort faster than text, and asking first keeps it easy.",
+          "branches": [
+            {
+              "if": "Yes",
+              "then": "[Send a short one, under 30 seconds, and end with a question.]"
+            },
+            {
+              "if": "She prefers text",
+              "then": "Text it is. So, [pick up the topic]?"
+            }
+          ],
+          "share": ""
+        },
+        {
+          "id": "restart-moved-apps-2",
+          "title": "Then towards meeting",
+          "say": "Now that we've upgraded apps, the next upgrade is coffee. This weekend?",
+          "why": "Keeps the playful frame and turns it into a plan.",
+          "branches": [
+            {
+              "if": "Yes",
+              "then": "Saturday or Sunday, whichever suits you."
+            },
+            {
+              "if": "She's busy",
+              "then": "No problem. Tell me when."
+            },
+            {
+              "if": "No reply",
+              "then": "Leave it there. One message is enough; a second one only adds pressure."
+            }
+          ],
+          "share": ""
+        }
+      ]
+    },
+    {
+      "id": "restart-asked-out",
+      "title": "I asked her out and got no clear answer",
+      "keywords": [
+        "asked her out",
+        "asked to meet",
+        "asked for coffee",
+        "asked for a date",
+        "no answer",
+        "changed the subject",
+        "dodged",
+        "maybe",
+        "let's see",
+        "lets see",
+        "will let you know",
+        "she said maybe",
+        "didn't answer",
+        "ignored the question",
+        "non committal",
+        "noncommittal"
+      ],
+      "temp": "cool",
+      "read": "A dodge or a vague maybe usually means not yet, or no. It can also mean the plan was too big or too soon. You can make one smaller, easier offer. If that passes too, treat it as a no.",
+      "advice": "Do not repeat the invitation. Go back to easy conversation for a few days, then make one smaller offer: a short call, or a coffee with a clear end time. Accept whatever she says.",
+      "avoid": "Asking again the next day, or asking why she did not answer.",
+      "lines": [
+        "No pressure on the plan, by the way. I'm enjoying the chat as it is. So, [light question about her]?",
+        "I may have jumped ahead. Happy to keep talking here for now. How's your week going?",
+        "Smaller idea, if it's easier: a ten-minute call sometime this week?"
+      ],
+      "beats": [
+        {
+          "id": "restart-asked-out-1",
+          "title": "Back to easy",
+          "say": "Important and unrelated: what's the best thing you've eaten this week?",
+          "why": "Shows the chat is still fun for you with no plan attached.",
+          "branches": [
+            {
+              "if": "She engages",
+              "then": "That sounds excellent. Where was it?"
+            },
+            {
+              "if": "A short reply",
+              "then": "Fair. Hope the week gets better."
+            },
+            {
+              "if": "No reply",
+              "then": "Leave it there. One message is enough; a second one only adds pressure."
+            }
+          ],
+          "share": ""
+        },
+        {
+          "id": "restart-asked-out-2",
+          "title": "One smaller offer, later",
+          "say": "If you ever feel like continuing this in person, the offer's open. No rush at all.",
+          "why": "Leaves the door open and hands her the choice, which is the only way a maybe becomes a yes.",
+          "branches": [
+            {
+              "if": "She says yes",
+              "then": "Great. Pick a day and I'll fit around it."
+            },
+            {
+              "if": "She says no",
+              "then": "Thanks for telling me straight. It's been good talking to you."
+            },
+            {
+              "if": "No reply",
+              "then": "Leave it there. One message is enough; a second one only adds pressure."
+            }
+          ],
+          "share": ""
+        }
+      ]
+    },
+    {
+      "id": "restart-she-came-back",
+      "title": "She replied after a long gap",
+      "keywords": [
+        "she replied after",
+        "she's back",
+        "she is back",
+        "she came back",
+        "she apologised",
+        "she apologized",
+        "sorry for the late",
+        "sorry for late",
+        "texted again",
+        "messaged again",
+        "out of nowhere",
+        "after weeks she",
+        "she finally replied",
+        "she texted me"
+      ],
+      "temp": "warm",
+      "read": "She chose to come back, which is a good sign. How you receive it decides what happens next: make it easy and she stays, make her pay for the gap and she leaves again.",
+      "advice": "Welcome her without a word of complaint, answer what she said, and add a question. Reply at your normal pace, with no games about making her wait.",
+      "avoid": "'Look who's alive', guilt, or a cold short reply to even the score.",
+      "lines": [
+        "Good to hear from you. No apology needed, life gets busy. So, [answer her message, then a question]?",
+        "You're back, and with good timing. I was just thinking about [thing you talked about]. How have you been?",
+        "No worries at all. I'm glad you wrote. What's been keeping you busy?"
+      ],
+      "beats": [
+        {
+          "id": "restart-she-came-back-1",
+          "title": "Find the new thread",
+          "say": "So what's the headline from your last couple of weeks?",
+          "why": "Lets her fill you in her own way and gives you fresh material.",
+          "branches": [
+            {
+              "if": "She shares",
+              "then": "That explains the silence, and it sounds like a lot. How are you feeling about it?"
+            },
+            {
+              "if": "A short reply",
+              "then": "Same here. Okay, easier: what are you looking forward to this week?"
+            }
+          ],
+          "share": ""
+        },
+        {
+          "id": "restart-she-came-back-2",
+          "title": "Don't wait for the next gap",
+          "say": "Before life gets busy again: coffee this week?",
+          "why": "A light reason to move it forward now, with no reproach in it.",
+          "branches": [
+            {
+              "if": "Yes",
+              "then": "Saturday or Sunday, whichever suits you."
+            },
+            {
+              "if": "She's busy",
+              "then": "No problem. Tell me when things calm down."
+            },
+            {
+              "if": "No reply",
+              "then": "Leave it there. One message is enough; a second one only adds pressure."
+            }
+          ],
+          "share": ""
+        }
+      ]
+    },
+    {
+      "id": "restart-closed",
+      "title": "She said no, unmatched, or asked for space",
+      "keywords": [
+        "unmatched",
+        "blocked",
+        "not interested",
+        "said no",
+        "she said no",
+        "friend zone",
+        "friendzone",
+        "just friends",
+        "wants space",
+        "asked for space",
+        "boyfriend",
+        "seeing someone",
+        "has a partner",
+        "rejected",
+        "turned me down",
+        "stop texting",
+        "leave her alone"
+      ],
+      "temp": "cool",
+      "read": "This door is closed, and the kind and self-respecting move is to leave it closed. Restarting here would be pressure, not conversation.",
+      "advice": "If you can still message her and have not yet answered, send one gracious closing line and nothing after it. If she unmatched or blocked you, send nothing. Then put the energy into the next conversation.",
+      "avoid": "Asking why, trying one more time, or contacting her on another app.",
+      "lines": [
+        "Understood, and thank you for being straight with me. Wishing you well.",
+        "No hard feelings at all. It was good talking to you. Take care.",
+        "Thanks for letting me know. All the best, truly."
+      ],
+      "beats": []
+    },
+    {
+      "id": "restart-general",
+      "title": "Not sure what happened",
+      "keywords": [],
+      "temp": "neutral",
+      "read": "When it is unclear why a chat stopped, assume the ordinary reasons first: a busy week, a slow app, a conversation that ran out of fuel. Those are all recoverable with one good message.",
+      "advice": "Send one message that is new, specific and easy to answer. Do not mention the gap unless it was yours. Then follow her answer and bring the chat towards a call or coffee sooner than last time.",
+      "avoid": "'Hey', 'you there?', or a second message if the first gets no reply.",
+      "lines": [
+        "This reminded me of you: [something linked to her profile or your last chat]. How's your week going?",
+        "A question I never got to ask you: [a fun question from Topics]?",
+        "I was enjoying our chat and then it slipped away from us. Shall we fix that? What's new with you?"
+      ],
+      "beats": [
+        {
+          "id": "restart-general-1",
+          "title": "If she replies",
+          "say": "Good to hear from you. Tell me more about that, what was it like?",
+          "why": "Follow what she says with a feeling question and the chat finds its own way.",
+          "branches": [
+            {
+              "if": "She opens up",
+              "then": "I like that. [One small true thing of yours.] What got you into it?"
+            },
+            {
+              "if": "A short reply",
+              "then": "Okay, quick one: mountains or beach, and defend it in a line."
+            },
+            {
+              "if": "No reply",
+              "then": "Leave it there. One message is enough; a second one only adds pressure."
+            }
+          ],
+          "share": ""
+        },
+        {
+          "id": "restart-general-2",
+          "title": "Sooner to a plan",
+          "say": "I think we'd get along better over coffee than over text. Free this weekend?",
+          "why": "Chats that stay in text too long tend to fade a second time.",
+          "branches": [
+            {
+              "if": "Yes",
+              "then": "Saturday or Sunday, whichever suits you."
+            },
+            {
+              "if": "Not yet",
+              "then": "No rush. I'm enjoying this either way."
+            }
+          ],
+          "share": ""
+        }
+      ]
+    }
+  ],
   "followups": [
     "Wait, back up. How did that start?",
     "Okay, I need the full story.",

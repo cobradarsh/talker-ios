@@ -46,6 +46,21 @@ struct Playbook: Codable, Identifiable, Equatable {
     var lines: [String]
 }
 
+/// A way back into a conversation that has stopped, for one kind of situation.
+struct Restart: Codable, Identifiable, Equatable {
+    var id: String
+    var title: String
+    var keywords: [String]
+    /// How open the door probably still is: "warm", "neutral" or "cool".
+    var temp: String
+    var read: String
+    var advice: String
+    var avoid: String
+    var lines: [String]
+    /// What to say once she answers.
+    var beats: [LibThread]
+}
+
 struct Tip: Codable, Equatable, Hashable {
     var title: String
     var text: String
@@ -58,10 +73,24 @@ struct Library: Codable, Equatable {
     var openers: [OpenerCue] = []
     var rescues: [Playbook] = []
     var plans: [Playbook] = []
+    var restarts: [Restart] = []
     var followups: [String] = []
     var tips: [Tip] = []
 
     init() {}
+
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        version = c.val(.version, 1)
+        decks = c.val(.decks, [])
+        games = c.val(.games, [])
+        openers = c.val(.openers, [])
+        rescues = c.val(.rescues, [])
+        plans = c.val(.plans, [])
+        restarts = c.val(.restarts, [])
+        followups = c.val(.followups, [])
+        tips = c.val(.tips, [])
+    }
 
     static func load(from url: URL) -> Library {
         guard let data = try? Data(contentsOf: url), let lib = try? JSONDecoder().decode(Library.self, from: data) else {
@@ -97,6 +126,20 @@ struct Library: Codable, Equatable {
         for g in games { seen(g.id); g.lines.forEach { line($0, g.id) }; if g.lines.count < 3 { out.append("game \(g.id) is short") } }
         for o in openers { seen(o.id); o.lines.forEach { line($0, o.id) }; if o.lines.count < 3 { out.append("opener \(o.id) is short") } }
         for r in rescues + plans { seen(r.id); r.lines.forEach { line($0, r.id) }; if r.lines.count < 3 { out.append("\(r.id) is short") } }
+        for r in restarts {
+            seen(r.id)
+            r.lines.forEach { line($0, r.id) }
+            if r.lines.count < 3 { out.append("restart \(r.id) is short") }
+            if !["warm", "neutral", "cool"].contains(r.temp) { out.append("restart \(r.id) has no temperature") }
+            if r.read.trimmed.isEmpty || r.advice.trimmed.isEmpty || r.avoid.trimmed.isEmpty { out.append("restart \(r.id) lacks its notes") }
+            for b in r.beats {
+                seen(b.id)
+                line(b.say, b.id)
+                if b.branches.count < 2 { out.append("\(b.id) needs two branches") }
+                for br in b.branches { line(br.then, b.id) }
+            }
+        }
+        if !restarts.isEmpty, !restarts.contains(where: { $0.keywords.isEmpty }) { out.append("no general restart") }
         if followups.count < 10 { out.append("too few follow-ups") }
         return out
     }
@@ -125,6 +168,17 @@ enum Matcher {
         let folded = fold(text)
         let scored = decks.enumerated().map { (i: $0.offset, deck: $0.element, score: score($0.element.keywords, in: folded)) }
         return scored.sorted { $0.score != $1.score ? $0.score > $1.score : $0.i < $1.i }.map { (deck: $0.deck, score: $0.score) }
+    }
+
+    /// The restart that fits a described situation best; the general one (no keywords) when nothing matches.
+    static func restart(_ restarts: [Restart], for text: String) -> Restart? {
+        let folded = fold(text)
+        var best: (restart: Restart, score: Int)?
+        for r in restarts {
+            let s = score(r.keywords, in: folded)
+            if s > 0, s > (best?.score ?? 0) { best = (r, s) }
+        }
+        return best?.restart ?? restarts.first { $0.keywords.isEmpty } ?? restarts.last
     }
 
     static func cues(_ openers: [OpenerCue], for text: String) -> [OpenerCue] {
@@ -279,8 +333,24 @@ enum OfflineCoach {
         return c
     }
 
-    static func answer<G: RandomNumberGenerator>(_ task: CoachTask, lib: Library, match: Match, using rng: inout G) -> Coach {
+    /// The way back in for a situation he described, from the built-in playbooks.
+    static func situation(_ lib: Library, text: String, match: Match) -> Coach {
+        var c = Coach()
+        c.kind = CoachTask.situation.rawValue
+        c.offline = true
+        guard let r = Matcher.restart(lib.restarts, for: text) else { return c }
+        c.read = Reading(temp: r.temp, note: r.read)
+        c.replies = r.lines.map { ReplyOption(tone: r.title, text: fill($0, name: match.name), why: "") }
+        c.beats = r.beats.map { $0.beat(act: "Once she answers") }
+        c.nextMove = r.advice
+        c.avoid = r.avoid
+        return c
+    }
+
+    static func answer<G: RandomNumberGenerator>(_ task: CoachTask, lib: Library, match: Match, situation text: String = "",
+                                                 using rng: inout G) -> Coach {
         switch task {
+        case .situation: return situation(lib, text: text, match: match)
         case .opener, .inbox: return opener(lib, match: match, using: &rng)
         case .reply: return match.messages.isEmpty ? opener(lib, match: match, using: &rng) : reply(lib, match: match, using: &rng)
         case .screenplay: return screenplay(lib, match: match, using: &rng)

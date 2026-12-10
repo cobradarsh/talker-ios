@@ -217,12 +217,15 @@ struct SourcesView: View {
 
 struct NextMoveCard: View {
     let text: String
+    var label = "WHERE TO STEER"
+    var icon = "arrow.turn.down.right"
+    var color = Theme.mint
 
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
-            Image(systemName: "arrow.turn.down.right").foregroundColor(Theme.mint).font(.system(size: 15, weight: .bold))
+            Image(systemName: icon).foregroundColor(color).font(.system(size: 15, weight: .bold))
             VStack(alignment: .leading, spacing: 3) {
-                Text("WHERE TO STEER").font(.system(size: 11, weight: .bold)).foregroundColor(Theme.mint).tracking(0.5)
+                Text(label).font(.system(size: 11, weight: .bold)).foregroundColor(color).tracking(0.5)
                 Text(text).font(.system(size: 15)).foregroundColor(.white.opacity(0.92)).fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 0)

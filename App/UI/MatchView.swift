@@ -27,6 +27,7 @@ struct MatchView: View {
                 VStack(spacing: 14) {
                     ProfileCard(match: match) { editing = true }.id("top")
                     ChatCard(match: match).id("chat")
+                    QuietBanner(match: match)
                     ScreenshotRow(match: match)
                     if let since = store.busy[id] {
                         ThinkingCard(since: since, task: store.busyTask[id] ?? .reply, shots: (store.attached[id] ?? []).count).id("thinking")
@@ -60,6 +61,7 @@ struct MatchView: View {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Menu {
                     Button { editing = true } label: { Label("Edit what you know", systemImage: "pencil") }
+                    Button { router.openSituations(for: id) } label: { Label("Restart this chat", systemImage: "arrow.counterclockwise") }
                     if DatingApp.url(for: match.app) != nil {
                         Button { DatingApp.open(match.app) } label: { Label("Open \(match.app)", systemImage: "arrow.up.forward.app") }
                     }
@@ -225,6 +227,34 @@ struct ChatCard: View {
     }
 }
 
+/// Shown when nothing new has been logged for a few days: a way into "Restart a chat" for this match.
+struct QuietBanner: View {
+    let match: Match
+    @EnvironmentObject var router: Router
+
+    var body: some View {
+        if let last = match.messages.last {
+            let days = Int(Date().timeIntervalSince(last.at) / 86_400)
+            if days >= 3 {
+                Button { router.openSituations(for: match.id) } label: {
+                    HStack(spacing: 10) {
+                        Image(systemName: "arrow.counterclockwise.circle.fill").font(.system(size: 22)).foregroundStyle(Theme.grad)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Quiet for \(days) days").font(.system(size: 15, weight: .semibold)).foregroundColor(.white)
+                            Text("Describe what happened and get the best way back in.").font(.footnote).foregroundColor(Theme.dim)
+                                .multilineTextAlignment(.leading)
+                        }
+                        Spacer(minLength: 0)
+                        Image(systemName: "chevron.right").font(.system(size: 13, weight: .bold)).foregroundColor(Theme.faint)
+                    }
+                    .card(14)
+                }
+                .buttonStyle(.plain)
+            }
+        }
+    }
+}
+
 /// Attach screenshots to this match; without a key, read their text on the phone instead.
 struct ScreenshotRow: View {
     let match: Match
@@ -347,6 +377,7 @@ struct RepliesSection: View {
                 ReplyCard(reply: reply, onCopy: { store.copy(reply.text, app: match.app) }, onSent: { store.sent(reply.text, in: match.id) })
             }
             if !coach.nextMove.isEmpty { NextMoveCard(text: coach.nextMove) }
+            if !coach.avoid.isEmpty { NextMoveCard(text: coach.avoid, label: "AVOID", icon: "hand.raised.fill", color: Theme.gold) }
             if !coach.beats.isEmpty {
                 Text("THEN, WHERE IT CAN GO").font(.system(size: 11, weight: .bold)).foregroundColor(Theme.faint).tracking(0.5)
                     .padding(.top, 4)

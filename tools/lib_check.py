@@ -60,13 +60,34 @@ def main():
                 problems.append("%s has fewer than three lines" % item["id"])
             for s in item["lines"]:
                 line(s, item["id"])
+    for r in lib.get("restarts", []):
+        seen(r["id"])
+        if len(r["lines"]) < 3:
+            problems.append("%s has fewer than three lines" % r["id"])
+        if r["temp"] not in ("warm", "neutral", "cool"):
+            problems.append("%s has no temperature" % r["id"])
+        for field in ("title", "read", "advice", "avoid"):
+            if not r[field].strip():
+                problems.append("%s lacks %s" % (r["id"], field))
+        for s in r["lines"]:
+            line(s, r["id"])
+        for b in r["beats"]:
+            seen(b["id"])
+            line(b["say"], b["id"])
+            if len(b["branches"]) < 2:
+                problems.append(b["id"] + " needs at least two branches")
+            for br in b["branches"]:
+                line(br["if"], b["id"])
+                line(br["then"], b["id"])
+    if not any(not r["keywords"] for r in lib.get("restarts", [])):
+        problems.append("no general restart (one with no keywords)")
     for s in lib["followups"]:
         line(s, "followups")
     for p in problems:
         print("PROBLEM:", p)
-    print("%d decks, %d threads, %d games, %d opener cues, %d rescues, %d plans, %d follow-ups: %s" % (
+    print("%d decks, %d threads, %d games, %d opener cues, %d rescues, %d plans, %d restarts, %d follow-ups: %s" % (
         len(lib["decks"]), threads, len(lib["games"]), len(lib["openers"]), len(lib["rescues"]), len(lib["plans"]),
-        len(lib["followups"]), "ok" if not problems else "%d problems" % len(problems)))
+        len(lib.get("restarts", [])), len(lib["followups"]), "ok" if not problems else "%d problems" % len(problems)))
     return 1 if problems else 0
 
 

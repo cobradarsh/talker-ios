@@ -97,6 +97,7 @@ enum Prompts {
     "why": one short sentence, "branches": array of {"if": how she might respond, "then": what he says next}}. Give \
     two or three branches for each beat, and make at least one of them a lukewarm response.
     - "next_move": one or two sentences on where to steer from here.
+    - "avoid": one short sentence on what not to do in this situation, else "".
     - "sources": array of {"title": "...", "url": "..."} for web pages you actually used, else [].
     The task in his message says how many replies and beats to write.
     """
@@ -129,6 +130,22 @@ enum Prompts {
             earlier, one playful game, and one about something in her profile that has not been discussed. Leave \
             "replies" empty.
             """
+        case .situation:
+            return """
+            Under SITUATION he describes, in his own words, a conversation that has stopped or gone wrong, and he wants \
+            the best way to restart it and keep it going. First judge honestly whether restarting is right. If she said \
+            no, unmatched or blocked him, is seeing someone, or asked for space, say so kindly in "read", give at most \
+            one gracious closing line in "replies", leave "beats" empty, and do not coach him to try again. Otherwise: \
+            in "read", say in two sentences what most likely happened and how it probably looks from her side, with \
+            "temp" for how open the door still is. Write 3 restart messages in "replies", each a really different \
+            approach (for example: own the gap lightly, a fresh hook or callback, plain and honest). None may guilt \
+            her, over-apologise, ask why she went quiet, or pretend nothing happened when the silence was his. Then \
+            write 4 beats in "beats" for keeping it going once she answers, ending with a plan to talk or meet sooner \
+            than last time; every beat needs a branch for a lukewarm answer, and where it fits a branch for no reply \
+            whose line tells him to leave it there. In "next_move" give timing and pacing: when to send it, that it is \
+            one message only, and how long to wait. In "avoid" say what not to do. If his description is too thin to \
+            judge, say in "read" what you would need to know, and still give your best three messages.
+            """
         case .inbox:
             let names = knownNames.filter { !$0.trimmed.isEmpty }
             let known = names.isEmpty ? "He has no saved matches yet."
@@ -142,16 +159,25 @@ enum Prompts {
     }
 
     /// Everything about one request, as the text of his message.
-    static func user(task: CoachTask, me: Me, match: Match, knownNames: [String] = [], images: Int = 0,
+    static func user(task: CoachTask, me: Me, match: Match, knownNames: [String] = [], images: Int = 0, situation: String = "",
                      now: Date = Date(), timeZone: TimeZone = .current) -> String {
         var parts: [String] = []
         parts.append("TASK\n" + Prompts.task(task, knownNames: knownNames))
+        if task == .situation {
+            let told = situation.trimmed
+            parts.append("SITUATION\n" + (told.isEmpty ? "(He did not describe it.)" : String(told.prefix(3000))))
+        }
+        // A situation may come with no saved chat: then there is nothing to say about her yet.
+        let bare = task == .situation && match.name.trimmed.isEmpty && match.profile.trimmed.isEmpty && match.messages.isEmpty
 
         // The style is always set, so an otherwise empty profile is judged by its other fields.
         parts.append("ABOUT HIM\n" + (me.isEmpty
             ? "(He has not filled this in yet. Keep lines free of claims about him and use a [slot] where one is needed.)\n"
             : "") + me.brief())
 
+        if bare {
+            parts.append("HER\nNo saved chat is attached. Work from his description" + (images > 0 ? " and the screenshots." : "."))
+        }
         var her: [String] = []
         if !match.name.trimmed.isEmpty { her.append("Name: \(match.name.trimmed)") }
         her.append("App: \(match.app)")
@@ -160,10 +186,12 @@ enum Prompts {
         if !match.facts.isEmpty {
             her.append("What he knows about her:\n" + match.facts.prefix(40).map { "- \($0)" }.joined(separator: "\n"))
         }
-        parts.append("HER\n" + her.joined(separator: "\n"))
+        if !bare { parts.append("HER\n" + her.joined(separator: "\n")) }
 
         let recent = match.messages.suffix(60)
-        if recent.isEmpty {
+        if bare {
+            // nothing logged, nothing to list
+        } else if recent.isEmpty {
             parts.append("CHAT SO FAR\nNo messages yet.")
         } else {
             let left = match.messages.count - recent.count
@@ -173,7 +201,7 @@ enum Prompts {
         }
 
         let used = match.usedLines.suffix(30)
-        if !used.isEmpty, task == .more || task == .screenplay {
+        if !used.isEmpty, task == .more || task == .screenplay || task == .situation {
             parts.append("LINES HE HAS ALREADY USED (do not repeat these or their topics)\n" + used.map { "- \(String($0.prefix(200)))" }.joined(separator: "\n"))
         }
 
@@ -213,8 +241,9 @@ enum Prompts {
             "replies": array(reply),
             "beats": array(beat),
             "next_move": string,
+            "avoid": string,
             "sources": array(source),
-        ], ["name", "app", "profile", "transcript", "facts", "read", "replies", "beats", "next_move", "sources"])
+        ], ["name", "app", "profile", "transcript", "facts", "read", "replies", "beats", "next_move", "avoid", "sources"])
     }
 }
 
@@ -229,6 +258,7 @@ struct CoachAnswer {
     var replies: [ReplyOption] = []
     var beats: [Beat] = []
     var nextMove = ""
+    var avoid = ""
     var sources: [Source] = []
 
     var isEmpty: Bool { replies.isEmpty && beats.isEmpty && transcript.isEmpty && profile.isEmpty }
@@ -331,6 +361,7 @@ enum AnswerParser {
             a.beats.append(Beat(act: clean(item["act"]), title: clean(item["title"]), say: say, why: clean(item["why"]), branches: branches))
         }
         a.nextMove = clean(j["next_move"] ?? j["nextMove"])
+        a.avoid = clean(j["avoid"])
         for s in j["sources"] as? [[String: Any]] ?? [] {
             let url = clean(s["url"])
             if url.hasPrefix("http") { a.sources.append(Source(title: clean(s["title"]), url: url)) }
