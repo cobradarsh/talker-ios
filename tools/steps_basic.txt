@@ -18,3 +18,11 @@ diag tab?name=me
 snap p07-me
 diag keystate
 log 14
+# 1.1.0: Restart a chat (demo situation, then a built-in playbook)
+diag tab?name=chats
+diag situations
+snap p09-restart
+diag showsituation?index=0
+diag scroll?to=result
+snap p10-restart-result
+log 6

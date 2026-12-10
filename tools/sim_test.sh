@@ -193,7 +193,7 @@ FAIL=0
 grep -q "library decks=16" "$OUT/tk-diag.log" || { echo "FAIL: the library did not load"; FAIL=1; }
 grep -q "problems=0" "$OUT/tk-diag.log" || { echo "FAIL: library problems"; FAIL=1; }
 grep -q "coach reply ok replies=3 beats=1 transcript=2" "$OUT/tk-diag.log" || { echo "FAIL: no answer through the request path"; FAIL=1; }
-grep -q "situation asked id=true offline=true replies=3 beats=2 tone=She cancelled or postponed the plan" "$OUT/tk-diag.log" || { echo "FAIL: the built-in restart playbook was not used"; FAIL=1; }
+grep -q "situation asked id=true offline=true replies=3 beats=2 read=Closest match: she cancelled or postponed the plan." "$OUT/tk-diag.log" || { echo "FAIL: the built-in restart playbook was not used"; FAIL=1; }
 grep -q "situation ok replies=3 beats=1 avoid=true" "$OUT/tk-diag.log" || { echo "FAIL: no restart answer through the request path"; FAIL=1; }
 grep -q "library decks=16 .* restarts=13" "$OUT/tk-diag.log" || { echo "FAIL: the restart playbooks did not load"; FAIL=1; }
 grep -q "coach screenplay failed: Anthropic did not accept the key" "$OUT/tk-diag.log" || { echo "FAIL: a refused key was not reported"; FAIL=1; }

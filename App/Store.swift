@@ -33,6 +33,9 @@ final class Store: ObservableObject {
     var apiBase: String?
     /// Test hook: a key for the stand-in API, kept in memory only and used only with the demo data.
     private(set) var testKey: String?
+    /// Test hook: lets requests made with the demo data use the saved key. Off unless asked for, because every
+    /// such request spends the owner's API credit.
+    var demoLive = false
     private var saveWork: DispatchWorkItem?
 
     init() {
@@ -174,7 +177,8 @@ final class Store: ObservableObject {
     // MARK: the coach
 
     func claudeConfig() -> ClaudeConfig? {
-        guard let key = (demo ? testKey : nil) ?? Keychain.get(Keychain.claudeKey), !key.isEmpty else { return nil }
+        let saved = demo && !demoLive ? nil : Keychain.get(Keychain.claudeKey)
+        guard let key = (demo ? testKey : nil) ?? saved, !key.isEmpty else { return nil }
         var c = ClaudeConfig(key: key)
         c.workspace = Pref.d.string(forKey: Pref.workspace) ?? ""
         c.model = Pref.d.string(forKey: Pref.model) ?? ClaudeModel.default

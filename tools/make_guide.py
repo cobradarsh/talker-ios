@@ -41,6 +41,8 @@ SHOTS = {
     "screenplay": "25-match-screenplay-open.png",
     "topics": "p05-topics.png",
     "deck": "07-deck-food-open.png",
+    "restart": "35-restart-empty.png",
+    "wayback": "36-restart-result.png",
 }
 
 
@@ -133,7 +135,7 @@ def page_frame(canvas, doc):
     canvas.rect(0, A4[1] - 6 * mm, A4[0], 6 * mm, stroke=0, fill=1)
     canvas.setFont(BODY, 8.5)
     canvas.setFillColor(GREY)
-    canvas.drawString(18 * mm, 11 * mm, "Talker 1.0  \u00b7  how to use it")
+    canvas.drawString(18 * mm, 11 * mm, "Talker 1.1  \u00b7  how to use it")
     canvas.drawRightString(A4[0] - 18 * mm, 11 * mm, "%d" % doc.page)
     canvas.restoreState()
 
@@ -160,6 +162,7 @@ def build(folder):
           "turn you into someone else."),
         P("The three tabs", "h2"),
         *bullets(["<b>Chats</b>: your matches. Each one holds her profile notes, the chat so far, and the lines written for it.",
+                  "<b>Restart a chat</b> (on Chats): describe a conversation that stopped or went wrong and get the best way back in.",
                   "<b>Topics</b>: a built-in library of conversation threads, games, rescues and date plans. Works with no internet.",
                   "<b>Me</b>: who you are (so lines sound like you) and your Claude key."]),
         P("Two ways it can work", "h2"),
@@ -293,10 +296,49 @@ def build(folder):
                   "Hold a message in The chat to copy or remove it.",
                   "The <b>...</b> menu at the top right opens the dating app or deletes the chat."]),
     ], shots.framed("match", 52, "Her card and the chat", crop=(0.05, 0.62)), 52))
-    s.append(Spacer(1, 5 * mm))
 
-    # ---- 7 Topics
-    s.append(P("7. The Topics tab (works with no key and no internet)", "h1"))
+    # ---- 7 Restart
+    s.append(Spacer(1, 5 * mm))
+    s.append(P("7. Restart a conversation that stopped", "h1"))
+    s.append(P("Chats go quiet for ordinary reasons: a busy week, a slow reply, small talk that ran out of fuel. <b>Restart a chat</b> "
+               "is for exactly that. You describe the situation in your own words and Talker tells you the best way back in, and "
+               "how to keep it going this time."))
+    s.append(beside([
+        P("Describe it", "h2"),
+        *steps(["On <b>Chats</b>, tap <b>Restart a chat</b>. From inside a chat you can also use the <b>...</b> menu, <b>Restart this "
+                "chat</b>, or the <b>Quiet for N days</b> banner that appears when nothing new has been logged for three days.",
+                "Under <b>What happened?</b> write it the way you would tell a friend: how it was going, who went quiet, how long "
+                "ago, and the last thing that was said. Two or three sentences is plenty.",
+                "Stuck for words? Tap a starter (<b>I went quiet</b>, <b>She went quiet</b>, <b>It fizzled out</b>, <b>After a "
+                "date</b>, <b>She cancelled</b>, <b>I said something wrong</b>, <b>Old match</b>, <b>I asked her out</b>) and finish "
+                "the sentence.",
+                "<b>About</b>: pick the saved chat it concerns, so her profile notes and your logged messages go along and the "
+                "lines can call back to what you talked about. Leave it on <b>No saved chat</b> if there is none.",
+                "Optional (with a key): add a screenshot of where the chat stopped.",
+                "Tap <b>How do I restart?</b>"]),
+        tip("The more honest the description, the better the advice. If the silence was yours, say so. If you said something that "
+            "landed badly, write what you said."),
+    ], shots.framed("restart", 52, "Restart a chat: describe it"), 52))
+    s.append(Spacer(1, 4 * mm))
+    s.append(beside([
+        P("What you get back", "h2"),
+        *bullets(["<b>The read</b>: what most likely happened and how it probably looks from her side, with how open the door "
+                  "still is (Warm, Neutral or Cooling).",
+                  "<b>The approach</b>: timing and pacing. When to send it, that it is one message only, and how long to wait.",
+                  "<b>Send one of these</b>: three restart messages, each a different way in (own the gap lightly, a callback to "
+                  "something you talked about, plain and honest). Copy, send, then tap <b>I sent it</b>.",
+                  "<b>Avoid</b>: the one thing not to do in this situation.",
+                  "<b>Then keep it going</b>: numbered beats for when she answers, each with <b>If she...</b> branches, ending in a "
+                  "plan to talk or meet sooner than last time. There is a branch for <b>No reply</b> too."]),
+        tip("Talker is honest here. If she said no, unmatched you, is seeing someone or asked for space, it will say the door is "
+            "closed and give you at most one gracious closing line. It will not coach you to keep trying.", "Honest by design"),
+        P("Without a Claude key the answer comes from 13 built-in playbooks, picked by the words you use. You can also read them "
+          "all under <b>Topics, Restart a chat</b>. Your earlier situations stay listed under <b>Earlier</b>; hold one to remove it."),
+    ], shots.framed("wayback", 56, "The way back in", crop=(0.05, 0.86)), 56))
+    s.append(PageBreak())
+
+    # ---- 8 Topics
+    s.append(P("8. The Topics tab (works with no key and no internet)", "h1"))
     s.append(beside([
         P("Topics is a library you can open any time, even on a plane."),
         *bullets(["<b>Something to say right now</b>: one random thread. Tap <b>Another one</b> until one fits.",
@@ -308,6 +350,8 @@ def build(folder):
                   "chat feels like an interview.",
                   "<b>Stuck?</b>: what to do when she replies with one word, when you replied late, when you said something "
                   "awkward, when you cannot press send, when it is fading.",
+                  "<b>Restart a chat</b>: thirteen situations (you went quiet, she went quiet, it fizzled, after a date, she "
+                  "cancelled and more), each with the approach, three messages and what to say next.",
                   "<b>Make a plan</b>: moving to a call, asking for coffee, what to say if she is busy, the day before, and after "
                   "the first date.",
                   "<b>Easy to talk to</b>: fifteen short habits worth reading once.",
@@ -317,7 +361,7 @@ def build(folder):
     s.append(PageBreak())
 
     # ---- 8 Habits
-    s.append(P("8. Habits that make it work", "h1"))
+    s.append(P("9. Habits that make it work", "h1"))
     habits = [
         ("Answer, add, ask", "Reply to what she said, add one small true thing about you, then ask. That one habit stops a chat from "
                              "feeling like an interview."),
@@ -340,7 +384,7 @@ def build(folder):
     s.append(Spacer(1, 5 * mm))
 
     # ---- 9 Quick reference
-    s.append(P("9. Quick reference", "h1"))
+    s.append(P("10. Quick reference", "h1"))
     ref = [
         ("I just matched with someone", "Screenshot her profile. Chats, From a screenshot, Last screenshot, Read them. Or + and paste "
                                         "her profile."),
@@ -348,6 +392,7 @@ def build(folder):
         ("I sent the last message and she has not answered", "Open her chat and tap What next?. It tells you whether to wait."),
         ("I want a plan for the whole conversation", "Open her chat, Screenplay."),
         ("I have run out of things to say", "More threads, keep it going (end of the screenplay), or Topics, Another one."),
+        ("A chat went quiet or went wrong", "Chats, Restart a chat. Describe what happened, then How do I restart?"),
         ("She gives one-word answers", "Topics, Stuck?, She's replying with one word."),
         ("I keep rewriting and cannot send", "Topics, Stuck?, I keep rewriting and can't press send."),
         ("I want to ask her out", "Topics, Make a plan. With a key, the screenplay's last beat is written for her."),
@@ -369,7 +414,7 @@ def build(folder):
 
     # ---- 10 Privacy
     s.append(KeepTogether([
-        P("10. Privacy and limits", "h1"),
+        P("11. Privacy and limits", "h1"),
         *bullets(["Everything is stored only inside Talker on this iPhone. Deleting a chat removes its notes, messages and lines.",
                   "With a key saved, asking for lines sends this to Anthropic's API under your own key: About you, the notes on her "
                   "profile, the chat you logged and any screenshots you attached. Nothing goes anywhere else.",

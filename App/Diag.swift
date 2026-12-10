@@ -97,7 +97,7 @@ enum Diag {
             let id = store.restart(a["text"] ?? "", matchID: list.indices.contains(i) ? list[i].id : nil)
             router.situationShown = id
             let c = id.flatMap { store.situation($0) }?.coach
-            log("situation asked id=\(id != nil) offline=\(c?.offline ?? false) replies=\(c?.replies.count ?? 0) beats=\(c?.beats.count ?? 0) tone=\(c?.replies.first?.tone ?? "-")")
+            log("situation asked id=\(id != nil) offline=\(c?.offline ?? false) replies=\(c?.replies.count ?? 0) beats=\(c?.beats.count ?? 0) read=\(String((c?.read?.note ?? "-").prefix(60)))")
         case "back":
             router.chatPath = []
             router.topicsPath = []
@@ -128,6 +128,10 @@ enum Diag {
             guard store.demo, let id = router.chatPath.last, let task = CoachTask(rawValue: a["task"] ?? "reply") else { log("coach: demo and an open match are needed"); return }
             store.coach(task, for: id)
             log("coach \(task.rawValue) started")
+        case "live":
+            // Demo requests may use the saved key (real cost) only after this has been switched on.
+            store.demoLive = a["on"] == "1"
+            log("live \(store.demoLive)")
         case "setkey":
             store.setTestKey(a["value"] ?? "")
             log("setkey test=\(store.testKey != nil)")

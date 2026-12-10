@@ -213,7 +213,9 @@ func testOffline(_ lib: Library) {
     check(closed.replies.allSatisfy { !$0.text.contains("[name]") }, "closing lines have no [name] left: \(closed.replies.map { $0.text })")
     check(closed.nextMove.lowercased().contains("nothing"), "and the advice says when to send nothing")
     var r0 = SeededRandom(1)
-    check(OfflineCoach.answer(.situation, lib: lib, match: Match(), situation: "she cancelled", using: &r0).replies.first?.tone == "She cancelled or postponed the plan", "answer() routes situations")
+    check(OfflineCoach.answer(.situation, lib: lib, match: Match(), situation: "she cancelled", using: &r0).read?.note.hasPrefix("Closest match: she cancelled or postponed the plan.") == true, "answer() routes situations")
+    check(quiet.replies.map { $0.tone } == ["Option 1", "Option 2", "Option 3"], "restart messages are numbered")
+    check(OfflineCoach.situation(lib, text: "no idea", match: Match()).read?.note.hasPrefix("When it is unclear") == true, "the general playbook is not called a match")
 
     var a = SeededRandom(42), b = SeededRandom(42)
     check(OfflineCoach.answer(.screenplay, lib: lib, match: sampleMatch(), using: &a).beats.map { $0.id }

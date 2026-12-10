@@ -339,8 +339,9 @@ enum OfflineCoach {
         c.kind = CoachTask.situation.rawValue
         c.offline = true
         guard let r = Matcher.restart(lib.restarts, for: text) else { return c }
-        c.read = Reading(temp: r.temp, note: r.read)
-        c.replies = r.lines.map { ReplyOption(tone: r.title, text: fill($0, name: match.name), why: "") }
+        // Saying which playbook was picked lets him judge whether it fits what he described.
+        c.read = Reading(temp: r.temp, note: r.keywords.isEmpty ? r.read : "Closest match: \(r.title.lowercased()). \(r.read)")
+        c.replies = r.lines.enumerated().map { ReplyOption(tone: "Option \($0.offset + 1)", text: fill($0.element, name: match.name), why: "") }
         c.beats = r.beats.map { $0.beat(act: "Once she answers") }
         c.nextMove = r.advice
         c.avoid = r.avoid
