@@ -3,8 +3,10 @@
 A private conversation coach for iPhone (iOS 16+, built for TrollStore). It helps a shy person hold a good
 conversation with someone they matched with on a dating app: an opener built on her profile, replies to what she
 just wrote, a "screenplay" of where the chat can go (with what to say to each way she might answer), an
-endless supply of fresh threads, and "Restart a chat": describe a conversation that stopped or went wrong and
-get the best way back in, or an honest word that the door is closed.
+endless supply of fresh threads, and "Situations": describe what is going on and get a way through it. A first
+call or a date becomes a detailed, timed conversation flow (15 to 60 minutes) with cue cards to glance at while
+talking; a conversation that stopped or went wrong gets the best way back in, or an honest word that the door
+is closed.
 
 - **With your own Anthropic API key**: Claude reads the chat (typed, pasted, or from screenshots), writes lines for
   her exact words in your voice, and looks things up on the web when that helps (a band, a show, a place for a
@@ -37,7 +39,7 @@ CI (`.github/workflows/build.yml`) runs the tests and the build on every push.
 Off unless `Library/Caches/tk-diag` exists in the app's data container at launch. `talker://_diag/<command>`:
 `state` (counts only), `demo` (invented sample data, shown but never saved), `tab?name=`, `open?index=`, `topic?key=`,
 `scroll?to=`, `expand?on=`, `offline?task=`, `coach?task=` and `situation?text=` (demo data only), `situations`,
-`showsituation?index=`, `live?on=1` (lets demo requests use the saved key: real cost, so ask first), `snapshot?name=`, `keystate`,
+`showsituation?index=`, `cue?index=&page=`, `live?on=1` (lets demo requests use the saved key: real cost, so ask first), `snapshot?name=`, `keystate`,
 `checkkey`, `dismiss`. None of them prints the user's own chats.
 
 ## Privacy

@@ -43,6 +43,9 @@ SHOTS = {
     "deck": "07-deck-food-open.png",
     "restart": "35-restart-empty.png",
     "wayback": "36-restart-result.png",
+    "flow": "50-flow-empty.png",
+    "flowresult": "51-flow-result.png",
+    "cue": "52-cue-first.png",
 }
 
 
@@ -135,7 +138,7 @@ def page_frame(canvas, doc):
     canvas.rect(0, A4[1] - 6 * mm, A4[0], 6 * mm, stroke=0, fill=1)
     canvas.setFont(BODY, 8.5)
     canvas.setFillColor(GREY)
-    canvas.drawString(18 * mm, 11 * mm, "Talker 1.1  \u00b7  how to use it")
+    canvas.drawString(18 * mm, 11 * mm, "Talker 1.2  \u00b7  how to use it")
     canvas.drawRightString(A4[0] - 18 * mm, 11 * mm, "%d" % doc.page)
     canvas.restoreState()
 
@@ -162,7 +165,8 @@ def build(folder):
           "turn you into someone else."),
         P("The three tabs", "h2"),
         *bullets(["<b>Chats</b>: your matches. Each one holds her profile notes, the chat so far, and the lines written for it.",
-                  "<b>Restart a chat</b> (on Chats): describe a conversation that stopped or went wrong and get the best way back in.",
+                  "<b>Situations</b> (on Chats): describe what is going on. A first call tonight or a date becomes a detailed "
+                  "conversation flow; a chat that stopped or went wrong gets the best way back in.",
                   "<b>Topics</b>: a built-in library of conversation threads, games, rescues and date plans. Works with no internet.",
                   "<b>Me</b>: who you are (so lines sound like you) and your Claude key."]),
         P("Two ways it can work", "h2"),
@@ -305,8 +309,9 @@ def build(folder):
                "how to keep it going this time."))
     s.append(beside([
         P("Describe it", "h2"),
-        *steps(["On <b>Chats</b>, tap <b>Restart a chat</b>. From inside a chat you can also use the <b>...</b> menu, <b>Restart this "
-                "chat</b>, or the <b>Quiet for N days</b> banner that appears when nothing new has been logged for three days.",
+        *steps(["On <b>Chats</b>, tap <b>Situations</b> and choose <b>Restart a chat</b> at the top. From inside a chat you can also "
+                "use the <b>...</b> menu, <b>Restart this chat</b>, or the <b>Quiet for N days</b> banner that appears when nothing "
+                "new has been logged for three days.",
                 "Under <b>What happened?</b> write it the way you would tell a friend: how it was going, who went quiet, how long "
                 "ago, and the last thing that was said. Two or three sentences is plenty.",
                 "Stuck for words? Tap a starter (<b>I went quiet</b>, <b>She went quiet</b>, <b>It fizzled out</b>, <b>After a "
@@ -337,8 +342,52 @@ def build(folder):
     ], shots.framed("wayback", 56, "The way back in", crop=(0.05, 0.86)), 56))
     s.append(PageBreak())
 
-    # ---- 8 Topics
-    s.append(P("8. The Topics tab (works with no key and no internet)", "h1"))
+    # ---- 8 Plan a call or date
+    s.append(P("8. Situation mode: plan a call or a date", "h1"))
+    s.append(P("She gave you her number and asked to talk tonight. Or the first date is on Saturday. Describe the situation and "
+               "Talker writes a <b>detailed conversation flow</b>: what to say, part by part, for half an hour or more, so that "
+               "you never have to wonder what comes next."))
+    s.append(beside([
+        P("Describe it", "h2"),
+        *steps(["On <b>Chats</b>, tap <b>Situations</b> and choose <b>Plan a call or date</b> at the top. From inside a chat, use "
+                "the <b>...</b> menu, <b>Plan a call or date</b>.",
+                "Under <b>What's coming up?</b> say it the way you would tell a friend. For example: <i>We matched and chatted for "
+                "three days on Hinge, mostly about her dog and her trek. Today she gave me her number and asked if we could talk "
+                "tonight.</i>",
+                "Or tap a starter (<b>She gave me her number</b>, <b>First call tonight</b>, <b>Video call</b>, <b>First date</b>, "
+                "<b>Second date</b>, <b>Meeting after a long chat</b>) and finish the sentence.",
+                "<b>Long enough for</b>: choose 15, 30, 45 or 60 minutes.",
+                "<b>About</b>: pick her saved chat, so the flow picks up what you two already talked about. With a key you can "
+                "also add screenshots of the chat.",
+                "Tap <b>Write my conversation flow</b>. With Claude this takes about a minute."]),
+        tip("Mention real details: what you talked about, a joke you share, something she is looking forward to. They come back "
+            "in the flow as callbacks, which is what makes a first call feel easy."),
+    ], shots.framed("flow", 52, "Plan a call or date: describe it"), 52))
+    s.append(Spacer(1, 4 * mm))
+    s.append(beside([
+        P("What you get", "h2"),
+        *bullets(["<b>The read</b>: what this step means and the frame of mind to go in with.",
+                  "<b>How to start</b>: the first minute. Text first to fix a time, call from somewhere quiet, what to say first.",
+                  "<b>Send beforehand</b>: two or three short texts to set the call or the date up.",
+                  "<b>Avoid</b>: what not to do.",
+                  "<b>The flow</b>, in timed parts: a warm-up, picking up your chat, her world, a playful stretch, your turn and "
+                  "something a little deeper, landing a plan to meet, and closing well while it is still going nicely. Every step "
+                  "has the line to say, why it works, <b>If she...</b> answers, and <b>Your turn</b>: what you can tell about "
+                  "yourself there.",
+                  "<b>If it goes quiet</b>: pocket questions for a pause, at the end of the flow."]),
+        P("Cue cards for the call itself", "h2"),
+        P("Tap <b>Open as cue cards</b>. The flow turns into one step per screen in large type, with <b>Next</b> and <b>Back</b>. "
+          "The screen stays awake, so you can put the phone on the desk, talk on earphones and glance down when you need the "
+          "next idea."),
+        tip("It is a map, not a script. Read it through once before the call, choose your own short story for the Your turn step, "
+            "and during the call listen more than you look at the cards. If she goes off on a tangent, follow her: that is the "
+            "conversation going well. End it yourself while it is still good.", "How to use it"),
+        P("Without a Claude key the flow is built from Talker's own call and first-date flows plus topics that fit her profile."),
+    ], shots.framed("flowresult", 56, "Your conversation flow", crop=(0.05, 0.86)), 56))
+    s.append(PageBreak())
+
+    # ---- 9 Topics
+    s.append(P("9. The Topics tab (works with no key and no internet)", "h1"))
     s.append(beside([
         P("Topics is a library you can open any time, even on a plane."),
         *bullets(["<b>Something to say right now</b>: one random thread. Tap <b>Another one</b> until one fits.",
@@ -361,7 +410,7 @@ def build(folder):
     s.append(Spacer(1, 5 * mm))
 
     # ---- 8 Habits
-    s.append(P("9. Habits that make it work", "h1"))
+    s.append(P("10. Habits that make it work", "h1"))
     habits = [
         ("Answer, add, ask", "Reply to what she said, add one small true thing about you, then ask. That one habit stops a chat from "
                              "feeling like an interview."),
@@ -384,7 +433,7 @@ def build(folder):
     s.append(Spacer(1, 5 * mm))
 
     # ---- 9 Quick reference
-    s.append(P("10. Quick reference", "h1"))
+    s.append(P("11. Quick reference", "h1"))
     ref = [
         ("I just matched with someone", "Screenshot her profile. Chats, From a screenshot, Last screenshot, Read them. Or + and paste "
                                         "her profile."),
@@ -392,7 +441,10 @@ def build(folder):
         ("I sent the last message and she has not answered", "Open her chat and tap What next?. It tells you whether to wait."),
         ("I want a plan for the whole conversation", "Open her chat, Screenplay."),
         ("I have run out of things to say", "More threads, keep it going (end of the screenplay), or Topics, Another one."),
-        ("A chat went quiet or went wrong", "Chats, Restart a chat. Describe what happened, then How do I restart?"),
+        ("She gave me her number, or we have a first call", "Chats, Situations, Plan a call or date. Describe it, pick the minutes, "
+                                                            "Write my conversation flow. Then Open as cue cards."),
+        ("A first date is coming up", "The same: Chats, Situations, Plan a call or date."),
+        ("A chat went quiet or went wrong", "Chats, Situations, Restart a chat. Describe what happened, then How do I restart?"),
         ("She gives one-word answers", "Topics, Stuck?, She's replying with one word."),
         ("I keep rewriting and cannot send", "Topics, Stuck?, I keep rewriting and can't press send."),
         ("I want to ask her out", "Topics, Make a plan. With a key, the screenplay's last beat is written for her."),
@@ -414,7 +466,7 @@ def build(folder):
 
     # ---- 10 Privacy
     s.append(KeepTogether([
-        P("11. Privacy and limits", "h1"),
+        P("12. Privacy and limits", "h1"),
         *bullets(["Everything is stored only inside Talker on this iPhone. Deleting a chat removes its notes, messages and lines.",
                   "With a key saved, asking for lines sends this to Anthropic's API under your own key: About you, the notes on her "
                   "profile, the chat you logged and any screenshots you attached. Nothing goes anywhere else.",
