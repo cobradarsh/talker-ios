@@ -27,7 +27,10 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         Pref.register()
         Diag.setup()
-        // Solid black bars for the OLED screen: content never shows through them.
+        // From iOS 26 the system draws its own bars (floating glass over the black page, white titles in the dark
+        // scheme); a custom bar appearance there leaves the large titles undrawn. Before that: solid black bars
+        // for the OLED screen, so that content never shows through them.
+        if #available(iOS 26.0, *) { return true }
         let tab = UITabBarAppearance()
         tab.configureWithOpaqueBackground()
         tab.backgroundColor = .black
