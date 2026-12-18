@@ -206,10 +206,10 @@ struct RestartCard: View {
     var body: some View {
         Button { router.openSituations() } label: {
             HStack(spacing: 12) {
-                Image(systemName: "arrow.counterclockwise.circle.fill").font(.system(size: 30)).foregroundStyle(Theme.grad)
+                Image(systemName: "lightbulb.circle.fill").font(.system(size: 30)).foregroundStyle(Theme.grad)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("Restart a chat").font(.system(size: 18, weight: .bold, design: .rounded)).foregroundColor(.white)
-                    Text("It went quiet, or went wrong? Describe what happened and get the best way back in.")
+                    Text("Situations").font(.system(size: 18, weight: .bold, design: .rounded)).foregroundColor(.white)
+                    Text("Describe what's going on: a first call tonight, a date, a chat that went quiet. Get a full conversation flow, or the best way back in.")
                         .font(.subheadline).foregroundColor(Theme.dim).multilineTextAlignment(.leading)
                         .fixedSize(horizontal: false, vertical: true)
                 }

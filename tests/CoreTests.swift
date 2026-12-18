@@ -56,6 +56,12 @@ func testModels() {
     withSituation.situations = [told]
     let again = (try? JSONEncoder().encode(withSituation)).flatMap { try? JSONDecoder().decode(AppState.self, from: $0) }
     check(again == withSituation && again?.situations.first?.title == "She went quiet", "situations are saved and titled by their first line")
+    check(again?.situations.first?.isFlow == false && again?.situations.first?.minutes == 30, "a restart is not a flow")
+    let planned = Situation(text: "call tonight", kind: .flow, minutes: 45)
+    let plannedBack = (try? JSONEncoder().encode(planned)).flatMap { try? JSONDecoder().decode(Situation.self, from: $0) }
+    check(plannedBack?.isFlow == true && plannedBack?.minutes == 45, "a flow keeps its kind and length")
+    let older = try? JSONDecoder().decode(Situation.self, from: Data(#"{"id":"1","text":"x","at":0}"#.utf8))
+    check(older?.kind == "situation" && older?.minutes == 30, "a situation saved by 1.1 opens as a restart")
     check(state?.situations.isEmpty == true, "an older file has no situations")
 
     check(m.sheSpokeLast, "she spoke last")
@@ -138,6 +144,20 @@ func testLibrary(_ lib: Library) {
         let got = Matcher.restart(lib.restarts, for: told)?.id ?? "nil"
         check(got == want, "\"\(told)\" -> \(got), expected \(want)")
     }
+
+    // Live conversations: a call unless he describes meeting in person.
+    check(lib.flows.count == 2, "flows: \(lib.flows.count)")
+    let live: [(String, String)] = [
+        ("I matched with her and we chatted for three days on hinge chat and then she gave me her phone number and asked if we could talk today", "flow-call"),
+        ("We are doing a video call tomorrow evening", "flow-call"),
+        ("We are meeting for coffee on Saturday, our first date", "flow-date"),
+        ("Dinner with her next week", "flow-date"),
+        ("", "flow-call"),
+    ]
+    for (told, want) in live {
+        let got = Matcher.flow(lib.flows, for: told)?.id ?? "nil"
+        check(got == want, "flow for \"\(told.prefix(40))\" -> \(got), expected \(want)")
+    }
 }
 
 func testOffline(_ lib: Library) {
@@ -217,6 +237,34 @@ func testOffline(_ lib: Library) {
     check(quiet.replies.map { $0.tone } == ["Option 1", "Option 2", "Option 3"], "restart messages are numbered")
     check(OfflineCoach.situation(lib, text: "no idea", match: Match()).read?.note.hasPrefix("When it is unclear") == true, "the general playbook is not called a match")
 
+    // A conversation flow: half an hour of call, from the fixed beats and the decks that fit her.
+    var f0 = SeededRandom(11)
+    let told = "We chatted for three days on Hinge and she gave me her number and asked if we could talk today"
+    let call = OfflineCoach.flow(lib, text: told, match: sampleMatch(), minutes: 30, using: &f0)
+    check(call.kind == "flow" && call.offline, "flow kind")
+    check(call.beats.count >= 14, "a 30 minute flow has at least 14 beats: \(call.beats.count)")
+    check(Set(call.beats.map { $0.id }).count == call.beats.count, "no beat twice in a flow")
+    check(call.beats.first?.act == "Warm-up · 0 to 3 min", "first act carries its time: \(call.beats.first?.act ?? "")")
+    check(call.beats.last?.act == "If it goes quiet · any time", "pocket questions come last")
+    let acts = call.beats.map { $0.act }.reduce(into: [String]()) { if $0.last != $1 { $0.append($1) } }
+    check(acts.count == 8, "seven phases and the pocket questions: \(acts)")
+    check(acts.dropLast().last?.hasSuffix("27 to 30 min") == true, "the last phase ends at 30 minutes: \(acts.dropLast().last ?? "")")
+    check(call.beats.first?.say.contains("Hi Ananya") == true, "her name is in the hello: \(call.beats.first?.say ?? "")")
+    check(call.replies.count == 3 && call.replies.allSatisfy { $0.tone == "Before" }, "texts to send before")
+    check(!call.nextMove.isEmpty && !call.avoid.isEmpty && call.read?.temp == "warm", "how to start, what to avoid, the read")
+    check(call.beats.allSatisfy { !$0.say.isEmpty && $0.branches.count >= 2 }, "every flow beat has a line and branches")
+    check(call.beats.contains { !$0.share.isEmpty }, "some beats say what he can share")
+    var f1 = SeededRandom(11), f2 = SeededRandom(11)
+    let long = OfflineCoach.flow(lib, text: told, match: sampleMatch(), minutes: 60, using: &f1)
+    let short = OfflineCoach.flow(lib, text: told, match: sampleMatch(), minutes: 15, using: &f2)
+    check(long.beats.count > call.beats.count && short.beats.count < call.beats.count, "longer talks get more beats: \(short.beats.count) < \(call.beats.count) < \(long.beats.count)")
+    check(long.beats.contains { $0.act.hasSuffix("54 to 60 min") }, "an hour's flow runs to 60 minutes")
+    var f3 = SeededRandom(5)
+    let date = OfflineCoach.answer(.flow, lib: lib, match: Match(), situation: "first date for coffee on Sunday", minutes: 45, using: &f3)
+    check(date.beats.first?.act.hasPrefix("Arriving") == true && date.beats.first?.say.contains("[name]") == false, "a date gets the in-person flow")
+    check(OfflineCoach.span(from: 0, share: 0.1, minutes: 30) == "0 to 3 min" && OfflineCoach.span(from: 0.9, share: 0.1, minutes: 45) == "41 to 45 min"
+        || OfflineCoach.span(from: 0.9, share: 0.1, minutes: 45) == "40 to 45 min", "time spans: \(OfflineCoach.span(from: 0.9, share: 0.1, minutes: 45))")
+
     var a = SeededRandom(42), b = SeededRandom(42)
     check(OfflineCoach.answer(.screenplay, lib: lib, match: sampleMatch(), using: &a).beats.map { $0.id }
         == OfflineCoach.answer(.screenplay, lib: lib, match: sampleMatch(), using: &b).beats.map { $0.id }, "same seed, same screenplay")
@@ -247,6 +295,13 @@ func testPrompts() {
     check(Prompts.user(task: .situation, me: me, match: Match()).contains("(He did not describe it.)"), "an empty description is said so")
     let rule = Prompts.task(.situation, knownNames: [])
     check(rule.contains("do not coach him to try again") && rule.contains("one message only"), "the restart task keeps its limits")
+    let flowTask = Prompts.task(.flow, knownNames: [], minutes: 45)
+    check(flowTask.contains("at least 45 minutes") && flowTask.contains("about 22 to 25 beats") && flowTask.contains("If it goes quiet · any time"), "the flow task scales with the minutes")
+    check(flowTask.contains("spoken") && flowTask.contains("warm goodbye"), "the flow task is for talking, and lets her end it")
+    let flowUser = Prompts.user(task: .flow, me: me, match: m, situation: "She gave me her number", minutes: 30)
+    check(flowUser.contains("SITUATION\nShe gave me her number") && flowUser.contains("at least 30 minutes") && flowUser.contains("CHAT SO FAR"), "a flow request carries the situation and the chat")
+    check(Prompts.user(task: .flow, me: me, match: Match(), situation: "x").contains("No saved chat is attached"), "a flow with no chat")
+    check(CoachTask.flow.isSituation && CoachTask.situation.isSituation && !CoachTask.reply.isSituation, "which tasks start from a description")
     let inbox = Prompts.task(.inbox, knownNames: ["Ananya", "", "Meera"])
     check(inbox.contains("Ananya, Meera"), "inbox lists saved names")
     check(Prompts.task(.inbox, knownNames: []).contains("no saved matches"), "inbox with no matches")
@@ -287,6 +342,8 @@ func testParser() {
     check(a?.sources.count == 1, "only real links are kept")
     check(a?.read?.temp == "warm" && a?.nextMove == "go", "read and next move")
     check(a?.avoid == "", "a missing avoid is empty")
+    check(a?.beats.first?.share == "", "a missing share is empty")
+    check((try? AnswerParser.parse(#"{"beats":[{"say":"hi","share":" I cook rajma. "}]}"#))?.beats.first?.share == "I cook rajma.", "share is read")
     check((try? AnswerParser.parse(#"{"replies":[{"text":"x"}],"avoid":"  Don't double text. "}"#))?.avoid == "Don't double text.", "avoid is read")
 
     let fenced = "Sure! Here you go: {\"note\": 1}\n```json\n" + clean + "\n```\nHope that helps {really}."
@@ -356,7 +413,7 @@ func testClient() {
     check(abs(ClaudeModel.cost(model: "claude-haiku-5-5", input: 1_000_000, output: 1_000_000, searches: 0) - 0.6) < 0.0001, "Haiku cost")
     check(ClaudeModel.cost(model: "something-else", input: 1_000_000, output: 0, searches: 0) == 4, "unknown model priced as the default")
     check(Coaching.effort(for: .reply) == "low" && Coaching.effort(for: .screenplay) == "medium", "effort by task")
-    check(Coaching.effort(for: .situation) == "medium", "situations get more thought")
+    check(Coaching.effort(for: .situation) == "medium" && Coaching.effort(for: .flow) == "medium", "situations and flows get more thought")
     let blocks = Coaching.content(text: "T", jpegs: [Data([1, 2, 3])])
     check(blocks.count == 2 && blocks[0]["type"] as? String == "image" && blocks[1]["text"] as? String == "T", "screenshots go before the text")
     check(ClaudeError.http(401, "invalid x-api-key").errorDescription?.contains("did not accept the key") == true, "401 explained")
@@ -427,6 +484,11 @@ func testHTTP(_ base: String) async {
         let about = try await Coaching.ask(c, task: .situation, me: Me(), match: sampleMatch(), situation: "I went quiet")
         let e = (try? JSONSerialization.jsonObject(with: Data((about.answer.replies.first?.text ?? "{}").utf8))) as? [String: Any] ?? [:]
         check(e["situation"] as? Bool == true && e["bare"] as? Bool == false, "situation about a chat: \(e)")
+        check(d["flow"] as? Bool == false, "a restart is not a flow")
+        let talk = try await Coaching.ask(c, task: .flow, me: Me(), match: sampleMatch(), situation: "She gave me her number", minutes: 30)
+        let g = (try? JSONSerialization.jsonObject(with: Data((talk.answer.replies.first?.text ?? "{}").utf8))) as? [String: Any] ?? [:]
+        check(g["flow"] as? Bool == true && g["situation"] as? Bool == true && g["effort"] as? String == "medium", "flow request: \(g)")
+        check(talk.answer.beats.first?.share == "I grew up with a fish tank.", "share comes back from the API")
     } catch {
         check(false, "situation request failed: \(error)")
     }

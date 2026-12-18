@@ -199,6 +199,13 @@ struct ThinkingCard: View {
     var shots = 0
 
     private func status(_ elapsed: Int) -> String {
+        if task == .flow {
+            if elapsed < 5 { return "Reading the situation…" }
+            if elapsed < 15 { return "Working out how the conversation should open…" }
+            if elapsed < 35 { return "Plotting the half hour, minute by minute…" }
+            if elapsed < 70 { return "Writing what to say at each turn…" }
+            return "Almost there. A full flow takes about a minute…"
+        }
         if task == .situation {
             if elapsed < 5 { return "Reading what happened…" }
             if elapsed < 14 { return "Seeing it from her side…" }

@@ -61,7 +61,8 @@ struct MatchView: View {
             ToolbarItem(placement: .navigationBarTrailing) {
                 Menu {
                     Button { editing = true } label: { Label("Edit what you know", systemImage: "pencil") }
-                    Button { router.openSituations(for: id) } label: { Label("Restart this chat", systemImage: "arrow.counterclockwise") }
+                    Button { router.openSituations(for: id, mode: .flow) } label: { Label("Plan a call or date", systemImage: "phone") }
+                    Button { router.openSituations(for: id, mode: .situation) } label: { Label("Restart this chat", systemImage: "arrow.counterclockwise") }
                     if DatingApp.url(for: match.app) != nil {
                         Button { DatingApp.open(match.app) } label: { Label("Open \(match.app)", systemImage: "arrow.up.forward.app") }
                     }
@@ -236,7 +237,7 @@ struct QuietBanner: View {
         if let last = match.messages.last {
             let days = Int(Date().timeIntervalSince(last.at) / 86_400)
             if days >= 3 {
-                Button { router.openSituations(for: match.id) } label: {
+                Button { router.openSituations(for: match.id, mode: .situation) } label: {
                     HStack(spacing: 10) {
                         Image(systemName: "arrow.counterclockwise.circle.fill").font(.system(size: 22)).foregroundStyle(Theme.grad)
                         VStack(alignment: .leading, spacing: 2) {

@@ -281,7 +281,7 @@ final class Store: ObservableObject {
             }
         case .reply, .opener, .inbox:
             m.replies = c
-        case .situation:
+        case .situation, .flow:
             break       // kept with the situation, not with the match
         }
     }
@@ -384,19 +384,25 @@ final class Store: ObservableObject {
 
     /// He describes what happened; the answer is the best way back into the conversation. Returns the new
     /// situation's id (shown at once; its lines arrive when Claude has written them).
+    /// With `kind` .flow the answer is a script for a live conversation (a call, a date) of about `minutes`.
     @discardableResult
-    func restart(_ text: String, matchID: String?) -> String? {
+    func restart(_ text: String, matchID: String?, kind: CoachTask = .situation, minutes: Int = 30) -> String? {
         let key = Self.situation
         let told = text.trimmed
         guard busy[key] == nil, !told.isEmpty else { return nil }
         errors[key] = nil
-        let entry = Situation(text: told, matchID: matchID)
+        let entry = Situation(text: told, matchID: matchID, kind: kind, minutes: minutes)
         state.situations.insert(entry, at: 0)
         if state.situations.count > 30 { state.situations.removeLast(state.situations.count - 30) }
         save()
         let match = matchID.flatMap { self.match($0) } ?? Match()
+        let library = self.library
+        func builtIn() -> Coach {
+            var rng = SystemRandomNumberGenerator()
+            return OfflineCoach.answer(kind, lib: library, match: match, situation: told, minutes: minutes, using: &rng)
+        }
         guard let cfg = claudeConfig() else {
-            keep(OfflineCoach.situation(library, text: told, match: match), forSituation: entry.id)
+            keep(builtIn(), forSituation: entry.id)
             attached[key] = nil
             Haptic.tap()
             return entry.id
@@ -404,17 +410,18 @@ final class Store: ObservableObject {
         let shots = attached[key] ?? []
         let me = state.me
         busy[key] = Date()
-        busyTask[key] = .situation
+        busyTask[key] = kind
         Task {
             let background = UIApplication.shared.beginBackgroundTask(withName: "talker.situation", expirationHandler: nil)
             ClaudeClient.useKeyHeader = Pref.d.bool(forKey: Pref.keyHeader)
             do {
-                let result = try await Coaching.ask(ClaudeClient(config: cfg), task: .situation, me: me, match: match, jpegs: shots, situation: told)
+                let result = try await Coaching.ask(ClaudeClient(config: cfg), task: kind, me: me, match: match, jpegs: shots,
+                                                    situation: told, minutes: minutes)
                 Pref.d.set(ClaudeClient.useKeyHeader, forKey: Pref.keyHeader)
                 attached[key] = nil
                 let a = result.answer
                 var c = Coach()
-                c.kind = CoachTask.situation.rawValue
+                c.kind = kind.rawValue
                 c.read = a.read
                 c.replies = a.replies
                 c.beats = a.beats
@@ -427,13 +434,13 @@ final class Store: ObservableObject {
                     state.spend[monthKey(), default: 0] += c.cost
                     save()
                 }
-                Diag.log("situation ok replies=\(a.replies.count) beats=\(a.beats.count) avoid=\(!a.avoid.isEmpty) searches=\(result.reply.searches) in=\(result.reply.input) out=\(result.reply.output)")
+                Diag.log("\(kind.rawValue) ok replies=\(a.replies.count) beats=\(a.beats.count) avoid=\(!a.avoid.isEmpty) searches=\(result.reply.searches) in=\(result.reply.input) out=\(result.reply.output)")
                 Haptic.success()
             } catch {
                 errors[key] = Self.describe(error)
-                Diag.log("situation failed: \(Self.describe(error))")
+                Diag.log("\(kind.rawValue) failed: \(Self.describe(error))")
                 // The built-in playbook all the same, so that he is not left with nothing.
-                keep(OfflineCoach.situation(library, text: told, match: match), forSituation: entry.id)
+                keep(builtIn(), forSituation: entry.id)
                 Haptic.warn()
             }
             busy[key] = nil

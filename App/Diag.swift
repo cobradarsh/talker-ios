@@ -57,7 +57,7 @@ enum Diag {
             let st = store.state
             let lib = store.library
             log("state demo=\(store.demo) matches=\(st.matches.count) messages=\(st.matches.map { $0.messages.count }) me=\(st.me.filled)/6 key=\(store.hasKey) model=\(Pref.d.string(forKey: Pref.model) ?? "-") search=\(Pref.d.bool(forKey: Pref.webSearch)) tab=\(router.tab.rawValue) path=\(router.chatPath.count) busy=\(store.busy.count) errors=\(store.errors.count) situations=\(st.situations.count)")
-            log("library decks=\(lib.decks.count) threads=\(lib.allThreads.count) games=\(lib.games.count) openers=\(lib.openers.count) rescues=\(lib.rescues.count) plans=\(lib.plans.count) restarts=\(lib.restarts.count) problems=\(lib.problems().count)")
+            log("library decks=\(lib.decks.count) threads=\(lib.allThreads.count) games=\(lib.games.count) openers=\(lib.openers.count) rescues=\(lib.rescues.count) plans=\(lib.plans.count) restarts=\(lib.restarts.count) flows=\(lib.flows.count) problems=\(lib.problems().count)")
         case "keystate":
             let key = store.testKey ?? Secrets.get(Keychain.claudeKey) ?? ""
             log("key test=\(store.testKey != nil) kind=\(key.isEmpty ? "none" : ClaudeKey.kind(key)) length=\(key.count) header=\(Pref.d.bool(forKey: Pref.keyHeader))")
@@ -93,22 +93,41 @@ enum Diag {
             let i = Int(a["match"] ?? "") ?? -1
             router.chatPath = []
             router.situationShown = nil
-            router.openSituations(for: list.indices.contains(i) ? list[i].id : nil)
-            log("situations match=\(i)")
+            router.cueCards = nil
+            router.openSituations(for: list.indices.contains(i) ? list[i].id : nil, mode: CoachTask(rawValue: a["mode"] ?? "situation") ?? .situation)
+            log("situations match=\(i) mode=\(router.situationMode)")
         case "showsituation":
             let i = Int(a["index"] ?? "0") ?? 0
             let all = store.state.situations
             router.situationShown = all.indices.contains(i) ? all[i].id : nil
+            if all.indices.contains(i) { router.situationMode = all[i].kind }
             log("showsituation \(i) of \(all.count)")
+        case "cue":
+            // The cue cards of a situation's flow; `page` turns to a card, `on=0` closes them.
+            let all = store.state.situations
+            let i = Int(a["index"] ?? "0") ?? 0
+            if a["on"] == "0" || !all.indices.contains(i) {
+                router.cueCards = nil
+            } else {
+                router.cueCards = all[i].id
+                let page = Int(a["page"] ?? "0") ?? 0
+                router.cuePage = nil
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.6) { router.cuePage = page }
+            }
+            log("cue \(router.cueCards != nil) beats=\(all.indices.contains(i) ? (all[i].coach?.beats.count ?? 0) : 0)")
         case "situation":
             // Asks about a situation with the demo data (the built-in playbooks, or Claude when a key is set).
             guard store.demo else { log("situation: demo data is needed"); return }
             let list = store.sortedMatches
             let i = Int(a["match"] ?? "") ?? -1
-            let id = store.restart(a["text"] ?? "", matchID: list.indices.contains(i) ? list[i].id : nil)
+            let kind = CoachTask(rawValue: a["kind"] ?? "situation") ?? .situation
+            let minutes = Int(a["minutes"] ?? "30") ?? 30
+            router.situationMode = kind.rawValue
+            let id = store.restart(a["text"] ?? "", matchID: list.indices.contains(i) ? list[i].id : nil, kind: kind, minutes: minutes)
             router.situationShown = id
             let c = id.flatMap { store.situation($0) }?.coach
-            log("situation asked id=\(id != nil) offline=\(c?.offline ?? false) replies=\(c?.replies.count ?? 0) beats=\(c?.beats.count ?? 0) read=\(String((c?.read?.note ?? "-").prefix(60)))")
+            let acts = Set((c?.beats ?? []).map { $0.act }).count
+            log("\(kind.rawValue) asked id=\(id != nil) offline=\(c?.offline ?? false) replies=\(c?.replies.count ?? 0) beats=\(c?.beats.count ?? 0) acts=\(acts) read=\(String((c?.read?.note ?? "-").prefix(60)))")
         case "back":
             router.chatPath = []
             router.topicsPath = []
@@ -192,6 +211,7 @@ enum Diag {
 
 /// Sample data for the test hooks: an invented person and invented matches.
 enum Demo {
+    @MainActor
     static func state(keyed: Bool) -> AppState {
         var s = AppState()
         s.me.name = "Arjun"
@@ -300,7 +320,14 @@ enum Demo {
                  branches: [Branch(ifShe: "Yes", then: "Great. Send me the place and time, and I'll bring coffee."), Branch(ifShe: "No reply", then: "Leave it there. One message is enough.")]),
         ]
         sit.coach = w
-        s.situations = [sit]
+
+        var call = Situation(text: "Ananya and I matched and chatted for three days on Hinge, mostly about her beagle Momo and her Spiti trek. Today she gave me her number and asked if we could talk tonight.",
+                             matchID: a.id, kind: .flow, minutes: 30)
+        var rng = SeededRandom(3)
+        var flow = OfflineCoach.flow(Store.shared.library, text: call.text, match: a, minutes: 30, using: &rng)
+        flow.offline = !keyed
+        call.coach = flow
+        s.situations = [call, sit]
         return s
     }
 }

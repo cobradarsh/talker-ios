@@ -94,16 +94,46 @@ enum Prompts {
     "Warm" or "Bold", "text": the message exactly as he would send it, "why": one short sentence on why it works}. \
     Make the options really different from each other.
     - "beats": the screenplay. Each beat is {"act": a short act name, "title": a few words, "say": the line he sends, \
-    "why": one short sentence, "branches": array of {"if": how she might respond, "then": what he says next}}. Give \
-    two or three branches for each beat, and make at least one of them a lukewarm response.
+    "why": one short sentence, "branches": array of {"if": how she might respond, "then": what he says next}, \
+    "share": something true he can offer about himself at this point, built only from "About him" (a [slot] where a \
+    detail is missing), else ""}. Give two or three branches for each beat, and make at least one of them a \
+    lukewarm response.
     - "next_move": one or two sentences on where to steer from here.
     - "avoid": one short sentence on what not to do in this situation, else "".
     - "sources": array of {"title": "...", "url": "..."} for web pages you actually used, else [].
     The task in his message says how many replies and beats to write.
     """
 
-    static func task(_ task: CoachTask, knownNames: [String]) -> String {
+    static func task(_ task: CoachTask, knownNames: [String], minutes: Int = 30) -> String {
         switch task {
+        case .flow:
+            let beats = max(8, minutes / 2)
+            return """
+            Under SITUATION he describes a conversation in real time that is coming up or that he wants to be ready \
+            for: a first phone call, a video call, a first date, meeting in person. Write a detailed conversation flow \
+            that can carry at least \(minutes) minutes and stay interesting for both of them. These lines are spoken, \
+            not typed: write them the way a relaxed person talks, a little longer than a text, never stiff.
+            In "read": two sentences on what this step means (for example, that giving her number and asking to talk is \
+            a clear sign of interest) and the frame of mind to go in with; "temp" as you judge it.
+            In "next_move": the first minute. Whether to text first to fix a time, when and from where to call or \
+            arrive, and that the flow is a map to glance at, not lines to read out.
+            In "replies": 2 or 3 short texts he can send before the conversation to set it up, each with "tone" \
+            "Before".
+            In "beats": the flow in order, about \(beats) to \(beats + 3) beats in 6 to 8 acts. Each act name carries \
+            its time, in the form "Warm-up · 0 to 3 min", and the times add up to at least \(minutes) minutes. Cover, \
+            in an order that suits them: a warm opening that settles nerves; picking up threads from their chat with \
+            callbacks to real details; her world, with questions that get stories and feelings and not facts; a \
+            playful stretch that works aloud (a quick game, a what-if, a guess about her); his turn, a short true \
+            story in "share" built from About him; something a little deeper; a concrete plan to meet, easy to \
+            decline; and a good ending that he starts himself while it is still going well, with the text to send \
+            afterwards as a branch. Add one last act named "If it goes quiet · any time": one beat whose line and \
+            branches are pocket questions for a pause.
+            For every beat: "say" is what he says aloud, "branches" are two or three ways she may respond with what he \
+            says next (one of them a short or flat answer), and "share" is what he can tell about himself at that \
+            point. A live conversation runs both ways: tell him in "why" lines where to stop and listen, and to \
+            follow her tangents. If she wants to end early, the right move is a warm goodbye. In "avoid": what not \
+            to do. If what he describes is not a live conversation, still write the best flow for it.
+            """
         case .opener:
             return """
             They have matched and nobody has said anything yet (or only a greeting). Write 4 different opening messages \
@@ -160,15 +190,15 @@ enum Prompts {
 
     /// Everything about one request, as the text of his message.
     static func user(task: CoachTask, me: Me, match: Match, knownNames: [String] = [], images: Int = 0, situation: String = "",
-                     now: Date = Date(), timeZone: TimeZone = .current) -> String {
+                     minutes: Int = 30, now: Date = Date(), timeZone: TimeZone = .current) -> String {
         var parts: [String] = []
-        parts.append("TASK\n" + Prompts.task(task, knownNames: knownNames))
-        if task == .situation {
+        parts.append("TASK\n" + Prompts.task(task, knownNames: knownNames, minutes: minutes))
+        if task.isSituation {
             let told = situation.trimmed
             parts.append("SITUATION\n" + (told.isEmpty ? "(He did not describe it.)" : String(told.prefix(3000))))
         }
         // A situation may come with no saved chat: then there is nothing to say about her yet.
-        let bare = task == .situation && match.name.trimmed.isEmpty && match.profile.trimmed.isEmpty && match.messages.isEmpty
+        let bare = task.isSituation && match.name.trimmed.isEmpty && match.profile.trimmed.isEmpty && match.messages.isEmpty
 
         // The style is always set, so an otherwise empty profile is judged by its other fields.
         parts.append("ABOUT HIM\n" + (me.isEmpty
@@ -201,7 +231,7 @@ enum Prompts {
         }
 
         let used = match.usedLines.suffix(30)
-        if !used.isEmpty, task == .more || task == .screenplay || task == .situation {
+        if !used.isEmpty, task == .more || task == .screenplay || task.isSituation {
             parts.append("LINES HE HAS ALREADY USED (do not repeat these or their topics)\n" + used.map { "- \(String($0.prefix(200)))" }.joined(separator: "\n"))
         }
 
@@ -228,8 +258,8 @@ enum Prompts {
         let read = object(["temp": ["type": "string", "enum": ["warm", "neutral", "cool"]] as [String: Any], "note": string], ["temp", "note"])
         let reply = object(["tone": string, "text": string, "why": string], ["tone", "text", "why"])
         let branch = object(["if": string, "then": string], ["if", "then"])
-        let beat = object(["act": string, "title": string, "say": string, "why": string, "branches": array(branch)],
-                          ["act", "title", "say", "why", "branches"])
+        let beat = object(["act": string, "title": string, "say": string, "why": string, "branches": array(branch), "share": string],
+                          ["act", "title", "say", "why", "branches", "share"])
         let source = object(["title": string, "url": string], ["title", "url"])
         return object([
             "name": string,
@@ -358,7 +388,8 @@ enum AnswerParser {
                 let then = clean(b["then"])
                 if !then.isEmpty { branches.append(Branch(ifShe: clean(b["if"]), then: then)) }
             }
-            a.beats.append(Beat(act: clean(item["act"]), title: clean(item["title"]), say: say, why: clean(item["why"]), branches: branches))
+            a.beats.append(Beat(act: clean(item["act"]), title: clean(item["title"]), say: say, why: clean(item["why"]), branches: branches,
+                                share: clean(item["share"])))
         }
         a.nextMove = clean(j["next_move"] ?? j["nextMove"])
         a.avoid = clean(j["avoid"])

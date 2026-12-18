@@ -81,13 +81,34 @@ def main():
                 line(br["then"], b["id"])
     if not any(not r["keywords"] for r in lib.get("restarts", [])):
         problems.append("no general restart (one with no keywords)")
+    for f in lib.get("flows", []):
+        seen(f["id"])
+        if abs(sum(p["share"] for p in f["phases"]) - 1) > 0.001:
+            problems.append("%s: the phases do not add up to the whole" % f["id"])
+        for field in ("title", "mindset", "open", "avoid"):
+            if not f[field].strip():
+                problems.append("%s lacks %s" % (f["id"], field))
+        for s in f["before"]:
+            line(s, f["id"])
+        for b in [b for p in f["phases"] for b in p["beats"]] + [f["quiet"]]:
+            seen(b["id"])
+            for field in ("title", "say", "why"):
+                line(b[field], b["id"])
+            if len(b["branches"]) < 2:
+                problems.append(b["id"] + " needs at least two branches")
+            for br in b["branches"]:
+                line(br["if"], b["id"])
+                line(br["then"], b["id"])
+        for p in f["phases"]:
+            if p["decks"] not in ("", "light", "deep", "whatif"):
+                problems.append("%s: unknown decks %s" % (f["id"], p["decks"]))
     for s in lib["followups"]:
         line(s, "followups")
     for p in problems:
         print("PROBLEM:", p)
-    print("%d decks, %d threads, %d games, %d opener cues, %d rescues, %d plans, %d restarts, %d follow-ups: %s" % (
+    print("%d decks, %d threads, %d games, %d opener cues, %d rescues, %d plans, %d restarts, %d flows, %d follow-ups: %s" % (
         len(lib["decks"]), threads, len(lib["games"]), len(lib["openers"]), len(lib["rescues"]), len(lib["plans"]),
-        len(lib.get("restarts", [])), len(lib["followups"]), "ok" if not problems else "%d problems" % len(problems)))
+        len(lib.get("restarts", [])), len(lib.get("flows", [])), len(lib["followups"]), "ok" if not problems else "%d problems" % len(problems)))
     return 1 if problems else 0
 
 

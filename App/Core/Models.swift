@@ -258,11 +258,19 @@ struct Situation: Codable, Identifiable, Equatable {
     var matchID: String?
     var coach: Coach?
     var at = Date()
+    /// "situation" (a chat to restart) or "flow" (a live conversation to script).
+    var kind = CoachTask.situation.rawValue
+    /// For a flow: how long the conversation should be able to run.
+    var minutes = 30
 
-    init(text: String, matchID: String? = nil) {
+    init(text: String, matchID: String? = nil, kind: CoachTask = .situation, minutes: Int = 30) {
         self.text = text
         self.matchID = matchID
+        self.kind = kind.rawValue
+        self.minutes = minutes
     }
+
+    var isFlow: Bool { kind == CoachTask.flow.rawValue }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -271,6 +279,8 @@ struct Situation: Codable, Identifiable, Equatable {
         matchID = try? c.decodeIfPresent(String.self, forKey: .matchID)
         coach = try? c.decodeIfPresent(Coach.self, forKey: .coach)
         at = c.val(.at, Date())
+        kind = c.val(.kind, CoachTask.situation.rawValue)
+        minutes = c.val(.minutes, 30)
     }
 
     /// The first line of what he wrote, for lists.
@@ -306,7 +316,10 @@ struct AppState: Codable, Equatable {
 
 /// What the coach is asked to do.
 enum CoachTask: String {
-    case opener, reply, screenplay, more, inbox, situation
+    case opener, reply, screenplay, more, inbox, situation, flow
+
+    /// Tasks that start from a situation he describes (not from a chat he logged).
+    var isSituation: Bool { self == .situation || self == .flow }
 
     var label: String {
         switch self {
@@ -316,6 +329,7 @@ enum CoachTask: String {
         case .more: return "more threads"
         case .inbox: return "screenshot"
         case .situation: return "restart"
+        case .flow: return "conversation flow"
         }
     }
 }

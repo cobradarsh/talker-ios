@@ -3884,6 +3884,576 @@
       ]
     }
   ],
+  "flows": [
+    {
+      "id": "flow-call",
+      "title": "A phone or video call",
+      "keywords": [
+        "call",
+        "phone",
+        "number",
+        "talk today",
+        "talk tonight",
+        "talk on",
+        "voice",
+        "ring",
+        "speak",
+        "video",
+        "facetime",
+        "whatsapp call",
+        "audio",
+        "on the phone",
+        "over the phone",
+        "her number",
+        "gave me her number"
+      ],
+      "mindset": "She gave you her number and asked to talk: that is clear interest, and the chat has already done its job. The call only has to be easy and warm, not impressive. Aim for a good half hour and end it yourself while it is still going well.",
+      "open": "Text first to fix a time, then call at that time from somewhere quiet, standing or walking about: you sound livelier on your feet. Smile as you say hello, it can be heard. Keep this flow open as a map, not a script, and follow her tangents when she goes off it.",
+      "avoid": "Reading lines out word for word, filling every pause, asking question after question, and letting the call drag past its best moment.",
+      "before": [
+        "I'd love that. Does 8 work, or is later better for you?",
+        "Yes, let's. I'm free after 7:30. Shall I call you around 8?",
+        "Finally, a conversation without typing. Tell me a time that suits you and I'll call."
+      ],
+      "phases": [
+        {
+          "name": "Warm-up",
+          "share": 0.1,
+          "beats": [
+            {
+              "id": "call-hello",
+              "title": "The hello",
+              "say": "Hi [name], it's [your name]. Good to finally put a voice to the messages.",
+              "why": "Names the newness lightly, so neither of you has to pretend it isn't a first call.",
+              "branches": [
+                {
+                  "if": "She says something similar",
+                  "then": "I'll be honest, I'm slightly better at typing, so bear with me for the first two minutes."
+                },
+                {
+                  "if": "She sounds shy",
+                  "then": "No rush at all. How has your day been, the real version?"
+                },
+                {
+                  "if": "She jokes about your voice",
+                  "then": "Is it what you expected? Be honest, I can take it."
+                }
+              ],
+              "share": ""
+            },
+            {
+              "id": "call-her-day",
+              "title": "Her day",
+              "say": "So what has today been like? Give me the highlights and one complaint.",
+              "why": "An easy start that asks for a little more than 'fine'.",
+              "branches": [
+                {
+                  "if": "She tells you",
+                  "then": "That sounds like a full day. What was the best ten minutes of it?"
+                },
+                {
+                  "if": "A short answer",
+                  "then": "Fair. Mine was [one small true thing from your day]. Okay, a better question is coming."
+                },
+                {
+                  "if": "She had a rough day",
+                  "then": "Then I'm glad you still made time for this. Do you want to vent, or be distracted?"
+                }
+              ],
+              "share": "Have one small true thing from your own day ready."
+            }
+          ],
+          "threads": 0,
+          "decks": "",
+          "game": false
+        },
+        {
+          "name": "Pick up your chat",
+          "share": 0.15,
+          "beats": [
+            {
+              "id": "call-callback",
+              "title": "The thing text didn't do justice",
+              "say": "I've been wanting to ask you properly about [something she told you on the app]. Typing didn't do it justice.",
+              "why": "Shows you remember the chat, and gives her a story she already knows how to tell.",
+              "branches": [
+                {
+                  "if": "She tells the story",
+                  "then": "What was that like, honestly?"
+                },
+                {
+                  "if": "A short answer",
+                  "then": "And what's the part people usually get wrong about it?"
+                },
+                {
+                  "if": "She asks about you",
+                  "then": "[Your side of that topic, in two sentences.] But I want to hear the rest of yours first."
+                }
+              ],
+              "share": ""
+            },
+            {
+              "id": "call-running-joke",
+              "title": "The running joke",
+              "say": "Also, I need an update on [your running joke, or the thing she kept mentioning].",
+              "why": "A shared joke out loud makes the call feel like a continuation, not a restart.",
+              "branches": [
+                {
+                  "if": "She plays along",
+                  "then": "I knew it. I've been thinking about that more than I should admit."
+                },
+                {
+                  "if": "She has forgotten it",
+                  "then": "You said it on day two. I keep records. It was [remind her in a line]."
+                },
+                {
+                  "if": "She laughs",
+                  "then": "That laugh is better than the 'haha' I was getting in text, by the way."
+                }
+              ],
+              "share": ""
+            }
+          ],
+          "threads": 0,
+          "decks": "",
+          "game": false
+        },
+        {
+          "name": "Her world",
+          "share": 0.25,
+          "beats": [],
+          "threads": 3,
+          "decks": "light",
+          "game": false
+        },
+        {
+          "name": "Play",
+          "share": 0.15,
+          "beats": [
+            {
+              "id": "call-rapid-fire",
+              "title": "Rapid fire, out loud",
+              "say": "Quick game, no thinking allowed: I say two things, you pick one. Sunrise or sunset? Mountains or beach? Call or text, after today?",
+              "why": "Fast choices give the call rhythm, and her answers hand you three new things to ask about.",
+              "branches": [
+                {
+                  "if": "She plays",
+                  "then": "Okay, you can't just say that last one and move on. Explain yourself."
+                },
+                {
+                  "if": "She gives you three back",
+                  "then": "[Answer each in a word, then pick the one you disagree on.] That one I need to argue about."
+                },
+                {
+                  "if": "She isn't in the mood for a game",
+                  "then": "Fair enough. Then tell me something you're looking forward to this month."
+                }
+              ],
+              "share": ""
+            }
+          ],
+          "threads": 1,
+          "decks": "whatif",
+          "game": false
+        },
+        {
+          "name": "Your turn, then deeper",
+          "share": 0.15,
+          "beats": [
+            {
+              "id": "call-your-story",
+              "title": "A story of your own",
+              "say": "Can I tell you something slightly embarrassing? [A short true story: the moment, one detail she can picture, how it ended.]",
+              "why": "A small story of yours makes it safe for her to tell one, and stops the call being all questions.",
+              "branches": [
+                {
+                  "if": "She laughs",
+                  "then": "Your turn. I showed you mine."
+                },
+                {
+                  "if": "She tells one back",
+                  "then": "That is better than mine. How did it end?"
+                },
+                {
+                  "if": "She asks for more",
+                  "then": "[One more detail.] It gets worse, but I'm saving that for when we meet."
+                }
+              ],
+              "share": "Pick the story before the call. Under a minute, with one picture in it and a point."
+            }
+          ],
+          "threads": 1,
+          "decks": "deep",
+          "game": false
+        },
+        {
+          "name": "Land the plan",
+          "share": 0.1,
+          "beats": [
+            {
+              "id": "call-plan",
+              "title": "From the call to a table",
+              "say": "This is easier than I expected, and I'd like to do it across a table. Are you free this weekend for [coffee, or the thing she mentioned]?",
+              "why": "Asked while the call is going well, with a specific idea and an easy way out.",
+              "branches": [
+                {
+                  "if": "Yes",
+                  "then": "Great. Saturday or Sunday? I'll send you a place tonight."
+                },
+                {
+                  "if": "She isn't sure yet",
+                  "then": "No rush. We can do another call first if you'd like that better."
+                },
+                {
+                  "if": "She is busy this week",
+                  "then": "No problem. Tell me which day next week is kindest to you."
+                }
+              ],
+              "share": ""
+            }
+          ],
+          "threads": 0,
+          "decks": "",
+          "game": false
+        },
+        {
+          "name": "Close well",
+          "share": 0.1,
+          "beats": [
+            {
+              "id": "call-close",
+              "title": "End it first, on a high",
+              "say": "I'm going to let you go while this is still good. I really enjoyed this, [name].",
+              "why": "Ending a little early, warmly, leaves her wanting the next conversation.",
+              "branches": [
+                {
+                  "if": "She says she enjoyed it too",
+                  "then": "Then let's do it again soon. I'll text you the plan tomorrow."
+                },
+                {
+                  "if": "She wants to keep talking",
+                  "then": "Okay, ten more minutes, but only if you answer one more question: what did you think this call would be like?"
+                },
+                {
+                  "if": "After you hang up",
+                  "then": "Within the hour, send: That was fun. Sleep well, [name]."
+                }
+              ],
+              "share": ""
+            }
+          ],
+          "threads": 0,
+          "decks": "",
+          "game": false
+        }
+      ],
+      "quiet": {
+        "id": "call-quiet",
+        "title": "Pocket questions",
+        "say": "Okay, a random question while I think of a clever one: what's the best thing you ate this week?",
+        "why": "A pause on a call feels longer than it is. One light question restarts it; you do not need to fill every silence.",
+        "branches": [
+          {
+            "if": "Another pause",
+            "then": "Would you rather give up chai or dessert, forever?"
+          },
+          {
+            "if": "And another",
+            "then": "Tell me something you're looking forward to this month."
+          },
+          {
+            "if": "She sounds tired",
+            "then": "You sound like you've had a long day. Shall we continue this tomorrow? I'd like that."
+          }
+        ],
+        "share": ""
+      }
+    },
+    {
+      "id": "flow-date",
+      "title": "Meeting in person",
+      "keywords": [
+        "date",
+        "coffee",
+        "dinner",
+        "meet",
+        "meeting",
+        "in person",
+        "drinks",
+        "lunch",
+        "brunch",
+        "first date",
+        "second date",
+        "see her",
+        "seeing her",
+        "cafe",
+        "restaurant",
+        "go out",
+        "going out"
+      ],
+      "mindset": "She agreed to meet, so the hard part is done. The date only needs to be comfortable. Arrive a little early, put the phone away, and be curious about her; that is all that is being asked of you.",
+      "open": "Confirm the day before. Arrive five minutes early and pick a seat where you can hear each other. Start with the here and now: the place, her journey, the menu. Read this flow beforehand and leave the phone in your pocket.",
+      "avoid": "The phone on the table, exes, complaints about work, and staying so long that the energy drops.",
+      "before": [
+        "Still on for tomorrow? [Time] at [place]. Looking forward to it.",
+        "Tomorrow, [time], [place]. I'll be the one pretending not to be nervous.",
+        "I'm on my way. See you in [minutes]."
+      ],
+      "phases": [
+        {
+          "name": "Arriving",
+          "share": 0.1,
+          "beats": [
+            {
+              "id": "date-hello",
+              "title": "The hello",
+              "say": "You made it. You look happy to be here, or you're very good at pretending.",
+              "why": "A light first line about the moment, with nothing about her looks to react to.",
+              "branches": [
+                {
+                  "if": "She laughs",
+                  "then": "Good. I got here early and have been rehearsing that for five minutes."
+                },
+                {
+                  "if": "She is a little nervous",
+                  "then": "Same, honestly. Let's order something and it'll pass."
+                },
+                {
+                  "if": "She arrives late and apologises",
+                  "then": "No stress at all. I had time to study the menu, and I have opinions."
+                }
+              ],
+              "share": ""
+            },
+            {
+              "id": "date-order",
+              "title": "Ordering",
+              "say": "Important question before anything else: what are you getting, and are we the kind of people who share?",
+              "why": "The menu is the easiest shared topic in the room.",
+              "branches": [
+                {
+                  "if": "She shares",
+                  "then": "Excellent. Then we order two different things and judge each other's choices."
+                },
+                {
+                  "if": "She doesn't share",
+                  "then": "Respect. I'll guard my own plate then."
+                },
+                {
+                  "if": "She can't decide",
+                  "then": "Take your time. What are you choosing between? I'll get the other one."
+                }
+              ],
+              "share": ""
+            }
+          ],
+          "threads": 0,
+          "decks": "",
+          "game": false
+        },
+        {
+          "name": "Pick up your chat",
+          "share": 0.15,
+          "beats": [
+            {
+              "id": "date-callback",
+              "title": "The story you have been waiting for",
+              "say": "I've been wanting to hear about [something she told you in the chat] in person. Start from the beginning.",
+              "why": "A callback shows you listened, and gives her a story she likes telling.",
+              "branches": [
+                {
+                  "if": "She tells it",
+                  "then": "What was that like, honestly?"
+                },
+                {
+                  "if": "A short version",
+                  "then": "And the part you usually leave out?"
+                },
+                {
+                  "if": "She asks about you",
+                  "then": "[Your side, in two sentences.] But finish yours first."
+                }
+              ],
+              "share": ""
+            },
+            {
+              "id": "date-running-joke",
+              "title": "The running joke",
+              "say": "Before I forget, I'm owed an update on [your running joke from the chat].",
+              "why": "Bringing the joke into the room makes you two people with a history already.",
+              "branches": [
+                {
+                  "if": "She plays along",
+                  "then": "I've been thinking about that more than I should admit."
+                },
+                {
+                  "if": "She has forgotten",
+                  "then": "It was day two. I keep records. [Remind her in a line.]"
+                },
+                {
+                  "if": "She laughs",
+                  "then": "That's better in person than as 'haha'."
+                }
+              ],
+              "share": ""
+            }
+          ],
+          "threads": 0,
+          "decks": "",
+          "game": false
+        },
+        {
+          "name": "Her world",
+          "share": 0.25,
+          "beats": [],
+          "threads": 3,
+          "decks": "light",
+          "game": false
+        },
+        {
+          "name": "Play",
+          "share": 0.1,
+          "beats": [
+            {
+              "id": "date-guess",
+              "title": "Three guesses",
+              "say": "I'm going to guess three things about you, and you tell me how wrong I am. One: you're the friend who plans the trip.",
+              "why": "Guesses are playful, and being wrong gets a better story than being right.",
+              "branches": [
+                {
+                  "if": "You're right",
+                  "then": "One for one. Two: you say five minutes and mean twenty."
+                },
+                {
+                  "if": "You're wrong",
+                  "then": "Excellent, correct me. Who does plan the trips, then?"
+                },
+                {
+                  "if": "She wants a turn",
+                  "then": "Go on, three guesses about me. Be kind."
+                }
+              ],
+              "share": ""
+            }
+          ],
+          "threads": 1,
+          "decks": "whatif",
+          "game": false
+        },
+        {
+          "name": "Your turn, then deeper",
+          "share": 0.2,
+          "beats": [
+            {
+              "id": "date-your-story",
+              "title": "A story of your own",
+              "say": "Can I tell you something slightly embarrassing? [A short true story: the moment, one detail, how it ended.]",
+              "why": "A small story of yours makes it safe for her to tell one back.",
+              "branches": [
+                {
+                  "if": "She laughs",
+                  "then": "Your turn. I showed you mine."
+                },
+                {
+                  "if": "She tells one back",
+                  "then": "That is better than mine. How did it end?"
+                },
+                {
+                  "if": "She asks for more",
+                  "then": "[One more detail.] The rest costs you a second coffee."
+                }
+              ],
+              "share": "Pick the story beforehand. Under a minute, with one picture in it and a point."
+            }
+          ],
+          "threads": 1,
+          "decks": "deep",
+          "game": false
+        },
+        {
+          "name": "Look ahead",
+          "share": 0.1,
+          "beats": [
+            {
+              "id": "date-again",
+              "title": "Saying it plainly",
+              "say": "I'm having a good time. I'd like to do this again, if you would.",
+              "why": "Clear and unpressured. She does not have to guess what you are thinking.",
+              "branches": [
+                {
+                  "if": "She says yes",
+                  "then": "Good. I already have an idea: [something she said she likes]."
+                },
+                {
+                  "if": "She is non-committal",
+                  "then": "No pressure at all. I'm glad we did this either way."
+                },
+                {
+                  "if": "She suggests something",
+                  "then": "I like that better than my idea. When?"
+                }
+              ],
+              "share": ""
+            }
+          ],
+          "threads": 0,
+          "decks": "",
+          "game": false
+        },
+        {
+          "name": "Close well",
+          "share": 0.1,
+          "beats": [
+            {
+              "id": "date-close",
+              "title": "Ending while it is good",
+              "say": "I'm going to let you get home while this is still a good memory. I really enjoyed today.",
+              "why": "Leaving at a high point is what makes a second date easy to say yes to.",
+              "branches": [
+                {
+                  "if": "She enjoyed it too",
+                  "then": "Text me when you're home, so I know you got back fine."
+                },
+                {
+                  "if": "She wants to stay longer",
+                  "then": "Then one more round, and you choose the topic."
+                },
+                {
+                  "if": "That evening",
+                  "then": "Send: I had a really good time today. Especially [one specific moment]."
+                }
+              ],
+              "share": ""
+            }
+          ],
+          "threads": 0,
+          "decks": "",
+          "game": false
+        }
+      ],
+      "quiet": {
+        "id": "date-quiet",
+        "title": "Pocket questions",
+        "say": "Random question while I think of a clever one: what's a small thing that made your day better this week?",
+        "why": "A pause across a table is normal. Look around, smile, ask one light thing.",
+        "branches": [
+          {
+            "if": "Another pause",
+            "then": "What's your order when nothing on a menu sounds good?"
+          },
+          {
+            "if": "And another",
+            "then": "If a free ticket landed in your inbox tonight, where is it to?"
+          },
+          {
+            "if": "She seems tired",
+            "then": "It's been a long week for you. Shall we call it a night and do part two soon?"
+          }
+        ],
+        "share": ""
+      }
+    }
+  ],
   "followups": [
     "Wait, back up. How did that start?",
     "Okay, I need the full story.",

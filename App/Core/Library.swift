@@ -61,6 +61,33 @@ struct Restart: Codable, Identifiable, Equatable {
     var beats: [LibThread]
 }
 
+/// One stretch of a live conversation: its share of the time, lines of its own, and how many topic threads to add.
+struct FlowPhase: Codable, Equatable {
+    var name: String
+    /// Part of the whole conversation, 0 to 1 (the shares of a flow add up to 1).
+    var share: Double
+    var beats: [LibThread]
+    /// Topic threads to add from the decks, for a 30-minute conversation.
+    var threads: Int
+    /// Which decks those come from: "light", "deep", "whatif", or "" for none.
+    var decks: String
+    var game: Bool
+}
+
+/// A script for a conversation in real time (a call, a first date): what to send before, how to open, the phases,
+/// and questions to keep in the pocket for a pause.
+struct FlowPlan: Codable, Identifiable, Equatable {
+    var id: String
+    var title: String
+    var keywords: [String]
+    var mindset: String
+    var open: String
+    var avoid: String
+    var before: [String]
+    var phases: [FlowPhase]
+    var quiet: LibThread
+}
+
 struct Tip: Codable, Equatable, Hashable {
     var title: String
     var text: String
@@ -74,6 +101,7 @@ struct Library: Codable, Equatable {
     var rescues: [Playbook] = []
     var plans: [Playbook] = []
     var restarts: [Restart] = []
+    var flows: [FlowPlan] = []
     var followups: [String] = []
     var tips: [Tip] = []
 
@@ -88,6 +116,7 @@ struct Library: Codable, Equatable {
         rescues = c.val(.rescues, [])
         plans = c.val(.plans, [])
         restarts = c.val(.restarts, [])
+        flows = c.val(.flows, [])
         followups = c.val(.followups, [])
         tips = c.val(.tips, [])
     }
@@ -140,6 +169,20 @@ struct Library: Codable, Equatable {
             }
         }
         if !restarts.isEmpty, !restarts.contains(where: { $0.keywords.isEmpty }) { out.append("no general restart") }
+        for f in flows {
+            seen(f.id)
+            f.before.forEach { line($0, f.id) }
+            if f.before.count < 2 { out.append("flow \(f.id) needs lines to send before") }
+            if f.mindset.trimmed.isEmpty || f.open.trimmed.isEmpty || f.avoid.trimmed.isEmpty { out.append("flow \(f.id) lacks its notes") }
+            if abs(f.phases.reduce(0) { $0 + $1.share } - 1) > 0.001 { out.append("flow \(f.id): the phases do not add up to the whole") }
+            for b in f.phases.flatMap({ $0.beats }) + [f.quiet] {
+                seen(b.id)
+                line(b.say, b.id); line(b.title, b.id); line(b.why, b.id)
+                if b.branches.count < 2 { out.append("\(b.id) needs two branches") }
+                for br in b.branches { line(br.ifShe, b.id); line(br.then, b.id) }
+            }
+            for p in f.phases where !["", "light", "deep", "whatif"].contains(p.decks) { out.append("flow \(f.id): unknown decks \(p.decks)") }
+        }
         if followups.count < 10 { out.append("too few follow-ups") }
         return out
     }
@@ -179,6 +222,17 @@ enum Matcher {
             if s > 0, s > (best?.score ?? 0) { best = (r, s) }
         }
         return best?.restart ?? restarts.first { $0.keywords.isEmpty } ?? restarts.last
+    }
+
+    /// The flow for the kind of live conversation he describes; the first one (a call) when nothing says otherwise.
+    static func flow(_ flows: [FlowPlan], for text: String) -> FlowPlan? {
+        let folded = fold(text)
+        var best: (flow: FlowPlan, score: Int)?
+        for f in flows {
+            let s = score(f.keywords, in: folded)
+            if s > 0, s > (best?.score ?? 0) { best = (f, s) }
+        }
+        return best?.flow ?? flows.first
     }
 
     static func cues(_ openers: [OpenerCue], for text: String) -> [OpenerCue] {
@@ -348,9 +402,59 @@ enum OfflineCoach {
         return c
     }
 
+    /// "0 to 3 min", from where a phase starts and how much of the conversation it takes.
+    static func span(from start: Double, share: Double, minutes: Int) -> String {
+        let a = Int((start * Double(minutes)).rounded()), b = Int(((start + share) * Double(minutes)).rounded())
+        return "\(a) to \(max(b, a + 1)) min"
+    }
+
+    /// A script for a live conversation of about `minutes`, from the built-in flows and the topic decks that fit her.
+    static func flow<G: RandomNumberGenerator>(_ lib: Library, text: String, match: Match, minutes: Int, using rng: inout G) -> Coach {
+        var c = Coach()
+        c.kind = CoachTask.flow.rawValue
+        c.offline = true
+        guard let plan = Matcher.flow(lib.flows, for: text) else { return c }
+        c.read = Reading(temp: "warm", note: plan.mindset)
+        c.nextMove = plan.open
+        c.avoid = plan.avoid
+        c.replies = plan.before.map { ReplyOption(tone: "Before", text: fill($0, name: match.name), why: "") }
+        let scale = Double(max(10, minutes)) / 30
+        var taken = Set<String>()
+        var beats: [Beat] = []
+        var start = 0.0
+        func named(_ t: LibThread, _ act: String) -> Beat {
+            var b = t.beat(act: act)
+            b.say = fill(b.say, name: match.name)
+            b.branches = b.branches.map { Branch(ifShe: $0.ifShe, then: fill($0.then, name: match.name)) }
+            return b
+        }
+        for phase in plan.phases {
+            let act = "\(phase.name) · \(span(from: start, share: phase.share, minutes: minutes))"
+            start += phase.share
+            for t in phase.beats { beats.append(named(t, act)) }
+            if phase.threads > 0 {
+                let ids: Set<String>
+                switch phase.decks {
+                case "deep": ids = ["deeper", "feel"]
+                case "whatif": ids = ["whatif", "opinions", "guess"]
+                default: ids = Set(lib.decks.map { $0.id }).subtracting(["deeper", "feel"])
+                }
+                let n = max(1, Int((Double(phase.threads) * scale).rounded()))
+                for t in threads(lib, for: match, count: n, skip: taken, from: ids, using: &rng) {
+                    taken.insert(t.id)
+                    beats.append(named(t, act))
+                }
+            }
+        }
+        beats.append(named(plan.quiet, "If it goes quiet · any time"))
+        c.beats = beats
+        return c
+    }
+
     static func answer<G: RandomNumberGenerator>(_ task: CoachTask, lib: Library, match: Match, situation text: String = "",
-                                                 using rng: inout G) -> Coach {
+                                                 minutes: Int = 30, using rng: inout G) -> Coach {
         switch task {
+        case .flow: return flow(lib, text: text, match: match, minutes: minutes, using: &rng)
         case .situation: return situation(lib, text: text, match: match)
         case .opener, .inbox: return opener(lib, match: match, using: &rng)
         case .reply: return match.messages.isEmpty ? opener(lib, match: match, using: &rng) : reply(lib, match: match, using: &rng)

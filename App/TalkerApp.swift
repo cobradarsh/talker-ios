@@ -70,10 +70,17 @@ final class Router: ObservableObject {
     @Published var situationMatch: String?
     /// The situation whose answer is on screen in "Restart a chat".
     @Published var situationShown: String?
+    /// Which side of Situations is up: "situation" (restart a chat) or "flow" (script a call or a date).
+    @Published var situationMode = CoachTask.situation.rawValue
+    /// The situation whose flow is shown as cue cards, full screen.
+    @Published var cueCards: String?
+    /// Test hook: the cue card to turn to.
+    @Published var cuePage: Int?
     static let situations = "situations"
 
     /// Opens "Restart a chat", on top of the chat it was asked from.
-    func openSituations(for matchID: String? = nil) {
+    func openSituations(for matchID: String? = nil, mode: CoachTask? = nil) {
+        if let mode = mode { situationMode = mode.rawValue }
         situationMatch = matchID
         showNewMatch = false
         tab = .chats
@@ -93,7 +100,8 @@ final class Router: ObservableObject {
         case "topics": tab = .topics
         case "me": tab = .me
         case "new": tab = .chats; showNewMatch = true
-        case "restart": openSituations()
+        case "restart": openSituations(mode: .situation)
+        case "flow": openSituations(mode: .flow)
         default: tab = .chats
         }
     }

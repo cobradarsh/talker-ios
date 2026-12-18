@@ -165,13 +165,24 @@ diag back
 
 echo "== restart a chat"
 diag "situations"; shot 35-restart-empty
-diag "showsituation?index=0"; diag "scroll?to=result"; shot 36-restart-result
+diag "showsituation?index=1"; diag "scroll?to=result"; shot 36-restart-result
 diag "expand?on=1"; diag "scroll?to=earlier"; shot 37-restart-result-end
 diag "expand?on=0"
 diag "situation?text=$(enc "She cancelled our coffee plan at the last minute and said something came up")"
 diag "scroll?to=result"; shot 38-restart-library
 diag "scroll?to=earlier"; shot 38b-restart-earlier
 diag "situations?match=0"; shot 39-restart-for-match
+diag back
+
+echo "== plan a call or date"
+diag "situations?mode=flow"; shot 50-flow-empty
+diag "showsituation?index=1"; diag "scroll?to=result"; shot 51-flow-result
+diag "cue?index=1&page=0"; shot 52-cue-first 2
+diag "cue?index=1&page=4"; shot 53-cue-fifth 2
+diag "cue?on=0"
+diag "scroll?to=earlier"; shot 54-flow-earlier
+diag "situation?kind=flow&minutes=45&text=$(enc "We are meeting for the first time on Sunday, a first date for coffee")"
+diag "scroll?to=result"; shot 55-flow-date
 diag back
 
 echo "== the request path, against the stand-in API"
@@ -196,6 +207,9 @@ diag "situation?text=$(enc "I got busy and did not reply to her for ten days")&m
 shot 44-restart-waiting 1.5
 waitlog "situation ok" 60
 diag "scroll?to=result"; shot 45-restart-from-api
+diag "situation?kind=flow&minutes=30&text=$(enc "She gave me her number and asked if we could talk today")&match=0"
+waitlog "flow ok" 60
+diag "scroll?to=result"; shot 46-flow-from-api
 diag back
 diag "open?index=0"
 diag "setkey?value=sk-ant-test-0000-bad"
@@ -218,7 +232,11 @@ FAIL=0
 grep -q "library decks=16" "$OUT/tk-diag.log" || { echo "FAIL: the library did not load"; FAIL=1; }
 grep -q "problems=0" "$OUT/tk-diag.log" || { echo "FAIL: library problems"; FAIL=1; }
 grep -q "coach reply ok replies=3 beats=1 transcript=2" "$OUT/tk-diag.log" || { echo "FAIL: no answer through the request path"; FAIL=1; }
-grep -q "situation asked id=true offline=true replies=3 beats=2 read=Closest match: she cancelled or postponed the plan." "$OUT/tk-diag.log" || { echo "FAIL: the built-in restart playbook was not used"; FAIL=1; }
+grep -q "situation asked id=true offline=true replies=3 beats=2 acts=1 read=Closest match: she cancelled or postponed the plan." "$OUT/tk-diag.log" || { echo "FAIL: the built-in restart playbook was not used"; FAIL=1; }
+grep -q -E "flow asked id=true offline=true replies=3 beats=1[0-9] acts=8 read=She agreed to meet" "$OUT/tk-diag.log" || { echo "FAIL: the built-in date flow was not used"; FAIL=1; }
+grep -q "flow ok replies=3 beats=1 avoid=true" "$OUT/tk-diag.log" || { echo "FAIL: no flow through the request path"; FAIL=1; }
+grep -q "cue true beats=1[0-9]" "$OUT/tk-diag.log" || { echo "FAIL: the cue cards did not open"; FAIL=1; }
+grep -q "library decks=16 .* flows=2" "$OUT/tk-diag.log" || { echo "FAIL: the flows did not load"; FAIL=1; }
 grep -q "situation ok replies=3 beats=1 avoid=true" "$OUT/tk-diag.log" || { echo "FAIL: no restart answer through the request path"; FAIL=1; }
 grep -q "library decks=16 .* restarts=13" "$OUT/tk-diag.log" || { echo "FAIL: the restart playbooks did not load"; FAIL=1; }
 grep -q "secretcheck .*stored=true readback=true .*cleared=true key=none" "$OUT/tk-diag.log" || { echo "FAIL: a key could not be stored and read back"; FAIL=1; }
