@@ -52,6 +52,42 @@ enum Keychain {
     }
 }
 
+/// Where the API key is kept: the Keychain, or, when a re-signed copy of the app is refused the Keychain, a file in
+/// the app's own folder that is readable only while the phone is unlocked and is left out of backups.
+enum Secrets {
+    private static func file(_ account: String) -> URL { Paths.support.appendingPathComponent("secret-\(account).bin") }
+
+    @discardableResult
+    static func set(_ value: String?, for account: String) -> Bool {
+        Keychain.set(value, for: account)
+        var url = file(account)
+        try? FileManager.default.removeItem(at: url)
+        guard let v = value, !v.isEmpty else { return true }
+        if Keychain.get(account) == v { return true }
+        do {
+            try Data(v.utf8).write(to: url, options: [.atomic, .completeFileProtection])
+            var values = URLResourceValues()
+            values.isExcludedFromBackup = true
+            try? url.setResourceValues(values)
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    static func get(_ account: String) -> String? {
+        if let v = Keychain.get(account), !v.isEmpty { return v }
+        guard let d = try? Data(contentsOf: file(account)), let v = String(data: d, encoding: .utf8), !v.isEmpty else { return nil }
+        return v
+    }
+
+    /// "keychain", "file" or "none": where the value for this account is right now.
+    static func place(_ account: String) -> String {
+        if let v = Keychain.get(account), !v.isEmpty { return "keychain" }
+        return FileManager.default.fileExists(atPath: file(account).path) ? "file" : "none"
+    }
+}
+
 enum Haptic {
     static func tap() { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
     static func soft() { UIImpactFeedbackGenerator(style: .soft).impactOccurred() }

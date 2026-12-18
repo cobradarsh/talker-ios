@@ -138,11 +138,13 @@ struct MeView: View {
                 GradientButton(title: "Save key", icon: "key.fill") {
                     if store.setKey(keyDraft) {
                         keyDraft = ""
-                        keyNote = "Saved in this iPhone's Keychain."
+                        keyNote = Secrets.place(Keychain.claudeKey) == "keychain" ? "Saved in this iPhone's Keychain."
+                            : "Saved inside Talker on this iPhone (locked with the phone, left out of backups)."
                         Haptic.success()
                         hideKeyboard()
                     } else {
-                        keyNote = "That does not look like an Anthropic key. They start with sk-ant-."
+                        keyNote = ClaudeKey.clean(keyDraft) == nil ? "That does not look like an Anthropic key. They start with sk-ant-."
+                            : "The key could not be saved on this iPhone. Free up some storage and try again."
                         Haptic.warn()
                     }
                 }

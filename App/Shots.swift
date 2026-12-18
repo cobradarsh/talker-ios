@@ -32,6 +32,12 @@ enum Shots {
         return asked == .authorized || asked == .limited
     }
 
+    /// Photos access was refused (or is not allowed on this phone): "Last screenshot" cannot work until it is given.
+    static var refused: Bool {
+        let status = PHPhotoLibrary.authorizationStatus(for: .readWrite)
+        return status == .denied || status == .restricted
+    }
+
     /// The newest screenshots taken within the last `minutes`, oldest first. Older ones are left alone: an old
     /// screenshot is probably of something else.
     static func recent(_ count: Int = 3, minutes: Double = 15) async -> [Data] {

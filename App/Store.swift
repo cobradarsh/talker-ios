@@ -45,7 +45,7 @@ final class Store: ObservableObject {
             library = Library()
         }
         load()
-        hasKey = !(Keychain.get(Keychain.claudeKey) ?? "").isEmpty
+        hasKey = !(Secrets.get(Keychain.claudeKey) ?? "").isEmpty
     }
 
     // MARK: saving
@@ -177,7 +177,7 @@ final class Store: ObservableObject {
     // MARK: the coach
 
     func claudeConfig() -> ClaudeConfig? {
-        let saved = demo && !demoLive ? nil : Keychain.get(Keychain.claudeKey)
+        let saved = demo && !demoLive ? nil : Secrets.get(Keychain.claudeKey)
         guard let key = (demo ? testKey : nil) ?? saved, !key.isEmpty else { return nil }
         var c = ClaudeConfig(key: key)
         c.workspace = Pref.d.string(forKey: Pref.workspace) ?? ""
@@ -193,19 +193,18 @@ final class Store: ObservableObject {
     /// Test hook: only keys of the stand-in API are taken, and the Keychain is never touched.
     func setTestKey(_ key: String) {
         testKey = demo && key.hasPrefix("sk-ant-test-") ? key : nil
-        hasKey = testKey != nil || !(Keychain.get(Keychain.claudeKey) ?? "").isEmpty
+        hasKey = testKey != nil || !(Secrets.get(Keychain.claudeKey) ?? "").isEmpty
     }
 
     func setKey(_ pasted: String) -> Bool {
-        guard let key = ClaudeKey.clean(pasted) else { return false }
-        Keychain.set(key, for: Keychain.claudeKey)
+        guard let key = ClaudeKey.clean(pasted), Secrets.set(key, for: Keychain.claudeKey) else { return false }
         Pref.d.set(false, forKey: Pref.keyHeader)
-        hasKey = true
-        return true
+        hasKey = Secrets.get(Keychain.claudeKey) != nil
+        return hasKey
     }
 
     func removeKey() {
-        Keychain.set(nil, for: Keychain.claudeKey)
+        Secrets.set(nil, for: Keychain.claudeKey)
         hasKey = false
     }
 

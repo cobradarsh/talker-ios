@@ -59,8 +59,19 @@ enum Diag {
             log("state demo=\(store.demo) matches=\(st.matches.count) messages=\(st.matches.map { $0.messages.count }) me=\(st.me.filled)/6 key=\(store.hasKey) model=\(Pref.d.string(forKey: Pref.model) ?? "-") search=\(Pref.d.bool(forKey: Pref.webSearch)) tab=\(router.tab.rawValue) path=\(router.chatPath.count) busy=\(store.busy.count) errors=\(store.errors.count) situations=\(st.situations.count)")
             log("library decks=\(lib.decks.count) threads=\(lib.allThreads.count) games=\(lib.games.count) openers=\(lib.openers.count) rescues=\(lib.rescues.count) plans=\(lib.plans.count) restarts=\(lib.restarts.count) problems=\(lib.problems().count)")
         case "keystate":
-            let key = store.testKey ?? Keychain.get(Keychain.claudeKey) ?? ""
+            let key = store.testKey ?? Secrets.get(Keychain.claudeKey) ?? ""
             log("key test=\(store.testKey != nil) kind=\(key.isEmpty ? "none" : ClaudeKey.kind(key)) length=\(key.count) header=\(Pref.d.bool(forKey: Pref.keyHeader))")
+        case "secretcheck":
+            // Both places a key can be kept, tried with a made-up value under another name (the real key is not touched).
+            let account = "diag-check"
+            Keychain.set("probe-1", for: account)
+            let keychain = Keychain.get(account) == "probe-1"
+            Keychain.set(nil, for: account)
+            let stored = Secrets.set("probe-2", for: account)
+            let back = Secrets.get(account) == "probe-2"
+            let place = Secrets.place(account)
+            Secrets.set(nil, for: account)
+            log("secretcheck keychain=\(keychain) stored=\(stored) readback=\(back) place=\(place) cleared=\(Secrets.place(account) == "none") key=\(Secrets.place(Keychain.claudeKey))")
         case "checkkey":
             Task { log("checkkey: " + (await store.checkKey())) }
         case "demo":

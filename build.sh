@@ -1,9 +1,15 @@
 #!/bin/bash
-# Builds Talker.ipa: the SwiftUI app (iOS 16.0+, arm64), ad-hoc signed with the entitlements in App/app.entitlements
-# (TrollStore keeps them). Needs Xcode; there is no project file.
+# Builds Talker.ipa: the SwiftUI app (iOS 16.0+, arm64). Needs Xcode; there is no project file.
+#
+#   bash build.sh                        for TrollStore: ad-hoc signed with the entitlements in App/app.entitlements
+#                                        (TrollStore keeps them), build/Talker.ipa
+#   TALKER_FLAVOR=stock bash build.sh    for a stock iPhone, to be signed with a certificate (a signing service, a
+#                                        developer account, Sideloadly): no private entitlements, symbols stripped,
+#                                        build/Talker-stock.ipa. The signer supplies the identity and the profile.
 set -euo pipefail
 cd "$(dirname "$0")"
 
+FLAVOR="${TALKER_FLAVOR:-trollstore}"
 OUT=build
 APP="$OUT/Payload/Talker.app"
 MIN_IOS=16.0
@@ -40,9 +46,20 @@ plutil -lint "$APP/Info.plist"
 plutil -convert binary1 "$APP/Info.plist"
 printf 'APPL????' > "$APP/PkgInfo"
 
-echo "== sign (TrollStore keeps these entitlements)"
-codesign --force --sign - --timestamp=none --generate-entitlement-der --entitlements App/app.entitlements "$APP"
+if [ "$FLAVOR" = stock ]; then
+    echo "== strip (a phone needs no symbol names)"
+    BEFORE=$(stat -f %z "$APP/Talker")
+    xcrun strip -x -S "$APP/Talker"
+    echo "stripped: $BEFORE -> $(stat -f %z "$APP/Talker") bytes"
+    echo "== sign ad hoc, with no entitlements: the certificate signer adds its own"
+    codesign --force --sign - --timestamp=none "$APP"
+    IPA=Talker-stock.ipa
+else
+    echo "== sign (TrollStore keeps these entitlements)"
+    codesign --force --sign - --timestamp=none --generate-entitlement-der --entitlements App/app.entitlements "$APP"
+    IPA=Talker.ipa
+fi
 
 echo "== package"
-(cd "$OUT" && zip -qry Talker.ipa Payload)
+(cd "$OUT" && zip -qry "$IPA" Payload)
 ls -la "$OUT"

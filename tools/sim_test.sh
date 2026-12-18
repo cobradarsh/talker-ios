@@ -32,6 +32,29 @@ cp App/Resources/*.json "$APP/"
 codesign --force --sign - --timestamp=none "$APP"
 
 echo "== simulator device"
+if [ "${TALKER_SIM:-}" = newest ]; then
+    # The newest iOS on this machine that has a Pro Max (a runtime holding only a folding iPhone is not taken:
+    # its two screens need a display number for every picture).
+    DEV=$(xcrun simctl list devices available -j | python3 -c '
+import json, re, sys
+d = json.load(sys.stdin)["devices"]
+def version(runtime):
+    return tuple(int(n) for n in re.findall(r"[0-9]+", runtime.rsplit(".", 1)[-1]))
+phones = [(version(rt), dev) for rt in d if "iOS" in rt for dev in d[rt] if dev["name"].startswith("iPhone")]
+phones.sort(key=lambda p: p[0], reverse=True)
+best = None
+for ok in (lambda n: "Pro Max" in n, lambda n: "Duo" not in n and "Fold" not in n, lambda n: True):
+    for _, dev in phones:
+        if ok(dev["name"]):
+            best = dev["udid"]
+            break
+    if best:
+        break
+print(best or "")')
+    [ -n "$DEV" ] || { echo "no iPhone simulator on this machine"; xcrun simctl list devices available; exit 1; }
+    xcrun simctl list devices available | grep -B60 "$DEV" | grep "^-- " | tail -1 | tee "$OUT/ios.txt" || true
+    xcrun simctl list devices available | grep "$DEV" | tee "$OUT/device.txt" || true
+else
 xcrun simctl list runtimes
 # The oldest iOS runtime from 16 up: the closest to the phone this is for (iOS 16.5).
 RUNTIME="$(xcrun simctl list runtimes -j | python3 -c '
@@ -56,6 +79,7 @@ for TYPE in "iPhone 14 Pro Max" "iPhone 15 Pro Max" "iPhone 16 Pro Max" "iPhone 
     DEV=""
 done
 [ -n "$DEV" ] || { echo "could not create a simulator device"; exit 1; }
+fi
 xcrun simctl bootstatus "$DEV" -b
 xcrun simctl ui "$DEV" appearance dark
 xcrun simctl install "$DEV" "$APP"
@@ -111,6 +135,7 @@ diag "scroll?to=restarts"; shot 10c-topics-restarts
 diag "tab?name=me"; shot 11-me
 diag "scroll?to=claude"; shot 12-me-claude
 diag "scroll?to=privacy"; shot 13-me-privacy
+diag secretcheck
 diag "tab?name=chats"
 diag "new?show=1"; shot 14-new-match
 diag dismiss
@@ -196,6 +221,7 @@ grep -q "coach reply ok replies=3 beats=1 transcript=2" "$OUT/tk-diag.log" || { 
 grep -q "situation asked id=true offline=true replies=3 beats=2 read=Closest match: she cancelled or postponed the plan." "$OUT/tk-diag.log" || { echo "FAIL: the built-in restart playbook was not used"; FAIL=1; }
 grep -q "situation ok replies=3 beats=1 avoid=true" "$OUT/tk-diag.log" || { echo "FAIL: no restart answer through the request path"; FAIL=1; }
 grep -q "library decks=16 .* restarts=13" "$OUT/tk-diag.log" || { echo "FAIL: the restart playbooks did not load"; FAIL=1; }
+grep -q "secretcheck .*stored=true readback=true .*cleared=true key=none" "$OUT/tk-diag.log" || { echo "FAIL: a key could not be stored and read back"; FAIL=1; }
 grep -q "coach screenplay failed: Anthropic did not accept the key" "$OUT/tk-diag.log" || { echo "FAIL: a refused key was not reported"; FAIL=1; }
 [ -z "$(ls "$OUT/crashes" 2>/dev/null)" ] || { echo "FAIL: crash reports"; FAIL=1; }
 exit $FAIL

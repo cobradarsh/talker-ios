@@ -15,7 +15,9 @@ struct ShotButtons: View {
                 Task { @MainActor in
                     let shots = await Shots.recent()
                     looking = false
-                    if shots.isEmpty {
+                    if shots.isEmpty, Shots.refused {
+                        store.errors[key] = "Talker is not allowed to see your photos, so it cannot find the last screenshot. Allow it in Settings > Apps > Talker > Photos, or use Choose…, which needs no permission."
+                    } else if shots.isEmpty {
                         store.errors[key] = "No screenshot from the last 15 minutes. Take one in the dating app, or choose from Photos."
                     } else {
                         store.errors[key] = nil
