@@ -117,8 +117,9 @@ enum Prompts {
             a clear sign of interest) and the frame of mind to go in with; "temp" as you judge it.
             In "next_move": the first minute. Whether to text first to fix a time, when and from where to call or \
             arrive, and that the flow is a map to glance at, not lines to read out.
-            In "replies": 2 or 3 short texts he can send before the conversation to set it up, each with "tone" \
-            "Before".
+            In "replies": 2 or 3 short texts he can send before the conversation to set it up (to fix the time, or to \
+            say he is looking forward to it), each with "tone" "Before". Never leave "replies" empty for this task, \
+            even when the conversation is today.
             In "beats": the flow in order, about \(beats) to \(beats + 3) beats in 6 to 8 acts. Each act name carries \
             its time, in the form "Warm-up · 0 to 3 min", and the times add up to at least \(minutes) minutes. Cover, \
             in an order that suits them: a warm opening that settles nerves; picking up threads from their chat with \
@@ -130,7 +131,9 @@ enum Prompts {
             branches are pocket questions for a pause.
             For every beat: "say" is what he says aloud, "branches" are two or three ways she may respond with what he \
             says next (one of them a short or flat answer), and "share" is what he can tell about himself at that \
-            point. A live conversation runs both ways: tell him in "why" lines where to stop and listen, and to \
+            point. Write every "then" as words he can say; where a direction fits better than a line, keep it to one \
+            short sentence inside [square brackets]. He reads the act names and titles himself, so address him: \
+            "Your turn", never "His turn". A live conversation runs both ways: tell him in "why" lines where to stop and listen, and to \
             follow her tangents. If she wants to end early, the right move is a warm goodbye. In "avoid": what not \
             to do. If what he describes is not a live conversation, still write the best flow for it.
             """

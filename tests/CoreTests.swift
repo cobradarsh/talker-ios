@@ -298,6 +298,8 @@ func testPrompts() {
     let flowTask = Prompts.task(.flow, knownNames: [], minutes: 45)
     check(flowTask.contains("at least 45 minutes") && flowTask.contains("about 22 to 25 beats") && flowTask.contains("If it goes quiet · any time"), "the flow task scales with the minutes")
     check(flowTask.contains("spoken") && flowTask.contains("warm goodbye"), "the flow task is for talking, and lets her end it")
+    check(flowTask.contains("Never leave \"replies\" empty") && flowTask.contains("never \"His turn\"") && flowTask.contains("[square brackets]"),
+          "the flow task asks for texts beforehand, speaks to him, and marks directions")
     let flowUser = Prompts.user(task: .flow, me: me, match: m, situation: "She gave me her number", minutes: 30)
     check(flowUser.contains("SITUATION\nShe gave me her number") && flowUser.contains("at least 30 minutes") && flowUser.contains("CHAT SO FAR"), "a flow request carries the situation and the chat")
     check(Prompts.user(task: .flow, me: me, match: Match(), situation: "x").contains("No saved chat is attached"), "a flow with no chat")

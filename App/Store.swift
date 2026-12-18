@@ -423,7 +423,8 @@ final class Store: ObservableObject {
                 var c = Coach()
                 c.kind = kind.rawValue
                 c.read = a.read
-                c.replies = a.replies
+                // A flow always comes with something to send beforehand: the built-in texts if none were written.
+                c.replies = kind == .flow && a.replies.isEmpty ? builtIn().replies : a.replies
                 c.beats = a.beats
                 c.nextMove = a.nextMove
                 c.avoid = a.avoid
